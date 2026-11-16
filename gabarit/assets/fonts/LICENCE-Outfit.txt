@@ -1,3 +1,4 @@
 Outfit — Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
 Police distribuée sous SIL Open Font License, version 1.1 : https://openfontlicense.org
-Fichier : Outfit-latin.woff2 (sous-ensemble latin, tel que servi par Google Fonts).
+Fichier : Outfit-latin.woff2 (police variable, sous-ensemble latin complet : accents français, guillemets, tirets, euro),
+repris du paquet npm @fontsource-variable/outfit 5.3.0 (files/outfit-latin-wght-normal.woff2).

@@ -1,6 +1,6 @@
 ---
 name: option
-description: Liste, ajoute ou retire une option du harnais vidéo (voix de synthèse aujourd'hui ; sous-titres, clonage de voix, musique et 3D à venir). À utiliser quand la personne demande une option par son nom, ou dès qu'une demande dépasse le socle — une voix, une narration, un texte à dire — au lieu de bricoler une solution hors du harnais.
+description: Liste, ajoute ou retire une option du harnais vidéo (voix de synthèse et sous-titres aujourd'hui ; clonage de voix, musique et 3D à venir). À utiliser quand la personne demande une option par son nom, ou dès qu'une demande dépasse le socle — une voix, une narration, un texte à dire, des sous-titres — au lieu de bricoler une solution hors du harnais.
 argument-hint: "<lister|ajouter|retirer> [nom]"
 allowed-tools: Bash(node *)
 ---
@@ -18,7 +18,8 @@ node "${CLAUDE_PLUGIN_ROOT}/lib/option.mjs" lister
 | Option | Pour quel besoin | État |
 |---|---|---|
 | `voix-synthese` | Explicatifs narrés, en français | Disponible |
-| Sous-titres, clonage de voix, musique fournie, musique générée, 3D réaliste | — | À venir : le dire, ne pas les simuler |
+| `sous-titres` | Films vus sans le son ; demande `voix-synthese`, n'installe rien | Disponible |
+| Clonage de voix, musique fournie, musique générée, 3D réaliste | — | À venir : le dire, ne pas les simuler |
 
 ## Ajouter une option
 
@@ -38,7 +39,7 @@ node "${CLAUDE_PLUGIN_ROOT}/lib/option.mjs" ajouter <nom>
 
 La commande installe l'option dans `~/.harnais-video/options/`, la vérifie, puis rend un test court : pour la voix, une phrase générée puis comparée à son texte. L'option n'est activée que si ce test passe. Compter quelques minutes au premier lancement.
 
-5. Rendre compte : ce qui est installé, le résultat du test, et le skill à utiliser ensuite (`voix-script` pour la voix).
+5. Rendre compte : ce qui est installé, le résultat du test, et le skill à utiliser ensuite (`voix-script` pour la voix, `sous-titres` pour les sous-titres).
 
 ## Retirer une option
 

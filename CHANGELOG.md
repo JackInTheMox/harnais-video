@@ -1,5 +1,17 @@
 # Journal des changements
 
+## 0.3.0
+
+Deuxième option : les sous-titres.
+
+- Option `sous-titres` : le texte des répliques s'affiche en blocs d'une ou deux lignes, calés sur les mots prononcés. Rien à installer ; demande l'option `voix-synthese`.
+- Activation par `"sous_titres": { "actifs": true }` dans `timeline.json` ; taille, largeur de ligne et position réglables, avec des valeurs par défaut tirées du format (plus haut en vertical).
+- Fichier `.srt` écrit au rendu final et joint à la livraison.
+- Contrôle bloquant : texte affiché contre ce qui est dit, deux lignes au plus, 20 caractères par seconde au plus, 0,8 s d'affichage au moins, un seul bloc à la fois. Aux images clés, chaque bloc est inspecté au milieu de son affichage.
+- Skill `sous-titres` ; le film de référence `explicatif` est sous-titré.
+- Correction : la police Outfit fournie n'avait pas les lettres « é », « è », « à », « ç », ni les guillemets français ; Chrome les dessinait dans une police de secours. Le fichier est remplacé par le sous-ensemble latin complet.
+- Nouveau contrôle bloquant en pré-rendu : tout caractère affiché (scènes et sous-titres) doit exister dans les polices du look.
+
 ## 0.2.0
 
 Première option : la voix de synthèse.

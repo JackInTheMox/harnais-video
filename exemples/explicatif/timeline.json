@@ -27,5 +27,6 @@
       { "id": "conclusion", "scene": "conclusion", "debut_temps": 1.5, "texte": "Vous ne regardez le film qu'une seule fois : quand il est prêt." }
     ]
   },
+  "sous_titres": { "actifs": true },
   "mixage": { "voix": 1.45, "musique": 1, "musique_sous_voix": 0.2 }
 }

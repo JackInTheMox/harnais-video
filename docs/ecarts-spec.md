@@ -29,7 +29,8 @@ Ce que la version 0.1.0 fait autrement que la spécification « Harnais vidéo m
 | Coupes et transitions | Seules les coupes franches sont comparées aux débuts de scène. Les transitions progressives ne sont pas mesurées. |
 | Temps de lecture | Seuils de HyperFrames, non étalonnés. |
 | Mode d'accompagnement (guidé, standard, autonome) | Le champ existe dans `profil.json`, rien ne le lit encore. |
-| Sous-titres, clonage de voix, musique fournie, Blender | À venir. `/option` et la voix de synthèse sont faits (version 0.2.0). |
+| Clonage de voix, musique fournie, Blender | À venir. `/option`, la voix de synthèse (0.2.0) et les sous-titres (0.3.0) sont faits. |
+| Sous-titres incrustés par ffmpeg | Dessinés dans la page du film, pas par ffmpeg : le ffmpeg courant n'a pas toujours `libass`, et la page garde la police et les couleurs du look. Un `.srt` est livré à part. |
 | Relecture à froid par un sous-agent, correction mécanique du son | Version 2. L'écart de volume est déjà étiqueté « correction mécanique » dans le rapport. |
 | Mode dream, banc d'essai, `/mettre-a-jour` | Version 3. Le journal d'événements qui les alimentera est en place. |
 

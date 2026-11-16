@@ -7,6 +7,8 @@ import { hyperframes, lireJson } from '../lib/hyperframes.mjs';
 import { preparer } from '../lib/preparer.mjs';
 import { sonAJour } from '../lib/rendre.mjs';
 import { analyserLook, analyserScene, depuisHyperframes, ecart } from './analyse.mjs';
+import { controlePolices } from './polices.mjs';
+import { controleSousTitres } from './sous-titres.mjs';
 import { controleVoix } from './voix.mjs';
 
 export async function controlePreRendu(film) {
@@ -34,12 +36,19 @@ export async function controlePreRendu(film) {
   }
   if (propres === charge.timeline.scenes.length) passes.push('scènes sans horloge, réseau, couleur ni police en dur');
 
+  const polices = controlePolices(film, charge.look, charge.timeline);
+  ecarts.push(...polices.ecarts);
+  passes.push(...polices.passes);
+
   // La bande-son doit exister avant le lint : un <audio> sans fichier donne un rendu muet.
   try {
     await sonAJour(film);
     const voix = controleVoix(film, charge.timeline, charge.harnais);
     ecarts.push(...voix.ecarts);
     passes.push(...voix.passes);
+    const st = controleSousTitres(film, charge.timeline, charge.harnais, charge.look);
+    ecarts.push(...st.ecarts);
+    passes.push(...st.passes);
   } catch (e) {
     ecarts.push(ecart('Son', 'bloquant', `Le son n'a pas pu être préparé : ${e.message}`));
   }

@@ -75,4 +75,5 @@ Le rapport indique pour chaque écart qui doit le corriger :
 Le socle produit des films motion avec un son généré par le code. Tout le reste est une option :
 
 - **Une voix** : option `voix-synthese`. Si elle n'est pas active, proposer de l'ajouter (skill `option`), puis suivre le skill `voix-script`.
-- **Sous-titres, clonage de voix, musique fournie à caler, 3D réaliste** : pas encore disponibles. Le dire clairement à la personne au lieu de bricoler une solution hors du harnais.
+- **Des sous-titres** : option `sous-titres`, qui demande une voix. Suivre le skill `sous-titres`.
+- **Clonage de voix, musique fournie à caler, 3D réaliste** : pas encore disponibles. Le dire clairement à la personne au lieu de bricoler une solution hors du harnais.

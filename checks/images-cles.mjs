@@ -3,6 +3,9 @@
 import { chargerFilm } from '../lib/grille.mjs';
 import { hyperframes, lireJson } from '../lib/hyperframes.mjs';
 import { sonAJour } from '../lib/rendre.mjs';
+import { optionActive } from '../lib/options.mjs';
+import { blocsDuFilm } from '../lib/sous-titres.mjs';
+import { lireManifeste } from '../lib/voix.mjs';
 import { preparer } from '../lib/preparer.mjs';
 import { depuisHyperframes, ecart } from './analyse.mjs';
 
@@ -20,7 +23,7 @@ export async function controleImagesCles(film) {
   const ecarts = [];
   const passes = [];
   const lectures = [];
-  const { timeline } = chargerFilm(film);
+  const { look, timeline, harnais } = chargerFilm(film);
   preparer(film);
   try {
     await sonAJour(film);
@@ -30,6 +33,9 @@ export async function controleImagesCles(film) {
 
   const args = ['check', '.', '--json', '--at-transitions'];
   if (timeline.format.zone && timeline.format.zone !== 'standard') args.push('--safe-zone', timeline.format.zone);
+  // Chaque sous-titre est inspecté au milieu de son affichage : hors cadre, contraste, texte recouvert.
+  const blocs = optionActive('sous-titres') ? blocsDuFilm(timeline, harnais, lireManifeste(film), look) : [];
+  if (blocs.length) args.push('--at', blocs.map((b) => ((b.debut + b.fin) / 2).toFixed(3)).join(','));
   try {
     const r = lireJson(hyperframes(args, { cwd: film }).stdout);
     for (const [cle, bloc] of Object.entries(r)) {
