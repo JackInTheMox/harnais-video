@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+# Sorties de rendu : jamais dans le dépôt du plugin (l'installation copie tout le dossier)
+renders/
+reports/
+logs/
+.hyperframes/
+*.mp4
+*.wav

@@ -1,0 +1,14 @@
+{
+  "name": "harnais-video",
+  "description": "Harnais vidéo : produire des vidéos motion contrôlées avec Claude Code.",
+  "owner": {
+    "name": "Antoine Nguyen"
+  },
+  "plugins": [
+    {
+      "name": "harnais-video",
+      "source": "./",
+      "description": "Vidéos motion contrôlées, produites avec Claude Code et HyperFrames."
+    }
+  ]
+}
