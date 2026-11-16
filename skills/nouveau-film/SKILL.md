@@ -41,4 +41,4 @@ Ajouter `--brouillon` pour un rendu rapide. Ne pas appeler `hyperframes render` 
 
 ## 4. Passer la main
 
-Dire où est le dossier, puis demander à la personne de remplir `brief.md` (blocs 1, 2 et 5 obligatoires). N'écrire aucune scène tant que le brief n'est pas validé.
+Dire où est le dossier, puis demander à la personne de remplir `brief.md` (blocs 1, 2 et 5 obligatoires), ou de décrire son film pour le remplir avec elle. N'écrire aucune scène tant que le brief n'est pas validé : la suite du déroulé est dans le skill `production`, et la porte 1 dans `brief-motion`.

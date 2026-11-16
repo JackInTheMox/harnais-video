@@ -13,7 +13,7 @@ if (!film) process.exit(0);
 
 const lignes = [
   `Ce dossier est un film du harnais vidéo : ${film}.`,
-  'Avant toute action : lire journal.md, timeline.json et le dernier rapport de reports/, puis reprendre à « Prochaine action ».',
+  'Charger le skill harnais-video:production. Avant toute action : lire journal.md, timeline.json et le dernier rapport de reports/, puis reprendre à « Prochaine action ».',
 ];
 
 const livraison = path.join(film, 'logs', 'livraison.json');
