@@ -1,0 +1,54 @@
+name: Socle
+
+# Vérifie sur une machine vierge, Mac et Windows, que le socle s'installe et rend un film contrôlé.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  socle:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      HARNAIS_VIDEO_HOME: ${{ github.workspace }}/.harnais-video
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Installer ffmpeg (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+
+      - name: Installer ffmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+
+      - name: Tests unitaires
+        run: node --test tests/
+
+      - name: Dépendances du harnais
+        run: node lib/installer-deps.mjs
+
+      - name: Diagnostic
+        run: node checks/diagnostic.mjs
+
+      - name: Film de bienvenue (rendu et contrôles)
+        run: node lib/bienvenue.mjs
+
+      - name: Conserver le film et les rapports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bienvenue-${{ matrix.os }}
+          path: |
+            .harnais-video/bienvenue/renders/final.mp4
+            .harnais-video/bienvenue/reports/
+          if-no-files-found: warn

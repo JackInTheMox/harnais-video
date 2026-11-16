@@ -2,9 +2,11 @@
 
 Un plugin Claude Code pour produire des vidéos motion de 5 à 90 secondes, avec pour seul abonnement celui de Claude.
 
-Claude ne génère pas de vidéo : il écrit le code qui dessine chaque image, [HyperFrames](https://github.com/heygen-com/hyperframes) rend ce code en MP4, et des contrôles automatiques vérifient l'image et le son avant que vous regardiez le résultat.
+Claude ne génère pas de vidéo : il écrit le code qui dessine chaque image, [HyperFrames](https://github.com/heygen-com/hyperframes) rend ce code en MP4, et des contrôles automatiques vérifient l'image et le son avant que vous regardiez le résultat. Quatre portes vous laissent valider avant chaque étape chère.
 
-> État : version 0.1.0, en construction. Le socle s'installe et rend son film de bienvenue. La création de films (`/harnais-video:nouveau-film`), les contrôles complets et les portes de validation arrivent dans les versions suivantes.
+> Version 0.1.0 : socle complet, sans voix ni sous-titres. Vérifié sur macOS ; la vérification Windows passe par GitHub Actions.
+
+Pour faire un film : [docs/guide-client.md](docs/guide-client.md).
 
 ## Ce qu'il faut avant d'installer
 
@@ -27,18 +29,73 @@ Dans Claude Code :
 /harnais-video:installer
 ```
 
-La dernière commande installe les dépendances du harnais dans `~/.harnais-video/` (rien en global), puis rend et contrôle un film de bienvenue de 5 secondes. S'il passe, le socle fonctionne sur votre machine.
+La dernière commande installe les dépendances du harnais dans `~/.harnais-video/` (rien en global), puis crée, contrôle et rend un film de bienvenue de 5 secondes. S'il passe, le socle fonctionne sur votre machine.
+
+Pour mettre à jour : `/plugin marketplace update harnais-video`, puis `/harnais-video:installer`.
+
+## Commandes
+
+| Commande | Rôle |
+|---|---|
+| `/harnais-video:installer` | Installe ou répare le socle, rend le film de bienvenue |
+| `/harnais-video:nouveau-film <nom>` | Crée le dossier d'un film (formats 16:9, 9:16, 1:1) |
+| `/harnais-video:porte <1-4> <ok\|refus> [motif]` | Enregistre la décision d'une porte |
+
+Les autres skills se chargent seuls selon l'étape : `production` (le déroulé), `brief-motion`, `regles-motion`, `timeline`, `controle-rendu`, `revue-planche`.
+
+## Comment ça marche
+
+Un film est un dossier de données. La méthode, les contrôles et les scripts restent dans le plugin : une mise à jour profite à tous les films.
+
+```
+mon-film/
+├─ brief.md          la demande, en sept blocs
+├─ look.json         couleurs, polices, tailles : la seule source du style
+├─ timeline.json     format, tempo, scènes en mesures, tenues : la seule source du temps
+├─ compositions/     une scène par fichier
+├─ audio/bande.js    la bande-son, écrite en Tone.js
+├─ journal.md        état, décisions, écarts ouverts, prochaine action
+├─ reports/          un rapport d'écarts par itération
+├─ logs/             journal d'événements, écrit par les hooks
+├─ renders/          brouillon et rendu final
+└─ livraison/        MP4, affiche, planche contact, dernier rapport
+```
+
+`index.html` et `harnais/` sont dérivés de `look.json` et `timeline.json` : ils ne se modifient pas à la main.
+
+### Les contrôles
+
+| Boucle | Déclencheur | Ce qu'elle vérifie |
+|---|---|---|
+| Garde de pré-rendu | Hook avant toute commande de rendu | Déterminisme, couleurs et polices en dur, polices interdites, lint. Le rendu est bloqué tant qu'un écart reste. |
+| Images clés | Fin d'écriture d'une scène | Texte hors cadre ou superposé, contraste, temps de lecture ; planches à lire |
+| Rendu complet | Hook après le rendu final | Format, coupes sur les temps, images noires ou figées, volume, pic vrai, silences, déterminisme |
+
+Chaque contrôle écrit un rapport qui ne montre que les écarts, avec leur valeur au seuil : « Coupe à l'image 153 : 33 images de retard sur la mesure 2,00 (≈ 1100 ms) ».
+
+### Les portes
+
+1. **Brief** — la demande et les valeurs par défaut.
+2. **Look** — une variante parmi trois.
+3. **Animatique** — la planche contact et un brouillon vidéo, avant le rendu final.
+4. **Visionnage** — le film fini, puis la livraison.
+
+Le rendu final est refusé tant que la porte 3 n'est pas validée. Deux refus de suite à la même porte arrêtent l'agent.
 
 ## Ce qui est installé, et où
 
 | Emplacement | Contenu |
 |---|---|
-| Le plugin | Skills, contrôles et scripts. Mis à jour avec le plugin. |
-| `~/.harnais-video/deps/` | HyperFrames et Tone.js, à versions fixées. |
+| Le plugin | Skills, hooks, contrôles et scripts. Mis à jour avec le plugin. |
+| `~/.harnais-video/deps/` | HyperFrames, Tone.js et GSAP, à versions fixées. |
 | `~/.harnais-video/profil.json` | Version du socle, options actives, niveau d'accompagnement. |
 | `~/.harnais-video/bienvenue/` | Le film de bienvenue rendu sur votre machine. |
 
-HyperFrames est lancé sans télémétrie ni mise à jour automatique.
+HyperFrames est lancé sans télémétrie ni mise à jour automatique. Le rendu se fait sans réseau : GSAP et les polices sont servis en local.
+
+## Films d'exemple
+
+`exemples/` contient les sources de trois films : `bienvenue` (5 s), `titre` (9 s, un carton-titre) et `lancement` (22 s, cinq scènes). Les deux derniers servent de films de référence pour étalonner les seuils.
 
 ## Développer le harnais
 
@@ -47,15 +104,17 @@ claude --plugin-dir .
 ```
 
 ```bash
-node checks/diagnostic.mjs
+node --test tests/
 ```
 
 ```bash
 node lib/bienvenue.mjs
 ```
 
-Tous les scripts sont en Node, sans shell ni Python, pour tourner à l'identique sur Mac et Windows.
+Tous les scripts sont en Node, sans shell ni Python, pour tourner à l'identique sur Mac et Windows. Les hooks sont déclarés en forme `command` + `args`, sans shell.
+
+Les écarts entre cette version et la spécification d'origine sont dans [docs/ecarts-spec.md](docs/ecarts-spec.md).
 
 ## Licences des composants
 
-HyperFrames : Apache-2.0. Tone.js : MIT. GSAP : licence standard gratuite. Police Outfit du film de bienvenue : SIL Open Font License 1.1.
+HyperFrames : Apache-2.0. Tone.js : MIT. GSAP : licence standard gratuite (interdit de construire un outil visuel d'animation concurrent de Webflow ; l'usage dans un film est libre). Police Outfit : SIL Open Font License 1.1.

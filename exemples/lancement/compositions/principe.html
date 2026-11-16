@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 40px;
+      padding: 0 var(--espace-marge);
+      background: var(--fond);
+      font-family: var(--police-texte);
+    }
+    .principe-ligne { display: flex; align-items: center; gap: 44px; }
+    .principe-num {
+      width: 112px; height: 112px; border-radius: 56px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--accent); color: var(--creme);
+      font-size: var(--taille-sous-titre); font-weight: 700;
+    }
+    .principe-texte { color: var(--encre); font-size: 92px; font-weight: 600; letter-spacing: -0.02em; }
+  </style>
+  <div id="root" data-composition-id="principe" data-width="1920" data-height="1080">
+    <div class="principe-ligne" id="principe-l1"><span class="principe-num" id="principe-n1">1</span><span class="principe-texte">Vous écrivez le brief</span></div>
+    <div class="principe-ligne" id="principe-l2"><span class="principe-num" id="principe-n2">2</span><span class="principe-texte">Claude écrit le code</span></div>
+    <div class="principe-ligne" id="principe-l3"><span class="principe-num" id="principe-n3">3</span><span class="principe-texte">HyperFrames rend le film</span></div>
+  </div>
+  <script>
+    (function () {
+      const s = harnais.scene("principe");
+      const c = harnais.courbes;
+      const tl = gsap.timeline({ paused: true });
+      // Les lignes montent l'une après l'autre, dans le sens de la sortie précédente.
+      [1, 2, 3].forEach((n, i) => {
+        const depart = i * 2; // une ligne toutes les deux temps : la suivante part quand la précédente est posée à moitié
+        // La première ligne est déjà visible sur la coupe ; les suivantes apparaissent en montant.
+        tl.fromTo("#principe-l" + n, { y: 200, opacity: i === 0 ? 1 : 0 }, { y: 0, opacity: 1, ease: c.entree, duration: s.d(2, depart) }, s.t(depart));
+        tl.fromTo("#principe-n" + n, { scale: 0.4 }, { scale: 1, ease: harnais.ressort(0.72), duration: s.d(2, depart + 0.5) }, s.t(depart + 0.5));
+      });
+      // Sortie vers la gauche, en cascade : la scène suivante arrive de la droite.
+      tl.to(".principe-ligne", { x: -420, opacity: 0, ease: c.sortie, duration: s.d(0.8, 9), stagger: harnais.decalages.liste }, s.t(9));
+      window.__timelines["principe"] = tl;
+    })();
+  </script>
+</template>

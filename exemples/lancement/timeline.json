@@ -1,0 +1,20 @@
+{
+  "format": { "largeur": 1920, "hauteur": 1080, "ips": 30, "zone": "standard" },
+  "bpm": 120,
+  "scenes": [
+    { "id": "accroche", "debut_mesure": 0, "fin_mesure": 2 },
+    { "id": "principe", "debut_mesure": 2, "fin_mesure": 4.5 },
+    { "id": "controles", "debut_mesure": 4.5, "fin_mesure": 7 },
+    { "id": "portes", "debut_mesure": 7, "fin_mesure": 9 },
+    { "id": "signature", "debut_mesure": 9, "fin_mesure": 11 }
+  ],
+  "tenues": [
+    { "scene": "accroche", "debut_temps": 4, "fin_temps": 7, "motif": "accroche posée, le temps de la lire" },
+    { "scene": "principe", "debut_temps": 6, "fin_temps": 9, "motif": "les trois étapes posées" },
+    { "scene": "controles", "debut_temps": 7, "fin_temps": 9, "motif": "les quatre contrôles validés" },
+    { "scene": "portes", "debut_temps": 6, "fin_temps": 7, "motif": "les quatre portes validées" },
+    { "scene": "signature", "debut_temps": 3, "fin_temps": 8, "motif": "signature posée jusqu'à la fin" }
+  ],
+  "silences": [],
+  "affiche_temps": 40
+}

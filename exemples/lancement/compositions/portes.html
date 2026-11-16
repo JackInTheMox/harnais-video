@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 70px;
+      padding: 0 var(--espace-marge);
+      background: var(--accent);
+      font-family: var(--police-texte);
+    }
+    #portes-titre { color: var(--creme); font-size: 112px; font-weight: 700; letter-spacing: -0.03em; }
+    #portes-rang { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+    .portes-porte {
+      position: relative; height: 300px; border-radius: 24px;
+      border: 4px solid var(--creme);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 30px; overflow: hidden;
+      transform-origin: center bottom;
+    }
+    .portes-fond { position: absolute; inset: 0; background: var(--creme); transform-origin: center bottom; }
+    .portes-num { position: relative; font-size: var(--taille-sous-titre); font-weight: 700; color: var(--encre); }
+    .portes-nom { position: relative; font-size: var(--taille-texte); font-weight: 600; color: var(--encre); }
+  </style>
+  <div id="root" data-composition-id="portes" data-width="1920" data-height="1080">
+    <p id="portes-titre">Quatre portes. Vous validez.</p>
+    <div id="portes-rang">
+      <div class="portes-porte"><div class="portes-fond" id="portes-f1"></div><span class="portes-num">1</span><span class="portes-nom">Brief</span></div>
+      <div class="portes-porte"><div class="portes-fond" id="portes-f2"></div><span class="portes-num">2</span><span class="portes-nom">Look</span></div>
+      <div class="portes-porte"><div class="portes-fond" id="portes-f3"></div><span class="portes-num">3</span><span class="portes-nom">Animatique</span></div>
+      <div class="portes-porte"><div class="portes-fond" id="portes-f4"></div><span class="portes-num">4</span><span class="portes-nom">Visionnage</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const s = harnais.scene("portes");
+      const c = harnais.courbes;
+      const tl = gsap.timeline({ paused: true });
+      // Entrée en avancée : la caméra revient, à l'inverse du recul précédent.
+      // Le titre et l'amorce des portes sont visibles dès la coupe.
+      // Le titre grossit depuis son bord gauche pour rester dans le cadre ; les portes se découvrent
+      // par le bas sans écraser leur texte.
+      tl.fromTo("#portes-titre", { scale: 1.14, transformOrigin: "left center" }, { scale: 1, ease: c.camera, duration: s.d(1.5) }, s.t(0));
+      tl.fromTo(".portes-porte", { clipPath: "inset(84% 0% 0% 0% round 24px)" }, { clipPath: "inset(0% 0% 0% 0% round 24px)", ease: c.entreeDouce, duration: s.d(1.5, 0.5), stagger: harnais.decalages.liste }, s.t(0.5));
+      // Une porte se remplit à chaque temps.
+      [1, 2, 3, 4].forEach((n, i) => {
+        tl.fromTo("#portes-f" + n, { scaleY: 0.22 }, { scaleY: 1, ease: c.entree, duration: s.d(1, 2 + i) }, s.t(2 + i));
+      });
+      // Sortie vers le bas, en cascade.
+      tl.to(".portes-porte", { y: 420, opacity: 0, ease: c.sortie, duration: s.d(0.8, 7), stagger: harnais.decalages.liste }, s.t(7));
+      tl.to("#portes-titre", { y: 200, opacity: 0, ease: c.sortie, duration: s.d(0.8, 7.2) }, s.t(7.2));
+      window.__timelines["portes"] = tl;
+    })();
+  </script>
+</template>

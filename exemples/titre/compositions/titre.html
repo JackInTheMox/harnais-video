@@ -1,0 +1,72 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 var(--espace-marge);
+      background: var(--fond);
+      font-family: var(--police-titre);
+    }
+    #titre-sur {
+      color: var(--accent);
+      font-size: var(--taille-texte);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    #titre-mots {
+      margin-top: 28px;
+      color: var(--encre);
+      font-size: 168px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.035em;
+      display: flex;
+      gap: 0.26em;
+    }
+    .titre-mot { display: inline-block; }
+    #titre-trait {
+      margin-top: 44px;
+      width: 1180px;
+      height: 14px;
+      background: var(--accent);
+      transform-origin: left center;
+    }
+    #titre-sous {
+      margin-top: 44px;
+      color: var(--secondaire);
+      font-size: var(--taille-sous-titre);
+      font-weight: 400;
+    }
+  </style>
+  <div id="root" data-composition-id="titre" data-width="1920" data-height="1080">
+    <p id="titre-sur">Harnais vidéo</p>
+    <h1 id="titre-mots">
+      <span class="titre-mot">Du</span><span class="titre-mot">brief</span><span class="titre-mot">au</span><span class="titre-mot">film</span>
+    </h1>
+    <div id="titre-trait"></div>
+    <p id="titre-sous">Une vidéo motion, écrite en code et contrôlée</p>
+  </div>
+  <script>
+    (function () {
+      const s = harnais.scene("titre");
+      const c = harnais.courbes;
+      const tl = gsap.timeline({ paused: true });
+      // Image 0 : le surtitre et l'amorce du trait sont déjà là (vignette).
+      // Les mots montent un à un avec un ressort sur la position ; l'opacité, elle, ne rebondit pas.
+      tl.fromTo(".titre-mot", { y: 90 }, { y: 0, ease: harnais.ressort(0.78), duration: s.d(3), stagger: harnais.decalages.mots }, s.t(0));
+      tl.fromTo(".titre-mot", { opacity: 0 }, { opacity: 1, ease: c.entreeDouce, duration: s.d(1), stagger: harnais.decalages.mots }, s.t(0));
+      // Le trait se trace quand les mots sont à moitié arrivés.
+      tl.fromTo("#titre-trait", { scaleX: 0.03 }, { scaleX: 1, ease: c.entree, duration: s.d(3, 1) }, s.t(1));
+      tl.fromTo("#titre-sous", { x: -60, opacity: 0 }, { x: 0, opacity: 1, ease: c.entreeDouce, duration: s.d(2, 3) }, s.t(3));
+      // Sortie vers la gauche, en accélération, terminée sur la coupe.
+      tl.to("#titre-sous", { x: -160, opacity: 0, ease: c.sortie, duration: s.d(1, 10) }, s.t(10));
+      tl.to("#titre-trait", { scaleX: 0, ease: c.sortie, duration: s.d(1.5, 10.5) }, s.t(10.5));
+      tl.to(["#titre-mots", "#titre-sur"], { x: -260, opacity: 0, ease: c.sortie, duration: s.d(1, 11) }, s.t(11));
+      window.__timelines["titre"] = tl;
+    })();
+  </script>
+</template>

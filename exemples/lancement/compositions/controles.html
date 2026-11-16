@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 64px;
+      padding: 0 var(--espace-marge);
+      background: var(--nuit);
+      font-family: var(--police-texte);
+    }
+    #controles-titre { color: var(--creme); font-size: 104px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; }
+    #controles-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; }
+    .controles-carte {
+      display: flex; align-items: center; gap: 28px;
+      padding: 30px 36px; border-radius: 22px;
+      border: 3px solid var(--vert-clair);
+      color: var(--creme); font-size: var(--taille-texte); font-weight: 500;
+    }
+    .controles-coche {
+      width: 52px; height: 52px; border-radius: 26px; background: var(--vert-clair);
+      display: flex; align-items: center; justify-content: center; flex: none;
+    }
+    .controles-coche::after {
+      content: ""; width: 14px; height: 26px; margin-top: -6px;
+      border-right: 6px solid var(--nuit); border-bottom: 6px solid var(--nuit);
+      transform: rotate(45deg);
+    }
+  </style>
+  <div id="root" data-composition-id="controles" data-width="1920" data-height="1080">
+    <p id="controles-titre">Contrôlé avant que<br />vous regardiez.</p>
+    <div id="controles-grille">
+      <div class="controles-carte" id="controles-c1"><span class="controles-coche" id="controles-k1"></span>Coupes sur les temps</div>
+      <div class="controles-carte" id="controles-c2"><span class="controles-coche" id="controles-k2"></span>Texte dans le cadre</div>
+      <div class="controles-carte" id="controles-c3"><span class="controles-coche" id="controles-k3"></span>Contraste lisible</div>
+      <div class="controles-carte" id="controles-c4"><span class="controles-coche" id="controles-k4"></span>Volume réglé</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const s = harnais.scene("controles");
+      const c = harnais.courbes;
+      const tl = gsap.timeline({ paused: true });
+      // Le titre arrive de la droite, dans le sens de la sortie précédente.
+      // Il est déjà visible sur la coupe : la première image d'une scène n'est jamais vide.
+      tl.fromTo("#controles-titre", { x: 360 }, { x: 0, ease: c.entree, duration: s.d(2) }, s.t(0));
+      // Une carte par temps ; sa coche se valide un demi-temps plus tard, avec un ressort sur la taille.
+      [1, 2, 3, 4].forEach((n, i) => {
+        const depart = 2 + i;
+        tl.fromTo("#controles-c" + n, { x: 120, opacity: 0 }, { x: 0, opacity: 1, ease: c.entreeDouce, duration: s.d(1.5, depart) }, s.t(depart));
+        tl.fromTo("#controles-k" + n, { scale: 0 }, { scale: 1, ease: harnais.ressort(0.7), duration: s.d(1.5, depart + 0.5) }, s.t(depart + 0.5));
+      });
+      // Sortie en recul : la caméra s'éloigne.
+      tl.to("#root > *", { scale: 0.86, opacity: 0, ease: c.sortie, duration: s.d(1, 9) }, s.t(9));
+      window.__timelines["controles"] = tl;
+    })();
+  </script>
+</template>

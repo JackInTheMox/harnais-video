@@ -1,7 +1,14 @@
 # Journal des changements
 
-## 0.1.0 — en cours
+## 0.1.0
 
-- Socle : diagnostic de la machine, installation des dépendances à versions fixées dans `~/.harnais-video/`, film de bienvenue rendu et contrôlé.
-- Bande-son Tone.js pré-rendue en WAV hors ligne, puis montée dans le film.
-- Commande `/harnais-video:installer`.
+Première version : le socle de la spécification, sans voix ni sous-titres.
+
+- Installation : diagnostic de la machine, dépendances à versions fixées dans `~/.harnais-video/`, film de bienvenue rendu et contrôlé.
+- Création d'un film depuis un gabarit, en 16:9, 9:16 ou 1:1 ; `look.json` et `timeline.json` comme seules sources du style et du temps.
+- Bande-son Tone.js pré-rendue en WAV, placée sur la même grille de temps que l'image.
+- Trois contrôles : garde de pré-rendu, images clés, rendu complet ; rapport d'écarts par itération.
+- Quatre portes de validation, livraison à la porte 4.
+- Hooks : blocage d'un rendu fautif, contrôle après le rendu final, journal d'événements.
+- Neuf skills : `installer`, `nouveau-film`, `porte`, `production`, `brief-motion`, `regles-motion`, `timeline`, `controle-rendu`, `revue-planche`.
+- Trois films d'exemple, dont deux films de référence.

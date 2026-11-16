@@ -1,0 +1,14 @@
+{
+  "format": { "largeur": 1920, "hauteur": 1080, "ips": 30, "zone": "standard" },
+  "bpm": 120,
+  "scenes": [
+    { "id": "titre", "debut_mesure": 0, "fin_mesure": 3 },
+    { "id": "signature", "debut_mesure": 3, "fin_mesure": 4.5 }
+  ],
+  "tenues": [
+    { "scene": "titre", "debut_temps": 5, "fin_temps": 10, "motif": "titre et sous-titre posés, le temps de les lire" },
+    { "scene": "signature", "debut_temps": 1, "fin_temps": 6, "motif": "signature posée jusqu'à la fin" }
+  ],
+  "silences": [],
+  "affiche_temps": 7
+}
