@@ -5,7 +5,8 @@
     { "id": "bienvenue", "debut_mesure": 0, "fin_mesure": 2.5 }
   ],
   "tenues": [
-    { "scene": "bienvenue", "debut_temps": 4, "fin_temps": 8, "motif": "titre posé, le temps de le lire" }
+    { "scene": "bienvenue", "debut_temps": 3, "fin_temps": 8, "motif": "titre posé, le temps de le lire" }
   ],
+  "silences": [],
   "sons": []
 }

@@ -11,10 +11,10 @@ window.bande = ({ Tone, temps, image, duree, timeline }) => {
     envelope: { attack: 0.3, decay: 0.2, sustain: 0.9, release: 0.9 },
   }).connect(sortie);
   nappe.volume.value = -15;
-  nappe.triggerAttackRelease(["A2", "E3", "A3", "C#4"], duree - 1.2, 0);
+  nappe.triggerAttackRelease(["A2", "E3", "A3", "C#4"], duree - 0.9, 0);
 
   // Pulsation : un coup par temps.
   const coup = new Tone.MembraneSynth({ pitchDecay: 0.03, octaves: 4 }).connect(sortie);
   coup.volume.value = -11;
-  for (let n = 0; temps(n) < duree - 1; n++) coup.triggerAttackRelease("C1", 0.15, temps(n) + image);
+  for (let n = 0; temps(n) < duree - 0.4; n++) coup.triggerAttackRelease("C1", 0.15, temps(n) + image);
 };

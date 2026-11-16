@@ -5,6 +5,10 @@
     { "id": "ouverture", "debut_mesure": 0, "fin_mesure": 2 },
     { "id": "message", "debut_mesure": 2, "fin_mesure": 4 }
   ],
-  "tenues": [],
+  "tenues": [
+    { "scene": "ouverture", "debut_temps": 2, "fin_temps": 7, "motif": "titre posé, le temps de le lire" },
+    { "scene": "message", "debut_temps": 3, "fin_temps": 7, "motif": "phrase posée, le temps de la lire" }
+  ],
+  "silences": [],
   "sons": []
 }
