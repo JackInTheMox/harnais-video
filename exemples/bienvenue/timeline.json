@@ -1,11 +1,11 @@
 {
-  "format": { "largeur": 1920, "hauteur": 1080, "ips": 30 },
+  "format": { "largeur": 1920, "hauteur": 1080, "ips": 30, "zone": "standard" },
   "bpm": 120,
-  "duree_s": 5,
   "scenes": [
-    { "id": "main", "debut_mesure": 0, "fin_mesure": 2.5 }
+    { "id": "bienvenue", "debut_mesure": 0, "fin_mesure": 2.5 }
   ],
   "tenues": [
-    { "debut_temps": 4, "fin_temps": 8, "motif": "titre posé, lu" }
-  ]
+    { "scene": "bienvenue", "debut_temps": 4, "fin_temps": 8, "motif": "titre posé, le temps de le lire" }
+  ],
+  "sons": []
 }

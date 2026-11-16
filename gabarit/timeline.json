@@ -1,0 +1,10 @@
+{
+  "format": { "largeur": {{LARGEUR}}, "hauteur": {{HAUTEUR}}, "ips": 30, "zone": "{{ZONE}}" },
+  "bpm": 120,
+  "scenes": [
+    { "id": "ouverture", "debut_mesure": 0, "fin_mesure": 2 },
+    { "id": "message", "debut_mesure": 2, "fin_mesure": 4 }
+  ],
+  "tenues": [],
+  "sons": []
+}

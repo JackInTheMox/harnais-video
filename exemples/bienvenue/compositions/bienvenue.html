@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--fond); font-family: var(--police-titre); }
+    #bienvenue-titre {
+      position: absolute; left: 240px; top: 400px;
+      color: var(--encre); font-size: 140px; font-weight: 700; letter-spacing: -0.03em;
+    }
+    #bienvenue-trait {
+      position: absolute; left: 240px; top: 610px; width: 1440px; height: 12px;
+      background: var(--accent); transform-origin: left center;
+    }
+    #bienvenue-sous {
+      position: absolute; left: 240px; top: 670px;
+      color: var(--encre); font-size: var(--taille-sous-titre); font-weight: 400;
+    }
+  </style>
+  <div id="root" data-composition-id="bienvenue" data-width="1920" data-height="1080">
+    <h1 id="bienvenue-titre">Le socle fonctionne</h1>
+    <div id="bienvenue-trait"></div>
+    <p id="bienvenue-sous">Image, son et contrôles sont en place</p>
+  </div>
+  <script>
+    (function () {
+      const s = harnais.scene("bienvenue");
+      const c = harnais.courbes;
+      const tl = gsap.timeline({ paused: true });
+      // Le titre est déjà visible à l'image 0 : c'est la vignette du film.
+      tl.fromTo("#bienvenue-titre", { x: -80 }, { x: 0, ease: c.entree, duration: s.d(2) }, s.t(0));
+      tl.fromTo("#bienvenue-trait", { scaleX: 0.04 }, { scaleX: 1, ease: c.entreeDouce, duration: s.d(2) }, s.t(0));
+      tl.fromTo("#bienvenue-sous", { y: 30, opacity: 0 }, { y: 0, opacity: 1, ease: c.entree, duration: s.d(2, 2) }, s.t(2));
+      tl.to("#bienvenue-trait", { scaleX: 0, transformOrigin: "right center", ease: c.sortie, duration: s.d(1, 8) }, s.t(8));
+      tl.to("#bienvenue-sous", { opacity: 0, ease: c.sortie, duration: s.d(1, 8) }, s.t(8));
+      tl.to("#bienvenue-titre", { opacity: 0, ease: c.sortie, duration: s.d(1, 8.5) }, s.t(8.5));
+      window.__timelines["bienvenue"] = tl;
+    })();
+  </script>
+</template>

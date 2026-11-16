@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+      padding: var(--espace-marge);
+      background: var(--fond);
+      font-family: var(--police-texte);
+    }
+    #message-phrase {
+      color: var(--encre);
+      font-size: var(--taille-sous-titre);
+      font-weight: 500;
+      line-height: 1.2;
+      max-width: 22ch;
+    }
+    #message-detail {
+      color: var(--secondaire);
+      font-size: var(--taille-texte);
+      font-weight: 400;
+    }
+  </style>
+  <div id="root" data-composition-id="message" data-width="{{LARGEUR}}" data-height="{{HAUTEUR}}">
+    <p id="message-phrase">Ce que le spectateur doit retenir</p>
+    <p id="message-detail">Un détail qui le prouve</p>
+  </div>
+  <script>
+    (function () {
+      const s = harnais.scene("message");
+      const c = harnais.courbes;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#message-phrase", { x: -120, opacity: 0 }, { x: 0, opacity: 1, ease: c.entree, duration: s.d(2) }, s.t(0));
+      // L'élément suivant part quand le précédent est fait à 30 à 50 %.
+      tl.fromTo("#message-detail", { y: 30, opacity: 0 }, { y: 0, opacity: 1, ease: c.entreeDouce, duration: s.d(2, 1) }, s.t(1));
+      tl.to(["#message-phrase", "#message-detail"], { opacity: 0, ease: c.sortie, duration: s.d(1, 7) }, s.t(7));
+      window.__timelines["message"] = tl;
+    })();
+  </script>
+</template>
