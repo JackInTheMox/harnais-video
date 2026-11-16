@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 26px;
+      padding: 0 var(--espace-marge);
+      background: var(--fond);
+      font-family: var(--police-titre);
+    }
+    #question-sur { color: var(--secondaire); font-size: var(--taille-texte); font-weight: 500; letter-spacing: 0.02em; }
+    #question-mots { color: var(--encre); font-size: var(--taille-titre); font-weight: 700; line-height: 1.04; letter-spacing: -0.035em; display: flex; flex-wrap: wrap; gap: 0 0.24em; }
+    .question-mot { display: inline-block; }
+    .question-fort { color: var(--accent); }
+    #question-trait { width: 760px; height: 12px; border-radius: 6px; background: var(--accent); transform-origin: left center; }
+  </style>
+  <div id="root" data-composition-id="question" data-width="1920" data-height="1080">
+    <p id="question-sur">Une vidéo</p>
+    <h1 id="question-mots">
+      <span class="question-mot question-fort">Bonne,</span><span class="question-mot">avant</span><span class="question-mot">de</span><span class="question-mot">la</span><span class="question-mot">regarder&nbsp;?</span>
+    </h1>
+    <div id="question-trait"></div>
+  </div>
+  <script>
+    (function () {
+      const s = harnais.scene("question");
+      const c = harnais.courbes;
+      const tl = gsap.timeline({ paused: true });
+      // Le surtitre est là dès l'image 0 ; les mots de la question se posent un à un.
+      // Le premier mot est déjà là à l'image 0 (vignette) ; les autres se posent un à un.
+      tl.fromTo(".question-fort", { y: 60 }, { y: 0, ease: c.entree, duration: s.d(2) }, s.t(0));
+      tl.fromTo(".question-mot:not(.question-fort)", { y: 80, opacity: 0 }, { y: 0, opacity: 1, ease: c.entree, duration: s.d(2), stagger: harnais.decalages.mots }, s.t(0.5));
+      // Pendant que la voix pose la question, un trait la souligne.
+      tl.fromTo("#question-trait", { scaleX: 0 }, { scaleX: 1, ease: c.camera, duration: s.d(3, 4.5) }, s.t(4.5));
+      tl.to("#question-trait", { scaleX: 0, transformOrigin: "right center", ease: c.sortie, duration: s.d(1, 10.8) }, s.t(10.8));
+      // Sortie vers la gauche : la bande d'images arrive de la droite.
+      tl.to("#question-mots", { x: -320, opacity: 0, ease: c.sortie, duration: s.d(1, 11) }, s.t(11));
+      tl.to("#question-sur", { x: -200, opacity: 0, ease: c.sortie, duration: s.d(0.8, 11.2) }, s.t(11.2));
+      window.__timelines["question"] = tl;
+    })();
+  </script>
+</template>

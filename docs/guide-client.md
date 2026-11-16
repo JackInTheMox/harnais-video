@@ -59,7 +59,7 @@ Avant chaque porte, des contrôles automatiques tournent : texte dans le cadre e
 
 ## Limites de cette version
 
-- Films de 5 à 90 secondes, sans voix ni sous-titres.
+- Films de 5 à 90 secondes. Une voix française est possible avec l'option `voix-synthese` (`/harnais-video:option ajouter voix-synthese`) ; pas encore de sous-titres.
 - La musique et les bruitages sont créés par le code ; on ne peut pas encore caler le film sur une musique fournie.
 - Pas de vidéo générée par un modèle, pas de 3D réaliste.
 

@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { statfsSync, mkdirSync } from 'node:fs';
 import { DEPS, DONNEES, NODE_MIN, VERSIONS } from '../lib/chemins.mjs';
 import { cheminChrome, hyperframesPret, versionInstallee } from '../lib/hyperframes.mjs';
+import { OPTIONS, optionsActives } from '../lib/options.mjs';
 
 const WINDOWS = process.platform === 'win32';
 const MAC = process.platform === 'darwin';
@@ -76,6 +77,12 @@ try {
 if (WINDOWS) {
   const git = version('git', ['--version']);
   ajouter('Git for Windows', Boolean(git), git ?? 'introuvable', 'winget install Git.Git', 'avertissement');
+}
+
+// Options actives : chacune a son propre diagnostic.
+for (const nom of optionsActives()) {
+  const v = OPTIONS[nom].verifier();
+  ajouter(`Option ${nom}`, v.ok, v.detail, `/harnais-video:option ajouter ${nom}`);
 }
 
 const pret = controles.every((c) => c.ok || c.niveau !== 'bloquant');

@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 34px;
+      padding: 0 var(--espace-marge);
+      background: var(--fond);
+      font-family: var(--police-texte);
+    }
+    .ecarts-ligne {
+      display: grid; grid-template-columns: 420px 1fr 560px; align-items: center; gap: 48px;
+      padding: 34px 44px; border-radius: 22px; background: var(--voile);
+    }
+    .ecarts-nom { color: var(--encre); font-size: 64px; font-weight: 600; letter-spacing: -0.02em; }
+    .ecarts-piste { position: relative; height: 14px; border-radius: 7px; background: var(--fond); }
+    .ecarts-niveau { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; background: var(--secondaire); transform-origin: left center; }
+    .ecarts-seuil { position: absolute; top: -16px; bottom: -16px; width: 6px; border-radius: 3px; background: var(--encre); left: 70%; }
+    .ecarts-verdict { color: var(--secondaire); font-size: var(--taille-texte); font-weight: 500; text-align: right; }
+    #ecarts-l3 .ecarts-niveau { background: var(--accent); }
+    #ecarts-l3 .ecarts-verdict { color: var(--accent); font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="ecarts" data-width="1920" data-height="1080">
+    <div class="ecarts-ligne" id="ecarts-l1">
+      <span class="ecarts-nom">Coupe</span>
+      <div class="ecarts-piste"><div class="ecarts-niveau" id="ecarts-n1" style="width: 52%"></div><div class="ecarts-seuil"></div></div>
+      <span class="ecarts-verdict">sur le temps</span>
+    </div>
+    <div class="ecarts-ligne" id="ecarts-l2">
+      <span class="ecarts-nom">Contraste</span>
+      <div class="ecarts-piste"><div class="ecarts-niveau" id="ecarts-n2" style="width: 60%"></div><div class="ecarts-seuil"></div></div>
+      <span class="ecarts-verdict">lisible</span>
+    </div>
+    <div class="ecarts-ligne" id="ecarts-l3">
+      <span class="ecarts-nom">Volume</span>
+      <div class="ecarts-piste"><div class="ecarts-niveau" id="ecarts-n3" style="width: 86%"></div><div class="ecarts-seuil"></div></div>
+      <span class="ecarts-verdict" id="ecarts-v3">trop fort : un écart</span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const s = harnais.scene("ecarts");
+      const c = harnais.courbes;
+      const tl = gsap.timeline({ paused: true });
+      // Les lignes montent, dans le sens de la sortie précédente ; la première est déjà visible sur la coupe.
+      [1, 2, 3].forEach((n, i) => {
+        // Le trajet d'entrée reste dans le cadre.
+        tl.fromTo("#ecarts-l" + n, { y: 150 + i * 40 }, { y: 0, ease: c.entree, duration: s.d(2.5, i * 0.5) }, s.t(i * 0.5));
+        // Chaque niveau se mesure contre son seuil.
+        tl.fromTo("#ecarts-n" + n, { scaleX: 0 }, { scaleX: 1, ease: c.camera, duration: s.d(2, 2.5 + i) }, s.t(2.5 + i));
+      });
+      // Les mesures conformes s'effacent : seul l'écart reste, et il se détache.
+      tl.to(["#ecarts-l1", "#ecarts-l2"], { opacity: 0.22, ease: c.camera, duration: s.d(1.5, 6.5) }, s.t(6.5));
+      tl.to("#ecarts-l3", { scale: 1.05, ease: harnais.ressort(0.8), duration: s.d(2, 6.5) }, s.t(6.5));
+      // Son verdict n'arrive qu'ensuite : c'est lui que la voix nomme en dernier.
+      tl.fromTo("#ecarts-v3", { x: 60, opacity: 0 }, { x: 0, opacity: 1, ease: c.entreeDouce, duration: s.d(1.5, 10) }, s.t(10));
+      // Sortie en recul.
+      tl.to(".ecarts-ligne", { scale: 0.9, opacity: 0, ease: c.sortie, duration: s.d(1, 13) }, s.t(13));
+      window.__timelines["ecarts"] = tl;
+    })();
+  </script>
+</template>

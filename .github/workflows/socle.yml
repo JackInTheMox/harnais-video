@@ -32,7 +32,7 @@ jobs:
         run: choco install ffmpeg -y --no-progress
 
       - name: Tests unitaires
-        run: node --test tests/
+        run: node --test "tests/*.test.mjs"
 
       - name: Dépendances du harnais
         run: node lib/installer-deps.mjs

@@ -1,0 +1,64 @@
+<template>
+  <style>
+    #root {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 64px;
+      padding: 0 var(--espace-marge);
+      background: var(--fond);
+      font-family: var(--police-texte);
+    }
+    #images-bande { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; }
+    .images-vue {
+      height: 150px; border-radius: 14px; background: var(--voile);
+      border: 3px solid var(--secondaire);
+      display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 18px;
+    }
+    .images-trait { height: 10px; border-radius: 5px; background: var(--encre); }
+    .images-trait.court { width: 55%; background: var(--secondaire); }
+    #images-legende { display: flex; gap: 90px; align-items: baseline; }
+    .images-mot { color: var(--encre); font-size: 96px; font-weight: 700; letter-spacing: -0.03em; }
+    .images-et { color: var(--secondaire); font-size: var(--taille-sous-titre); font-weight: 400; }
+    #images-jauge { display: flex; align-items: flex-end; gap: 14px; height: 96px; }
+    .images-barre { width: 26px; border-radius: 6px; background: var(--accent); transform-origin: center bottom; }
+  </style>
+  <div id="root" data-composition-id="images" data-width="1920" data-height="1080">
+    <div id="images-bande">
+      <div class="images-vue"><div class="images-trait"></div><div class="images-trait court"></div></div>
+      <div class="images-vue"><div class="images-trait"></div><div class="images-trait court"></div></div>
+      <div class="images-vue"><div class="images-trait"></div><div class="images-trait court"></div></div>
+      <div class="images-vue"><div class="images-trait"></div><div class="images-trait court"></div></div>
+      <div class="images-vue"><div class="images-trait"></div><div class="images-trait court"></div></div>
+      <div class="images-vue"><div class="images-trait"></div><div class="images-trait court"></div></div>
+    </div>
+    <div id="images-legende">
+      <span class="images-mot" id="images-fixes">Images fixes</span>
+      <span class="images-et" id="images-et">et</span>
+      <span class="images-mot" id="images-mesures">mesures</span>
+      <div id="images-jauge">
+        <div class="images-barre" style="height: 40%"></div>
+        <div class="images-barre" style="height: 75%"></div>
+        <div class="images-barre" style="height: 55%"></div>
+        <div class="images-barre" style="height: 100%"></div>
+        <div class="images-barre" style="height: 65%"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const s = harnais.scene("images");
+      const c = harnais.courbes;
+      const tl = gsap.timeline({ paused: true });
+      // La bande arrive de la droite, image par image ; la première est déjà dans le cadre sur la coupe.
+      tl.fromTo(".images-vue", { x: 520 }, { x: 0, ease: c.entree, duration: s.d(3), stagger: harnais.decalages.liste }, s.t(0));
+      tl.fromTo("#images-fixes", { y: 50, opacity: 0 }, { y: 0, opacity: 1, ease: c.entreeDouce, duration: s.d(2, 2) }, s.t(2));
+      tl.fromTo("#images-et", { opacity: 0 }, { opacity: 1, ease: c.entreeDouce, duration: s.d(1, 4) }, s.t(4));
+      tl.fromTo("#images-mesures", { y: 50, opacity: 0 }, { y: 0, opacity: 1, ease: c.entreeDouce, duration: s.d(2, 4.5) }, s.t(4.5));
+      // Les barres de mesure poussent avec un ressort sur la taille.
+      tl.fromTo(".images-barre", { scaleY: 0 }, { scaleY: 1, ease: harnais.ressort(0.75), duration: s.d(2, 5), stagger: harnais.decalages.liste }, s.t(5));
+      // Sortie vers le haut.
+      tl.to("#images-bande", { y: -360, opacity: 0, ease: c.sortie, duration: s.d(1, 11) }, s.t(11));
+      tl.to("#images-legende", { y: -360, opacity: 0, ease: c.sortie, duration: s.d(0.8, 11.2) }, s.t(11.2));
+      window.__timelines["images"] = tl;
+    })();
+  </script>
+</template>

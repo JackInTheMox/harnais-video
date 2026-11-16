@@ -7,6 +7,7 @@ import { hyperframes, lireJson } from '../lib/hyperframes.mjs';
 import { preparer } from '../lib/preparer.mjs';
 import { sonAJour } from '../lib/rendre.mjs';
 import { analyserLook, analyserScene, depuisHyperframes, ecart } from './analyse.mjs';
+import { controleVoix } from './voix.mjs';
 
 export async function controlePreRendu(film) {
   const ecarts = [];
@@ -36,8 +37,11 @@ export async function controlePreRendu(film) {
   // La bande-son doit exister avant le lint : un <audio> sans fichier donne un rendu muet.
   try {
     await sonAJour(film);
+    const voix = controleVoix(film, charge.timeline, charge.harnais);
+    ecarts.push(...voix.ecarts);
+    passes.push(...voix.passes);
   } catch (e) {
-    ecarts.push(ecart('Bande-son', 'bloquant', `La bande-son n'a pas pu être calculée : ${e.message}`, { fichier: 'audio/bande.js' }));
+    ecarts.push(ecart('Son', 'bloquant', `Le son n'a pas pu être préparé : ${e.message}`));
   }
 
   const bande = path.join(film, 'audio', 'bande.js');

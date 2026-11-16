@@ -4,7 +4,7 @@ Un plugin Claude Code pour produire des vidéos motion de 5 à 90 secondes, avec
 
 Claude ne génère pas de vidéo : il écrit le code qui dessine chaque image, [HyperFrames](https://github.com/heygen-com/hyperframes) rend ce code en MP4, et des contrôles automatiques vérifient l'image et le son avant que vous regardiez le résultat. Quatre portes vous laissent valider avant chaque étape chère.
 
-> Version 0.1.0 : socle complet, sans voix ni sous-titres. Vérifié sur macOS ; la vérification Windows passe par GitHub Actions.
+> Version 0.2.0 : socle complet et première option, la voix de synthèse. Vérifié sur macOS ; la vérification Windows passe par GitHub Actions.
 
 Pour faire un film : [docs/guide-client.md](docs/guide-client.md).
 
@@ -24,7 +24,7 @@ Le dépôt est privé : git doit être connecté à votre compte GitHub (`gh aut
 Dans Claude Code :
 
 ```
-/plugin marketplace add <compte>/<depot>
+/plugin marketplace add JackInTheMox/harnais-video
 /plugin install harnais-video@harnais-video
 /harnais-video:installer
 ```
@@ -40,8 +40,9 @@ Pour mettre à jour : `/plugin marketplace update harnais-video`, puis `/harnais
 | `/harnais-video:installer` | Installe ou répare le socle, rend le film de bienvenue |
 | `/harnais-video:nouveau-film <nom>` | Crée le dossier d'un film (formats 16:9, 9:16, 1:1) |
 | `/harnais-video:porte <1-4> <ok\|refus> [motif]` | Enregistre la décision d'une porte |
+| `/harnais-video:option <lister\|ajouter\|retirer> [nom]` | Gère les options |
 
-Les autres skills se chargent seuls selon l'étape : `production` (le déroulé), `brief-motion`, `regles-motion`, `timeline`, `controle-rendu`, `revue-planche`.
+Les autres skills se chargent seuls selon l'étape : `production` (le déroulé), `brief-motion`, `regles-motion`, `timeline`, `controle-rendu`, `revue-planche`, `voix-script`.
 
 ## Comment ça marche
 
@@ -82,12 +83,31 @@ Chaque contrôle écrit un rapport qui ne montre que les écarts, avec leur vale
 
 Le rendu final est refusé tant que la porte 3 n'est pas validée. Deux refus de suite à la même porte arrêtent l'agent.
 
+## Options
+
+Le socle suffit pour des films motion avec un son généré par le code. Le reste s'ajoute une option à la fois.
+
+| Option | Pour quel besoin | Installe | État |
+|---|---|---|---|
+| `voix-synthese` | Explicatifs narrés, en français | Kokoro dans un environnement Python isolé, un modèle Whisper ; environ 1 Go ; demande Python 3 | Disponible |
+| Sous-titres | Réseaux sociaux, accessibilité | — | À venir |
+| Clonage de voix | Faire parler une personne réelle, avec son consentement écrit | — | À venir |
+| Musique fournie ou générée | Monter sur une piste existante, musique réaliste | — | À venir |
+| 3D réaliste | Scènes rendues dans Blender | — | À venir |
+
+```
+/harnais-video:option ajouter voix-synthese
+```
+
+L'option est installée dans `~/.harnais-video/options/`, vérifiée, puis testée sur une phrase. Avec une voix, trois contrôles s'ajoutent : chaque réplique dit bien son texte, aucune ne déborde, et la voix domine la musique d'au moins 10 LU. La musique baisse d'elle-même pendant que la voix parle.
+
 ## Ce qui est installé, et où
 
 | Emplacement | Contenu |
 |---|---|
 | Le plugin | Skills, hooks, contrôles et scripts. Mis à jour avec le plugin. |
 | `~/.harnais-video/deps/` | HyperFrames, Tone.js et GSAP, à versions fixées. |
+| `~/.harnais-video/options/` | Les options ajoutées, chacune dans son dossier. |
 | `~/.harnais-video/profil.json` | Version du socle, options actives, niveau d'accompagnement. |
 | `~/.harnais-video/bienvenue/` | Le film de bienvenue rendu sur votre machine. |
 
@@ -95,7 +115,7 @@ HyperFrames est lancé sans télémétrie ni mise à jour automatique. Le rendu 
 
 ## Films d'exemple
 
-`exemples/` contient les sources de trois films : `bienvenue` (5 s), `titre` (9 s, un carton-titre) et `lancement` (22 s, cinq scènes). Les deux derniers servent de films de référence pour étalonner les seuils.
+`exemples/` contient les sources de quatre films : `bienvenue` (5 s), `titre` (9 s, un carton-titre), `lancement` (22 s, cinq scènes) et `explicatif` (30 s, avec voix). Les trois derniers servent de films de référence pour étalonner les seuils.
 
 ## Développer le harnais
 
@@ -104,7 +124,7 @@ claude --plugin-dir .
 ```
 
 ```bash
-node --test tests/
+node --test "tests/*.test.mjs"
 ```
 
 ```bash
@@ -117,4 +137,4 @@ Les écarts entre cette version et la spécification d'origine sont dans [docs/e
 
 ## Licences des composants
 
-HyperFrames : Apache-2.0. Tone.js : MIT. GSAP : licence standard gratuite (interdit de construire un outil visuel d'animation concurrent de Webflow ; l'usage dans un film est libre). Police Outfit : SIL Open Font License 1.1.
+HyperFrames : Apache-2.0. Tone.js : MIT. Kokoro : Apache-2.0. Whisper : MIT. GSAP : licence standard gratuite (interdit de construire un outil visuel d'animation concurrent de Webflow ; l'usage dans un film est libre). Police Outfit : SIL Open Font License 1.1.

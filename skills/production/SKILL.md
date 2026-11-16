@@ -72,4 +72,7 @@ Le rapport indique pour chaque écart qui doit le corriger :
 
 ## Quand une demande dépasse le socle
 
-Le socle produit des films motion avec un son généré par le code. Une voix, des sous-titres, une musique fournie à caler ou de la 3D réaliste sont des options qui ne sont pas encore disponibles dans cette version. Le dire clairement à la personne au lieu de bricoler une solution hors du harnais.
+Le socle produit des films motion avec un son généré par le code. Tout le reste est une option :
+
+- **Une voix** : option `voix-synthese`. Si elle n'est pas active, proposer de l'ajouter (skill `option`), puis suivre le skill `voix-script`.
+- **Sous-titres, clonage de voix, musique fournie à caler, 3D réaliste** : pas encore disponibles. Le dire clairement à la personne au lieu de bricoler une solution hors du harnais.

@@ -1,5 +1,17 @@
 # Journal des changements
 
+## 0.2.0
+
+Première option : la voix de synthèse.
+
+- `/harnais-video:option` : lister, ajouter, retirer une option ; chaque option est vérifiée puis testée avant d'être activée.
+- Option `voix-synthese` : voix française locale (Kokoro), répliques déclarées dans `timeline.json`, calées sur les scènes, générées une fois puis reprises du cache.
+- Lexique de prononciation, qui ne change que ce que la voix lit.
+- La musique baisse d'elle-même pendant chaque réplique.
+- Trois contrôles bloquants : voix contre script (transcription Whisper, tolérante aux homophones), débordement d'une réplique, voix devant la musique d'au moins 10 LU.
+- Skills `option` et `voix-script` ; film de référence `explicatif` (30 s, quatre répliques).
+- Correction : la commande de tests fonctionne sous Windows.
+
 ## 0.1.0
 
 Première version : le socle de la spécification, sans voix ni sous-titres.

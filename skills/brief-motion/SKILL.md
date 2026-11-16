@@ -24,7 +24,8 @@ Le brief est écrit par la personne, avec ses mots : ni code couleur, ni BPM. L'
 
 - Un bloc obligatoire vide ou vague (« une vidéo sympa ») : poser une question précise, une par manque. Ne pas remplir à la place de la personne.
 - L'idée (bloc 2) doit tenir en une phrase. Si elle en fait trois, demander laquelle prime.
-- Durée hors de 5 à 90 secondes, voix, sous-titres, musique fournie ou 3D réaliste : hors du socle actuel. Le dire, et proposer ce qui est faisable.
+- Une voix demandée : c'est l'option `voix-synthese` (skill `option`). Si elle n'est pas active, proposer de l'ajouter avant de valider le brief.
+- Durée hors de 5 à 90 secondes, sous-titres, clonage de voix, musique fournie ou 3D réaliste : pas disponible. Le dire, et proposer ce qui est faisable.
 
 ### Traduire l'énergie en tempo
 

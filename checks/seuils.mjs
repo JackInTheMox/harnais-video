@@ -13,6 +13,8 @@ export const SEUILS = {
   lufsMax: -14,
   picVraiMax: -1,
   silenceDetection: { niveau_dB: -50, dureeMin_s: 0.5 },
+  // Voix : elle doit dominer la musique d'au moins cet écart pendant qu'elle parle.
+  voixDevantMusiqueMin_LU: 10,
   // Déterminisme : instants (part de la durée) capturés deux fois puis comparés.
   instantsDeterminisme: [0.25, 0.5, 0.75],
 };

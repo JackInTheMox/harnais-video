@@ -34,6 +34,7 @@ allowed-tools: Bash(node *)
 | `tenues` | Passages volontairement immobiles, en temps **de la scène** (0 = début de la scène) |
 | `silences` | Silences voulus, même format que les tenues ; sans `scene`, les temps sont ceux du film |
 | `affiche_temps` | Temps du film dont l'image sert d'affiche à la livraison |
+| `voix`, `mixage` | Répliques et niveaux d'un film avec voix : voir le skill `voix-script` |
 
 ## Calculer les durées
 

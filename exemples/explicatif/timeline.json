@@ -1,0 +1,31 @@
+{
+  "format": { "largeur": 1920, "hauteur": 1080, "ips": 30, "zone": "standard" },
+  "bpm": 100,
+  "scenes": [
+    { "id": "question", "debut_mesure": 0, "fin_mesure": 3 },
+    { "id": "images", "debut_mesure": 3, "fin_mesure": 6 },
+    { "id": "ecarts", "debut_mesure": 6, "fin_mesure": 9.5 },
+    { "id": "conclusion", "debut_mesure": 9.5, "fin_mesure": 12.5 }
+  ],
+  "tenues": [
+    { "scene": "question", "debut_temps": 3, "fin_temps": 11, "motif": "la question reste posée pendant que la voix la lit" },
+    { "scene": "images", "debut_temps": 7, "fin_temps": 11, "motif": "la bande d'images et les mesures restent posées pendant la voix" },
+    { "scene": "ecarts", "debut_temps": 8, "fin_temps": 13, "motif": "seul l'écart reste, le temps de le lire" },
+    { "scene": "conclusion", "debut_temps": 4, "fin_temps": 12, "motif": "conclusion posée jusqu'à la fin" }
+  ],
+  "silences": [],
+  "affiche_temps": 8,
+  "voix": {
+    "voix": "ff_siwis",
+    "vitesse": 0.9,
+    "langue": "fr",
+    "lexique": {},
+    "repliques": [
+      { "id": "question", "scene": "question", "debut_temps": 1.5, "texte": "Comment être sûr qu'une vidéo est bonne, avant même de la regarder ?" },
+      { "id": "images", "scene": "images", "debut_temps": 1.5, "texte": "Le harnais transforme le film en images fixes, et en mesures." },
+      { "id": "ecarts", "scene": "ecarts", "debut_temps": 1.5, "texte": "Il compare chaque mesure à un seuil, et ne vous montre que les écarts." },
+      { "id": "conclusion", "scene": "conclusion", "debut_temps": 1.5, "texte": "Vous ne regardez le film qu'une seule fois : quand il est prêt." }
+    ]
+  },
+  "mixage": { "voix": 1.45, "musique": 1, "musique_sous_voix": 0.2 }
+}

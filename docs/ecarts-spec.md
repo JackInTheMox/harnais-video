@@ -29,7 +29,7 @@ Ce que la version 0.1.0 fait autrement que la spécification « Harnais vidéo m
 | Coupes et transitions | Seules les coupes franches sont comparées aux débuts de scène. Les transitions progressives ne sont pas mesurées. |
 | Temps de lecture | Seuils de HyperFrames, non étalonnés. |
 | Mode d'accompagnement (guidé, standard, autonome) | Le champ existe dans `profil.json`, rien ne le lit encore. |
-| `/option ajouter`, voix, sous-titres, musique fournie, Blender | Versions 2 et 3. |
+| Sous-titres, clonage de voix, musique fournie, Blender | À venir. `/option` et la voix de synthèse sont faits (version 0.2.0). |
 | Relecture à froid par un sous-agent, correction mécanique du son | Version 2. L'écart de volume est déjà étiqueté « correction mécanique » dans le rapport. |
 | Mode dream, banc d'essai, `/mettre-a-jour` | Version 3. Le journal d'événements qui les alimentera est en place. |
 
@@ -42,6 +42,18 @@ Ce que la version 0.1.0 fait autrement que la spécification « Harnais vidéo m
 | lancement | 22 s | 5 | 9,7 s | 3 | volume 2,4 LU trop faible, corrigé par le gain |
 
 Sur le film « lancement », la lecture des planches a trouvé deux défauts que les contrôles automatiques n'avaient pas signalés : la première image de trois scènes était vide juste après la coupe, et un titre débordait du cadre pendant son entrée.
+
+## Voix de synthèse (version 0.2.0)
+
+| Sujet | Spécification | Version 0.2.0 | Raison |
+|---|---|---|---|
+| Voix contre script | « 0 mot manquant ou ajouté » | Comparaison tolérante aux homophones | Whisper écrit autrement ce qui se prononce pareil (« Arnais » pour « harnais ») ; une comparaison stricte signalerait des fautes qui n'existent pas. |
+| Régénération | « Régénérée si un mot diffère » | L'écart est rapporté, l'agent reformule ou complète le lexique | Régénérer la même phrase redonne la même erreur. |
+| Voix devant la musique | Non prévu | Contrôle bloquant : au moins 10 LU d'écart | Sur le film de référence, la voix n'était que 1,2 LU au-dessus de la musique avant réglage ; sans mesure, le défaut passait. |
+| Transcription | whisper.cpp | `hyperframes transcribe`, qui s'appuie sur whisper.cpp | Déjà fourni par HyperFrames. |
+| Python | « Pas de Python » dans le socle | Python 3 requis par l'option seulement, dans un environnement isolé | Kokoro est distribué en Python. Le socle reste sans Python. |
+
+Mesures sur le film `explicatif` (30 s, 4 scènes, 4 répliques) : rendu final en 11,6 s, 3 tours de boucle, une réplique reformulée après le contrôle voix contre script, mixage réglé en deux corrections mécaniques.
 
 ## Messages en anglais
 

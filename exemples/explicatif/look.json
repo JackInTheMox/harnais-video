@@ -1,0 +1,16 @@
+{
+  "langue": "fr",
+  "couleurs": {
+    "fond": "#10231c",
+    "encre": "#f3efe2",
+    "accent": "#f2b84b",
+    "secondaire": "#9fd0b4",
+    "voile": "#1c3a30"
+  },
+  "polices": {
+    "titre": { "famille": "Outfit", "fichier": "assets/fonts/Outfit-latin.woff2", "graisses": "100 900", "secours": "sans-serif" },
+    "texte": { "famille": "Outfit", "fichier": "assets/fonts/Outfit-latin.woff2", "graisses": "100 900", "secours": "sans-serif" }
+  },
+  "tailles": { "titre": 150, "sous-titre": 76, "texte": 50, "petit": 38 },
+  "espaces": { "marge": 150 }
+}
