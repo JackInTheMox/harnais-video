@@ -4,7 +4,7 @@ Un plugin Claude Code pour produire des vidéos motion de 5 à 90 secondes, avec
 
 Claude ne génère pas de vidéo : il écrit le code qui dessine chaque image, [HyperFrames](https://github.com/heygen-com/hyperframes) rend ce code en MP4, et des contrôles automatiques vérifient l'image et le son avant que vous regardiez le résultat. Quatre portes vous laissent valider avant chaque étape chère.
 
-> Version 0.3.0 : socle complet et deux options, la voix de synthèse et les sous-titres. Vérifié sur macOS ; la vérification Windows passe par GitHub Actions.
+> Version 0.4.0 : socle complet, relecture à froid, et deux options, la voix de synthèse et les sous-titres. Vérifié sur macOS ; la vérification Windows passe par GitHub Actions.
 
 Pour faire un film : [docs/guide-client.md](docs/guide-client.md).
 
@@ -42,7 +42,7 @@ Pour mettre à jour : `/plugin marketplace update harnais-video`, puis `/harnais
 | `/harnais-video:porte <1-4> <ok\|refus> [motif]` | Enregistre la décision d'une porte |
 | `/harnais-video:option <lister\|ajouter\|retirer> [nom]` | Gère les options |
 
-Les autres skills se chargent seuls selon l'étape : `production` (le déroulé), `brief-motion`, `regles-motion`, `timeline`, `controle-rendu`, `revue-planche`, `voix-script`, `sous-titres`.
+Les autres skills se chargent seuls selon l'étape : `production` (le déroulé), `brief-motion`, `regles-motion`, `timeline`, `controle-rendu`, `revue-planche`, `relecture-a-froid`, `voix-script`, `sous-titres`.
 
 ## Comment ça marche
 
@@ -70,6 +70,7 @@ mon-film/
 |---|---|---|
 | Garde de pré-rendu | Hook avant toute commande de rendu | Déterminisme, couleurs et polices en dur, polices interdites, caractères absents de la police, lint. Le rendu est bloqué tant qu'un écart reste. |
 | Images clés | Fin d'écriture d'une scène | Texte hors cadre ou superposé, contraste, temps de lecture ; planches à lire |
+| Relecture à froid | Avant la porte 3 | Un sous-agent qui n'a vu ni le code ni la conversation relit les planches contre le brief : contenu manquant, élément refusé, texte illisible, idée qui ne passe pas |
 | Rendu complet | Hook après le rendu final | Format, coupes sur les temps, images noires ou figées, volume, pic vrai, silences, déterminisme |
 
 Chaque contrôle écrit un rapport qui ne montre que les écarts, avec leur valeur au seuil : « Coupe à l'image 153 : 33 images de retard sur la mesure 2,00 (≈ 1100 ms) ».
@@ -81,7 +82,7 @@ Chaque contrôle écrit un rapport qui ne montre que les écarts, avec leur vale
 3. **Animatique** — la planche contact et un brouillon vidéo, avant le rendu final.
 4. **Visionnage** — le film fini, puis la livraison.
 
-Le rendu final est refusé tant que la porte 3 n'est pas validée. Deux refus de suite à la même porte arrêtent l'agent.
+La porte 3 n'est validée qu'après la relecture à froid ; la personne peut passer outre, avec un motif. Le rendu final est refusé tant que la porte 3 n'est pas validée. Deux refus de suite à la même porte arrêtent l'agent.
 
 ## Options
 

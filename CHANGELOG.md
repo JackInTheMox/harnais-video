@@ -1,5 +1,14 @@
 # Journal des changements
 
+## 0.4.0
+
+La relecture à froid (boucle 3 de la spécification).
+
+- Avant la porte 3, un sous-agent `relecteur` qui n'a vu ni le code ni la conversation relit les planches contre le brief. Il ne reçoit qu'un dossier : la consigne, le brief, les planches.
+- `lib/relecture.mjs preparer` puis `enregistrer` : ses écarts entrent dans un rapport comme les autres contrôles. Une réponse illisible, ou qui n'a pas ouvert toutes les planches, ne compte pas.
+- La porte 3 est refusée tant que la relecture n'est pas faite, sans écart bloquant, sur la version actuelle du film et du brief. La personne peut passer outre avec un motif (`--malgre-relecture`), et c'est journalisé.
+- Skill `relecture-a-froid`.
+
 ## 0.3.0
 
 Deuxième option : les sous-titres.

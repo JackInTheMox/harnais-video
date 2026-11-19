@@ -20,10 +20,10 @@ L'agent travaille seul entre les portes. À chaque porte, il s'arrête, montre c
 | 1. Brief | Vérifie les sept blocs, pose les questions manquantes, annonce les valeurs par défaut | `brief-motion` | **1** — le brief et les valeurs par défaut |
 | 2. Variantes de look | Écrit trois looks à partir du même brief, rend une image de chacun | `brief-motion` | **2** — la personne choisit ; la variante devient `look.json` |
 | 3. Timeline et scènes | Écrit `timeline.json` (tempo, scènes en mesures, tenues), puis le code des scènes et la bande-son | `timeline`, `regles-motion` | — |
-| 4. Boucle des images clés | Contrôle, lit la planche, corrige, jusqu'à zéro écart bloquant ; puis rend le brouillon | `controle-rendu`, `revue-planche` | **3** — l'animatique : planche contact et brouillon vidéo |
+| 4. Boucle des images clés | Contrôle, lit la planche, corrige, jusqu'à zéro écart bloquant ; fait relire l'animatique à froid par un sous-agent ; puis rend le brouillon | `controle-rendu`, `revue-planche`, `relecture-a-froid` | **3** — l'animatique : planche contact et brouillon vidéo |
 | 5. Rendu complet et son | Rend le film, lit le rapport final, corrige les écarts restants | `controle-rendu` | **4** — visionnage final, puis livraison |
 
-Le rendu final est l'étape la plus chère : il ne part qu'après la porte 3. Un hook le refuse sinon.
+Le rendu final est l'étape la plus chère : il ne part qu'après la porte 3. Un hook le refuse sinon. La porte 3 elle-même est refusée tant que la relecture à froid n'a pas été faite, sans écart bloquant, sur la version actuelle du film.
 
 ## Commandes
 
@@ -33,6 +33,8 @@ Toutes se lancent depuis le dossier du film.
 |---|---|
 | Contrôler le code sans rendre | `node "${CLAUDE_PLUGIN_ROOT}/checks/controler.mjs" pre-rendu` |
 | Contrôler les images clés | `node "${CLAUDE_PLUGIN_ROOT}/checks/controler.mjs" images-cles` |
+| Préparer la relecture à froid | `node "${CLAUDE_PLUGIN_ROOT}/lib/relecture.mjs" preparer` |
+| Enregistrer la relecture | `node "${CLAUDE_PLUGIN_ROOT}/lib/relecture.mjs" enregistrer` |
 | Rendre le brouillon (animatique) | `node "${CLAUDE_PLUGIN_ROOT}/lib/rendre.mjs" . --brouillon` |
 | Rendre le film final | `node "${CLAUDE_PLUGIN_ROOT}/lib/rendre.mjs" .` |
 | Contrôler le rendu final | `node "${CLAUDE_PLUGIN_ROOT}/checks/controler.mjs" rendu-complet` |
