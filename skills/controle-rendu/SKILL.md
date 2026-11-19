@@ -32,7 +32,7 @@ Le rapport ne montre que ce qui demande une action. Chaque ligne donne l'écart 
 
 Traiter dans cet ordre :
 
-1. **Correction mécanique** : changer le nombre en cause (le gain de sortie pour un volume). Ne pas réécrire la scène.
+1. **Correction mécanique** : le volume et le pic vrai du rendu final sont corrigés tout seuls, juste après le rendu, sans réencoder l'image ; le rendu l'annonce en une ligne et le rapport le rappelle. Si un écart de volume reste au rapport, la correction automatique a échoué : changer alors le nombre en cause (gain de sortie de `audio/bande.js`, ou `mixage`). Ne pas réécrire la scène. L'écart entre la voix et la musique n'est jamais corrigé automatiquement.
 2. **À corriger dans le code** : corriger la cause, pas le symptôme. Un texte hors cadre se corrige dans la mise en page, pas en le rétrécissant jusqu'à l'illisible.
 3. **Avertissements** : les corriger s'ils sont peu coûteux, sinon les noter dans `journal.md` avec la raison.
 

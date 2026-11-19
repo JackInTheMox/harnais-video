@@ -1,5 +1,15 @@
 # Journal des changements
 
+## 0.5.0
+
+La correction mécanique du son (boucle 5 de la spécification).
+
+- Après chaque rendu final, si le volume sort de −16 à −14 LUFS ou si le pic vrai dépasse −1 dBTP, la piste audio est corrigée par ffmpeg : un simple gain quand il suffit, un limiteur en plus quand les pics l'exigent. L'image n'est pas réencodée.
+- Quatre essais au plus, chacun depuis la piste d'origine ; le fichier n'est remplacé que si la mesure finale est conforme. Sinon il reste tel quel et l'écart apparaît au rapport.
+- La correction est journalisée (mesures avant et après, réglage) et rappelée dans le rapport du rendu complet.
+- Désactivable par film : `"mixage": { "correction_auto": false }`.
+- Ne corrige pas l'écart entre la voix et la musique : il reste un réglage de mixage.
+
 ## 0.4.0
 
 La relecture à froid (boucle 3 de la spécification).

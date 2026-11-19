@@ -59,7 +59,7 @@ Dans ces trois cas, ne pas livrer et ne pas tenter un essai de plus. Écrire dan
 
 Le rapport indique pour chaque écart qui doit le corriger :
 
-- **correction mécanique** : un réglage chiffré (le volume). Changer le nombre, ne pas réécrire la scène.
+- **correction mécanique** : un réglage chiffré (le volume). Le rendu final corrige seul le volume et le pic vrai ; s'il reste un écart, changer le nombre, ne pas réécrire la scène.
 - **à corriger dans le code** : une coupe décalée, un texte hors cadre, une couleur en dur.
 - **décision humaine** : le ressenti et les choix. Poser la question, ne pas trancher à la place de la personne.
 

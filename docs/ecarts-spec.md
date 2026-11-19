@@ -31,7 +31,7 @@ Ce que la version 0.1.0 fait autrement que la spécification « Harnais vidéo m
 | Mode d'accompagnement (guidé, standard, autonome) | Le champ existe dans `profil.json`, rien ne le lit encore. |
 | Clonage de voix, musique fournie, Blender | À venir. `/option`, la voix de synthèse (0.2.0) et les sous-titres (0.3.0) sont faits. |
 | Sous-titres incrustés par ffmpeg | Dessinés dans la page du film, pas par ffmpeg : le ffmpeg courant n'a pas toujours `libass`, et la page garde la police et les couleurs du look. Un `.srt` est livré à part. |
-| Correction mécanique du son, mode autonome | Version 2. La relecture à froid est faite (0.4.0). L'écart de volume est déjà étiqueté « correction mécanique » dans le rapport. |
+| Mode autonome | Version 2. La relecture à froid (0.4.0) et la correction mécanique du son (0.5.0) sont faites. L'écart de volume est déjà étiqueté « correction mécanique » dans le rapport. |
 | Mode dream, banc d'essai, `/mettre-a-jour` | Version 3. Le journal d'événements qui les alimentera est en place. |
 
 ## Mesures relevées sur les films de référence (Mac mini M6)

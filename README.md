@@ -4,7 +4,7 @@ Un plugin Claude Code pour produire des vidéos motion de 5 à 90 secondes, avec
 
 Claude ne génère pas de vidéo : il écrit le code qui dessine chaque image, [HyperFrames](https://github.com/heygen-com/hyperframes) rend ce code en MP4, et des contrôles automatiques vérifient l'image et le son avant que vous regardiez le résultat. Quatre portes vous laissent valider avant chaque étape chère.
 
-> Version 0.4.0 : socle complet, relecture à froid, et deux options, la voix de synthèse et les sous-titres. Vérifié sur macOS ; la vérification Windows passe par GitHub Actions.
+> Version 0.5.0 : socle complet, relecture à froid, correction automatique du son, et deux options, la voix de synthèse et les sous-titres. Vérifié sur macOS ; la vérification Windows passe par GitHub Actions.
 
 Pour faire un film : [docs/guide-client.md](docs/guide-client.md).
 
@@ -71,6 +71,7 @@ mon-film/
 | Garde de pré-rendu | Hook avant toute commande de rendu | Déterminisme, couleurs et polices en dur, polices interdites, caractères absents de la police, lint. Le rendu est bloqué tant qu'un écart reste. |
 | Images clés | Fin d'écriture d'une scène | Texte hors cadre ou superposé, contraste, temps de lecture ; planches à lire |
 | Relecture à froid | Avant la porte 3 | Un sous-agent qui n'a vu ni le code ni la conversation relit les planches contre le brief : contenu manquant, élément refusé, texte illisible, idée qui ne passe pas |
+| Correction du son | Dans le rendu final | Volume et pic vrai ramenés dans la norme par ffmpeg (gain, limiteur si besoin), sans réencoder l'image et sans solliciter l'agent |
 | Rendu complet | Hook après le rendu final | Format, coupes sur les temps, images noires ou figées, volume, pic vrai, silences, déterminisme |
 
 Chaque contrôle écrit un rapport qui ne montre que les écarts, avec leur valeur au seuil : « Coupe à l'image 153 : 33 images de retard sur la mesure 2,00 (≈ 1100 ms) ».

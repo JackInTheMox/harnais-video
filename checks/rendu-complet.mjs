@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { chargerFilm } from '../lib/grille.mjs';
+import { lireJournal } from '../lib/journal.mjs';
 import { hyperframes, lireJson } from '../lib/hyperframes.mjs';
 import { flux, sortieFiges, sortieNoirs, sortieSilences, volume } from '../lib/mesures.mjs';
 import {
@@ -63,6 +64,16 @@ export async function controleRenduComplet(film, { fichier = null, determinisme 
     if (attendDuSon) ecarts.push(ecart('Son', 'bloquant', 'Le film a une bande-son mais le rendu n\'a pas de piste audio.'));
     else passes.push('film sans bande-son');
   } else {
+    // Si le dernier rendu final a été corrigé automatiquement, le rapport le dit.
+    if (!fichier) {
+      const journal = lireJournal(film);
+      const dernier = journal.findLastIndex((e) => e.type === 'rendu' && !e.brouillon);
+      const c = dernier > 0 ? journal[dernier - 1] : null;
+      if (c?.type === 'correction-son' && c.etat === 'corrige') {
+        const v = (n) => n.toFixed(1).replace('.', ',').replace('-', '−');
+        passes.push(`son corrigé automatiquement après le rendu : ${v(c.avant.lufs)} → ${v(c.apres.lufs)} LUFS, pic ${v(c.avant.pic_vrai)} → ${v(c.apres.pic_vrai)} dBTP`);
+      }
+    }
     noter(comparerVolume(volume(mp4)), `volume entre ${SEUILS.lufsMin} et ${SEUILS.lufsMax} LUFS, pic vrai ≤ ${SEUILS.picVraiMax} dBTP`);
     noter(
       comparerSilences(
