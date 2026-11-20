@@ -1,5 +1,15 @@
 # Journal des changements
 
+## 0.6.0
+
+Les niveaux d'accompagnement, dont le mode autonome. La version 2 de la spécification est complète.
+
+- `/harnais-video:accompagnement <guide|standard|autonome>` règle le niveau pour tous les films ; `"accompagnement"` dans `timeline.json` le fixe pour un seul film. Le mode en vigueur est rappelé à l'agent au début de chaque session.
+- Mode autonome : les portes 2 (look) et 3 (animatique) deviennent des contrôles automatiques, enregistrés par `porte.mjs <2|3> auto`. La porte 2 demande une raison écrite ; la porte 3 demande des images clés et une relecture à froid sans écart bloquant, sur la version actuelle du film. Les portes 1 et 4 restent à la personne.
+- Ces décisions sont journalisées « par le harnais » et listées par `accompagnement.mjs etat`, pour être montrées à la porte 4.
+- Chaque contrôle journalise la version du film qu'il a vue : un contrôle fait avant une retouche ne compte plus.
+- Mode guidé : l'agent annonce chaque étape et explique chaque écart. C'est une consigne, sans contrôle.
+
 ## 0.5.0
 
 La correction mécanique du son (boucle 5 de la spécification).

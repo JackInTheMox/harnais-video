@@ -1,7 +1,7 @@
 ---
 name: porte
 description: Enregistre la décision d'une des quatre portes de validation d'un film (1 brief, 2 look, 3 animatique, 4 visionnage final) dans le journal du film. À utiliser à chaque porte, dès que la personne a répondu : valider, ou refuser avec son motif. La porte 4 validée déclenche la livraison.
-argument-hint: "<1|2|3|4> <ok|refus> [motif en une ligne]"
+argument-hint: "<1|2|3|4> <ok|refus|auto> [motif en une ligne]"
 allowed-tools: Bash(node *)
 ---
 
@@ -24,6 +24,7 @@ Depuis le dossier du film :
 node "${CLAUDE_PLUGIN_ROOT}/lib/porte.mjs" <1|2|3|4> <ok|refus> "<motif>"
 ```
 
+- `auto` à la place de `ok` : en mode autonome seulement, pour les portes 2 et 3, validées par le harnais si ses contrôles sont au vert (skill `accompagnement`). `ok` reste réservé à une réponse de la personne.
 - Un refus exige un motif en une ligne, dans les mots de la personne.
 - Les portes se valident dans l'ordre : la commande refuse la porte 3 si la porte 2 n'est pas validée.
 - Porte 4 validée : la commande crée `livraison/` (MP4, affiche, planche contact, dernier rapport).

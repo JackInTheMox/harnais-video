@@ -5,6 +5,7 @@
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { journaliser, trouverFilm } from '../lib/journal.mjs';
+import { empreinteRelecture } from '../lib/portes.mjs';
 import { controleImagesCles } from './images-cles.mjs';
 import { controlePreRendu } from './pre-rendu.mjs';
 import { ecrireRapport } from './rapport.mjs';
@@ -23,6 +24,8 @@ export async function controler(etape, film, options = {}) {
     iteration: rapport.iteration,
     bloquants: bloquants.length,
     avertissements: ecarts.length - bloquants.length,
+    // Version du film contrôlée : la porte 3 automatique refuse un contrôle fait sur une autre version.
+    empreinte: empreinteRelecture(film),
     // Types d'écart et niveau de correction seulement : jamais le contenu du film.
     ecarts: ecarts.map((e) => ({ controle: e.controle, niveau: e.niveau, correction: e.correction, code: e.code })),
   });

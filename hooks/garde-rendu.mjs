@@ -25,7 +25,8 @@ if (!rendu.film) process.exit(0);
 if (!rendu.brouillon && !porteValidee(rendu.film, 3)) {
   bloquer(
     'Rendu final refusé : la porte 3 (animatique) n\'est pas validée. ' +
-      'Rendre d\'abord un brouillon (--brouillon), le montrer avec la planche contact, puis enregistrer la décision avec /harnais-video:porte.',
+      'Rendre d\'abord un brouillon (--brouillon), le montrer avec la planche contact, puis enregistrer la décision avec /harnais-video:porte. ' +
+      'En mode autonome : `porte.mjs 3 auto`, qui la valide si les images clés et la relecture à froid sont au vert.',
   );
 }
 

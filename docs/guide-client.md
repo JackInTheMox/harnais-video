@@ -37,6 +37,18 @@ Claude travaille seul entre quatre moments où il s'arrête et vous demande votr
 
 Pour refuser, dites pourquoi en une phrase : Claude reprend seulement ce qui est visé. Après deux refus de suite à la même porte, il s'arrête et vous demande comment continuer.
 
+### Plus ou moins d'arrêts
+
+Vous pouvez régler combien Claude vous sollicite, à tout moment :
+
+| Vous écrivez | Ce qui change |
+|---|---|
+| `/harnais-video:accompagnement guide` | Claude annonce chaque étape et explique chaque écart en mots simples. |
+| `/harnais-video:accompagnement standard` | Le réglage de départ : les quatre portes. |
+| `/harnais-video:accompagnement autonome` | Vous validez le brief, puis Claude enchaîne jusqu'au film fini. Il choisit le look et vous dit pourquoi ; l'animatique est validée par les contrôles et par une relecture indépendante. Vous regardez le film à la fin, avec la liste de ce qui a été décidé sans vous. |
+
+En mode autonome, soignez le brief : c'est votre seule occasion de préciser avant le visionnage. Si le look ne vous convient pas à la fin, refusez en le disant : Claude vous proposera trois variantes à choisir.
+
 ## 4. Récupérer le film
 
 Après la porte 4, le dossier `livraison/` contient :

@@ -15,6 +15,8 @@ Lire dans cet ordre : `journal.md`, `timeline.json`, le dernier `reports/iterati
 
 L'agent travaille seul entre les portes. À chaque porte, il s'arrête, montre ce qu'il y a à valider et attend la décision de la personne, qu'il enregistre avec `/harnais-video:porte`.
 
+Le niveau d'accompagnement, rappelé au début de la session, module ce déroulé (skill `accompagnement`) : en mode **guidé**, expliquer chaque étape et chaque écart ; en mode **autonome**, les portes 2 et 3 sont validées par le harnais (`porte.mjs <2|3> auto`) et l'agent enchaîne de la porte 1 jusqu'au rendu final contrôlé. Les portes 1 et 4 restent à la personne dans tous les modes.
+
 | Étape | Ce que fait l'agent | Skill | Porte |
 |---|---|---|---|
 | 1. Brief | Vérifie les sept blocs, pose les questions manquantes, annonce les valeurs par défaut | `brief-motion` | **1** — le brief et les valeurs par défaut |
@@ -35,6 +37,7 @@ Toutes se lancent depuis le dossier du film.
 | Contrôler les images clés | `node "${CLAUDE_PLUGIN_ROOT}/checks/controler.mjs" images-cles` |
 | Préparer la relecture à froid | `node "${CLAUDE_PLUGIN_ROOT}/lib/relecture.mjs" preparer` |
 | Enregistrer la relecture | `node "${CLAUDE_PLUGIN_ROOT}/lib/relecture.mjs" enregistrer` |
+| Voir le niveau d'accompagnement | `node "${CLAUDE_PLUGIN_ROOT}/lib/accompagnement.mjs" etat` |
 | Rendre le brouillon (animatique) | `node "${CLAUDE_PLUGIN_ROOT}/lib/rendre.mjs" . --brouillon` |
 | Rendre le film final | `node "${CLAUDE_PLUGIN_ROOT}/lib/rendre.mjs" .` |
 | Contrôler le rendu final | `node "${CLAUDE_PLUGIN_ROOT}/checks/controler.mjs" rendu-complet` |
