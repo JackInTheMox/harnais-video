@@ -1,0 +1,13 @@
+{
+  "langue": "fr",
+  "couleurs": {
+    "fond": "#fff4e0",
+    "encre": "#3b1f0e",
+    "accent": "#b8323f",
+    "secondaire": "#5f6f52"
+  },
+  "polices": {
+    "titre": { "famille": "Outfit", "fichier": "assets/fonts/Outfit-latin.woff2", "graisses": "100 900", "secours": "sans-serif" },
+    "texte": { "famille": "Outfit", "fichier": "assets/fonts/Outfit-latin.woff2", "graisses": "100 900", "secours": "sans-serif" }
+  }
+}

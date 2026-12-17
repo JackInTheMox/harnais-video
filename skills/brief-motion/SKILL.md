@@ -48,6 +48,10 @@ Les interdits généraux s'appliquent toujours, sans les redemander : pas d'imag
 
 Proposer trois variantes réellement différentes (pas trois nuances de la même), pour que la personne choisisse au lieu de dépendre du premier tirage.
 
+### Si le film a déjà un habillage
+
+`look.json` contient alors `"charte": { "source": "habillage …" }`. Les trois variantes emploient ses couleurs et ses polices, sans en ajouter : fond clair, fond sombre, couleur d'accent dominante. Recopier le bloc `charte` dans chaque variante, et suivre `consignes.md` s'il existe.
+
 ### Si la personne a un site ou une charte
 
 ```

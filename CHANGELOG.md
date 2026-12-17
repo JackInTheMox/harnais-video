@@ -1,5 +1,16 @@
 # Journal des changements
 
+## 0.7.0
+
+L'habillage : la marque d'une entreprise, dans un dossier à part.
+
+- Un habillage contient `habillage.json` et `look.json`, et au besoin un lexique de prononciation, des consignes, des polices et des logos. Il vit hors du plugin : le harnais ne contient aucune marque.
+- `node lib/habillage.mjs choisir <dossier>` le retient pour les prochains films ; `--habillage <dossier>` ou `--sans-habillage` à la création d'un film l'emporte.
+- Il est copié dans le film : un film ancien garde la marque avec laquelle il a été validé.
+- Le lexique de l'habillage sert à tous ses films. Celui de `timeline.json` l'emporte.
+- Un habillage incomplet est refusé, avec la liste de ce qui manque, avant de créer le film.
+- Skill `habillage` ; modèle à copier dans `habillages/modele/`.
+
 ## 0.6.0
 
 Les niveaux d'accompagnement, dont le mode autonome. La version 2 de la spécification est complète.

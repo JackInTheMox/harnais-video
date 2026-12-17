@@ -4,7 +4,7 @@ Un plugin Claude Code pour produire des vidéos motion de 5 à 90 secondes, avec
 
 Claude ne génère pas de vidéo : il écrit le code qui dessine chaque image, [HyperFrames](https://github.com/heygen-com/hyperframes) rend ce code en MP4, et des contrôles automatiques vérifient l'image et le son avant que vous regardiez le résultat. Quatre portes vous laissent valider avant chaque étape chère.
 
-> Version 0.6.0 : socle complet, relecture à froid, correction automatique du son, trois niveaux d'accompagnement dont un mode autonome, et deux options, la voix de synthèse et les sous-titres. Vérifié sur macOS ; la vérification Windows passe par GitHub Actions.
+> Version 0.7.0 : socle complet, habillage de marque, relecture à froid, correction automatique du son, trois niveaux d'accompagnement dont un mode autonome, et deux options, la voix de synthèse et les sous-titres. Vérifié sur macOS ; la vérification Windows passe par GitHub Actions.
 
 Pour faire un film : [docs/guide-client.md](docs/guide-client.md).
 
@@ -42,6 +42,7 @@ Pour mettre à jour : `/plugin marketplace update harnais-video`, puis `/harnais
 | `/harnais-video:porte <1-4> <ok\|refus> [motif]` | Enregistre la décision d'une porte |
 | `/harnais-video:option <lister\|ajouter\|retirer> [nom]` | Gère les options |
 | `/harnais-video:accompagnement [guide\|standard\|autonome]` | Règle le niveau d'accompagnement |
+| `/harnais-video:habillage <verifier\|choisir\|retirer\|etat> [dossier]` | Emploie la marque d'une entreprise |
 
 Les autres skills se chargent seuls selon l'étape : `production` (le déroulé), `brief-motion`, `regles-motion`, `timeline`, `controle-rendu`, `revue-planche`, `relecture-a-froid`, `voix-script`, `sous-titres`.
 
@@ -95,6 +96,27 @@ La porte 3 n'est validée qu'après la relecture à froid ; la personne peut pas
 | `autonome` | Après la porte 1, l'agent enchaîne jusqu'au film fini. La porte 2 (look) est validée par l'agent, qui écrit pourquoi ; la porte 3 (animatique) par le harnais, si les images clés et la relecture à froid sont sans écart bloquant. Les portes 1 et 4 restent à la personne, qui voit à la porte 4 ce qui a été décidé sans elle. |
 
 Le réglage vaut pour tous les films ; un film peut fixer le sien avec `"accompagnement"` dans `timeline.json`.
+
+## L'habillage : votre marque, à part
+
+Le harnais ne contient aucune marque. La vôtre tient dans un dossier, rangé où vous voulez :
+
+```
+mon-habillage/
+├─ habillage.json    nom et version
+├─ look.json         couleurs, polices, tailles
+├─ lexique.json      facultatif : prononciation des sigles
+├─ consignes.md      facultatif : règles de la marque, lues par l'agent
+└─ assets/           facultatif : polices .woff2, logos
+```
+
+Copiez `habillages/modele/`, remplacez les valeurs, puis :
+
+```
+/harnais-video:habillage choisir <dossier>
+```
+
+Les prochains films partent de cette marque. Elle est copiée dans chaque film : un film ancien ne change pas quand l'habillage change.
 
 ## Options
 
