@@ -4,7 +4,7 @@ import { blocsDuFilm, reglagesSousTitres, sousTitresDemandes } from '../lib/sous
 import { optionActive } from '../lib/options.mjs';
 import { lireManifeste, repliques } from '../lib/voix.mjs';
 import { ecart } from './analyse.mjs';
-import { appliquerLexique, comparerMots } from './analyse-voix.mjs';
+import { appliquerLexique, comparerAuScript } from './analyse-voix.mjs';
 import { SEUILS } from './seuils.mjs';
 
 const fr = (n, d = 2) => n.toFixed(d).replace('.', ',');
@@ -26,7 +26,7 @@ export function comparerSousTitres(blocs, { timeline, manifeste, reglages }) {
       continue;
     }
     if (!m.verifiee) continue; // déjà signalé par le contrôle de la voix
-    const c = comparerMots(appliquerLexique(affiche, timeline.voix?.lexique), m.entendu);
+    const c = comparerAuScript(appliquerLexique(affiche, timeline.voix?.lexique), m.entendu, timeline.voix?.lexique);
     if (c.manquants.length || c.ajoutes.length) {
       const details = [
         c.manquants.length ? `affiché mais pas dit : ${c.manquants.join(', ')}` : null,

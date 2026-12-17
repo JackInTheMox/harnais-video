@@ -9,6 +9,8 @@ L'habillage : la marque d'une entreprise, dans un dossier à part.
 - Il est copié dans le film : un film ancien garde la marque avec laquelle il a été validé.
 - Le lexique de l'habillage sert à tous ses films. Celui de `timeline.json` l'emporte.
 - Un habillage incomplet est refusé, avec la liste de ce qui manque, avant de créer le film.
+- Déclinaison d'entreprise : `entreprise.json` à la racine d'un clone du dépôt y livre une marque par défaut, sans changer une ligne de code.
+- Contrôle de la voix : un sigle du lexique bien prononcé n'est plus compté comme une erreur quand la transcription l'écrit « KYC » ou « K.Y.C. ».
 - Skill `habillage` ; modèle à copier dans `habillages/modele/`.
 
 ## 0.6.0

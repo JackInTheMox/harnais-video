@@ -5,7 +5,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { RACINE } from '../lib/chemins.mjs';
 import { chargerFilm } from '../lib/grille.mjs';
-import { appliquerHabillage, lireHabillage } from '../lib/habillage.mjs';
+import { appliquerHabillage, habillageEntreprise, lireHabillage } from '../lib/habillage.mjs';
 
 const MODELE = path.join(RACINE, 'habillages', 'modele');
 const temporaire = (nom) => mkdtempSync(path.join(os.tmpdir(), `harnais-${nom}-`));
@@ -76,4 +76,13 @@ test('sans voix, le lexique n\'ajoute rien à la timeline', () => {
   const f = film();
   appliquerHabillage(f, copieDuModele());
   assert.equal(chargerFilm(f).timeline.voix, undefined);
+});
+
+test('une déclinaison d\'entreprise livre sa marque par entreprise.json', () => {
+  const racine = temporaire('racine');
+  assert.equal(habillageEntreprise(racine), null);
+  ecrire(path.join(racine, 'entreprise.json'), { habillage: 'habillages/maison' });
+  assert.throws(() => habillageEntreprise(racine), /dossier du dépôt/);
+  cpSync(MODELE, path.join(racine, 'habillages', 'maison'), { recursive: true });
+  assert.equal(lireHabillage(habillageEntreprise(racine)).nom, 'modele');
 });

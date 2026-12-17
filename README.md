@@ -118,6 +118,10 @@ Copiez `habillages/modele/`, remplacez les valeurs, puis :
 
 Les prochains films partent de cette marque. Elle est copiée dans chaque film : un film ancien ne change pas quand l'habillage change.
 
+### Une déclinaison pour une entreprise
+
+Une entreprise peut cloner ce dépôt sur son propre serveur et y ajouter sa marque, sans changer une ligne de code : un dossier dans `habillages/`, un fichier `entreprise.json` (`{ "habillage": "habillages/ma-marque" }`), et un nom de catalogue différent dans `.claude-plugin/marketplace.json`. Ses collaborateurs ont alors la marque par défaut, et le dépôt continue de recevoir les mises à jour d'ici par un simple `git merge`.
+
 ## Options
 
 Le socle suffit pour des films motion avec un son généré par le code. Le reste s'ajoute une option à la fois.

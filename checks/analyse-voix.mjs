@@ -82,3 +82,18 @@ export function appliquerLexique(texte, lexique = {}) {
   }
   return t;
 }
+
+/**
+ * Compare ce qui a été dit à ce qui a été entendu, lexique compris. Quand la voix dit bien un sigle, la
+ * transcription l'écrit comme un sigle (« KYC », « K.Y.C. ») et non comme sa prononciation (« Kéy Ouaï Ci ») :
+ * chaque terme du lexique entendu est donc remis dans sa forme dite avant la comparaison.
+ */
+export function comparerAuScript(dit, entendu, lexique = {}) {
+  let e = entendu;
+  for (const [graphie, prononciation] of Object.entries(lexique)) {
+    const lettres = [...graphie].filter((c) => /[\p{L}\p{N}]/u.test(c));
+    if (lettres.length < 2) continue;
+    e = e.replace(new RegExp(`(?<![\\p{L}\\p{N}])${lettres.join('[.\\-\\s]*')}(?![\\p{L}\\p{N}])`, 'giu'), prononciation);
+  }
+  return comparerMots(dit, e);
+}

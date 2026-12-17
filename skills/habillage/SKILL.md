@@ -7,7 +7,9 @@ allowed-tools: Bash(node *)
 
 # Habillage
 
-Le harnais ne contient aucune marque. Un habillage vit hors du plugin, dans le dossier de la personne ou dans son propre dépôt. Ne jamais en écrire un dans le plugin : une mise à jour l'effacerait.
+Le harnais ne contient aucune marque. Un habillage vit hors du plugin, dans le dossier de la personne ou dans son propre dépôt. Ne jamais en écrire un dans le plugin installé : une mise à jour l'effacerait.
+
+Une entreprise peut livrer sa propre déclinaison du harnais, marque comprise (`entreprise.json` à la racine du dépôt). Sa marque sert alors par défaut, sans rien choisir ; `retirer` y ramène.
 
 ## Employer un habillage
 
