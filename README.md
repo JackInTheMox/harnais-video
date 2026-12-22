@@ -17,8 +17,6 @@ Pour faire un film : [docs/guide-client.md](docs/guide-client.md).
 | ffmpeg | `brew install ffmpeg` | `winget install Gyan.FFmpeg` |
 | Git | fourni avec macOS | `winget install Git.Git` |
 
-Le dépôt est privé : git doit être connecté à votre compte GitHub (`gh auth login`, puis `gh auth setup-git`).
-
 ## Installer
 
 Dans Claude Code :
