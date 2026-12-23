@@ -1,8 +1,10 @@
 name: Socle
 
 # Vérifie sur une machine vierge, Mac et Windows, que le socle s'installe et rend un film contrôlé.
+# Les branches de travail sont testées par leur pull request, pour ne pas lancer deux fois le même test.
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
