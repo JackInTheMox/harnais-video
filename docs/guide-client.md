@@ -34,11 +34,11 @@ Claude résume votre demande et pose ses questions à ce moment-là. Prenez le t
 
 ## 4. Laisser faire
 
-Claude invente l'histoire, dessine, écrit la musique et choisit ses outils. Le film est ensuite contrôlé par un programme, puis relu par un agent qui n'a rien vu du travail. Cet agent dit ce qu'il a compris, puis le compare à votre brief.
+Claude invente l'histoire, dessine, écrit la musique et choisit ses outils. Il dispose de deux bibliothèques, l'une pour raconter et l'autre pour dessiner, où il puise s'il le souhaite. Si vous avez un style en tête, écrivez-le dans le brief. Il peut confier une correction simple à un modèle plus léger ; dites-lui si vous préférez un seul modèle partout. Le film est ensuite contrôlé par un programme, puis relu par un agent qui n'a rien vu du travail. Cet agent dit ce qu'il a compris, puis le compare à votre brief.
 
 ## 5. Regarder le film
 
-On vous montre le film, ce que le relecteur a compris, et les remarques qui restent. Regardez-le avec le son : la musique et le mouvement ne sont jugés par personne d'autre que vous.
+On vous montre le film, ce que le relecteur a compris, et les remarques qui restent, par exemple un moment où il y a trop à lire à la fois. Regardez-le avec le son : la musique et le mouvement ne sont jugés par personne d'autre que vous.
 
 - Il vous convient : dites-le. Le dossier `livraison/` contient le MP4, une affiche, une planche contact et le dernier contrôle.
 - Il ne vous convient pas : dites pourquoi en une phrase. Claude reprend seulement ce qui est visé. Après deux refus de suite, il s'arrête et vous demande comment continuer.

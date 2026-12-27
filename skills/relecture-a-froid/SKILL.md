@@ -33,6 +33,7 @@ Ne lui dire ni le sujet du film, ni ce qui vient d'être corrigé, ni ce que vou
 | Écart | Suite |
 |---|---|
 | Vérité, contenu, refus, lisibilité | Bloquant. Corriger le film, le contrôler, puis relire avec un nouveau relecteur |
+| Attention | Un conseil : trop de choses à lire ou à suivre en même temps. Ouvrir l'image citée et alléger ce moment comme vous voulez : espacer, retirer, grouper, effacer ce qui est déjà lu |
 | Goût | Un conseil. À vous de juger, et à montrer au visionnage |
 | Réponse incomplète | Elle ne compte pas. Relancer un nouveau relecteur |
 

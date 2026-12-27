@@ -11,12 +11,13 @@ test('sans écart, le rapport garde ce que le relecteur a compris', () => {
   assert.match(r.passes[1], /écrit moins de code/);
 });
 
-test('la vérité, le contenu, les refus et la lisibilité bloquent ; le goût jamais', () => {
-  const types = ['verite', 'contenu', 'refus', 'lisibilite', 'gout', 'inconnu'];
+test('la vérité, le contenu, les refus et la lisibilité bloquent ; l\'attention et le goût jamais', () => {
+  const types = ['verite', 'contenu', 'refus', 'lisibilite', 'attention', 'gout', 'inconnu'];
   const { ecarts } = lireReponse(reponse(types.map((type) => ({ type, gravite: 'bloquant', instant_s: 4.5, constat: 'Vu.', attendu: 'Autre.' }))), IMAGES);
-  assert.deepEqual(ecarts.map((e) => e.niveau), ['bloquant', 'bloquant', 'bloquant', 'bloquant', 'avertissement', 'avertissement']);
+  assert.deepEqual(ecarts.map((e) => e.niveau), ['bloquant', 'bloquant', 'bloquant', 'bloquant', 'avertissement', 'avertissement', 'avertissement']);
+  assert.equal(ecarts[4].controle, 'Attention');
   assert.equal(ecarts[0].message, 'À 4,5 s : Vu. Attendu : Autre.');
-  assert.equal(ecarts[4].correction, 'humain');
+  assert.ok(ecarts.slice(4).every((e) => e.correction === 'humain'));
 });
 
 test('une réponse incomplète ou une planche non ouverte ne compte pas', () => {
@@ -32,6 +33,7 @@ test('la consigne fait regarder avant de lire, sans rien dire du film ni du code
   assert.ok(c.indexOf('planche-01.jpg') < c.indexOf('ensuite/brief.md'));
   assert.match(c, /`ensuite\/sources\/fiche\.json`/);
   assert.match(c, /#14B8A6/);
+  assert.match(c, /`attention`.*conseil/);
   assert.doesNotMatch(c, /atelier|film\.json/);
 });
 
