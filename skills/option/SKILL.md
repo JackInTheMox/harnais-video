@@ -1,13 +1,13 @@
 ---
 name: option
-description: Liste, ajoute ou retire une option du harnais vidéo (voix de synthèse et sous-titres aujourd'hui ; clonage de voix, musique et 3D à venir). À utiliser quand la personne demande une option par son nom, ou dès qu'une demande dépasse le socle — une voix, une narration, un texte à dire, des sous-titres — au lieu de bricoler une solution hors du harnais.
+description: Liste, ajoute ou retire une option du harnais vidéo (voix de synthèse et sous-titres aujourd'hui ; clonage de voix et 3D à venir). À utiliser quand la personne demande une option par son nom, ou dès qu'une demande dépasse le socle — une voix, une narration, un texte à dire, des sous-titres — au lieu de bricoler une solution hors du harnais.
 argument-hint: "<lister|ajouter|retirer> [nom]"
 allowed-tools: Bash(node *)
 ---
 
 # Options du harnais
 
-Le socle suffit pour des films motion avec un son généré par le code. Tout le reste est une option, ajoutée une à la fois, quand le besoin apparaît.
+Le socle suffit pour un film sans voix. Le reste s'ajoute une option à la fois, quand le besoin apparaît.
 
 ## Voir ce qui existe
 
@@ -19,7 +19,7 @@ node "${CLAUDE_PLUGIN_ROOT}/lib/option.mjs" lister
 |---|---|---|
 | `voix-synthese` | Explicatifs narrés, en français | Disponible |
 | `sous-titres` | Films vus sans le son ; demande `voix-synthese`, n'installe rien | Disponible |
-| Clonage de voix, musique fournie, musique générée, 3D réaliste | — | À venir : le dire, ne pas les simuler |
+| Clonage de voix, musique générée par un modèle, 3D réaliste | | À venir : le dire, ne pas les simuler |
 
 ## Ajouter une option
 

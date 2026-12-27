@@ -1,5 +1,31 @@
 # Journal des changements
 
+## 0.8.0
+
+Le mode libre remplace l'ancien déroulé. **Rupture : un film fait avec la version 0.7 ou plus ancienne ne se rend plus.** Pour le retoucher, garder la version 0.7.0.
+
+- L'agent est libre de l'histoire, du dessin, du rythme, de la musique et des outils. Dans des essais à l'aveugle, les films faits librement ont été préférés trois fois sur trois.
+- Deux portes au lieu de quatre : `brief` avant de fabriquer, `film` au visionnage. Les deux restent à la personne.
+- Un seul contrôle, sur `film.mp4`, quel que soit l'outil qui l'a fabriqué. Il part seul quand le film change.
+- Nouveau contrôle de charte : les teintes étrangères sont mesurées dans l'image, les polices cherchées dans le code.
+- Une image figée ne bloque qu'au-delà de 5 s. L'ancien seuil d'une seconde aurait refusé un film apprécié.
+- La relecture à froid porte sur le film fini. Le relecteur dit ce qu'il comprend, puis lit le brief et les sources. La vérité, le contenu, les refus et la lisibilité bloquent ; le goût conseille.
+- HyperFrames et Tone.js deviennent des briques facultatives (skill `briques`).
+- La voix et les sous-titres se déclarent dans `film.json`, en secondes. Les sous-titres sont dessinés par l'agent.
+- Retirés : `timeline.json`, `look.json`, les règles de motion, les variantes de look, le contrôle de l'histoire, les niveaux d'accompagnement, trois films d'exemple.
+
+## 0.7.0
+
+Le contrôle de l'histoire, entre le brief et l'écriture des scènes.
+
+- L'agent écrit au moins trois histoires dans `histoires.json`. Deux sous-agents `juge` neufs les lisent à l'aveugle, dans un ordre différent, et disent d'abord ce qu'ils comprennent.
+- La vérité d'abord : une histoire qui fait comprendre une chose que la source ne dit pas est écartée, quel que soit son rang.
+- L'accroche et l'histoire entière sont classées séparément. Ce classement est un avis : il propose une histoire et n'en écarte aucune. Aucune note, aucun seuil chiffré. Une histoire de référence peut servir de repère.
+- La porte 2 est refusée sans histoire admise sur la version actuelle du brief, en mode autonome aussi. La personne peut passer outre avec un motif (`--malgre-histoire`), et c'est journalisé.
+- Les images clés signalent un texte de l'histoire retenue qui n'est dans aucune scène.
+- Deux jugements de suite sans histoire admise arrêtent l'agent.
+- Skill `histoire`, et `CLAUDE.md` pour travailler dans le dépôt, avec la liste des outils permis.
+
 ## 0.6.0
 
 Les niveaux d'accompagnement, dont le mode autonome. La version 2 de la spécification est complète.

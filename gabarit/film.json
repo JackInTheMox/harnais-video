@@ -1,0 +1,6 @@
+{
+  "format": { "largeur": {{LARGEUR}}, "hauteur": {{HAUTEUR}}, "ips": 30, "zone": "{{ZONE}}" },
+  "duree_s": 20,
+  "charte": null,
+  "voulus": { "noirs": [], "figes": [], "silences": [] }
+}

@@ -1,0 +1,5 @@
+{
+  "format": { "largeur": 1920, "hauteur": 1080, "ips": 30, "zone": "standard" },
+  "duree_s": 5,
+  "charte": { "couleurs": ["#0d1b2a", "#f4f1de", "#e07a5f"], "polices": ["Outfit"] }
+}

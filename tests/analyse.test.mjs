@@ -1,120 +1,20 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createRequire } from 'node:module';
 import {
-  analyserLook, analyserScene, comparerCoupes, comparerFiges, comparerFormat, comparerSilences, comparerVolume,
-  depuisHyperframes, imagesDeCoupe, intervallesDeclares, lireSegments, plusLongueNonCouverte,
+  comparerCharte, comparerFiges, comparerFormat, comparerNoirs, comparerPolices, comparerSilences, comparerVolume,
+  couleursHorsCharte, lireHex, lireSegments, passagesVoulus, plusLongueNonCouverte, policesCitees,
 } from '../checks/analyse.mjs';
 
-const require = createRequire(import.meta.url);
-const { creerHarnais } = require('../gabarit/harnais/harnais.js');
+const FILM = { format: { largeur: 1920, hauteur: 1080, ips: 30 }, duree_s: 20 };
+const flux = (extra = {}, duree = 20) => ({ duree, video: { largeur: 1920, hauteur: 1080, ips: 30, ...extra } });
 
-const film = (bpm = 120, ips = 30) =>
-  creerHarnais({
-    look: {},
-    timeline: {
-      format: { largeur: 1920, hauteur: 1080, ips },
-      bpm,
-      scenes: [
-        { id: 'a', debut_mesure: 0, fin_mesure: 2 },
-        { id: 'b', debut_mesure: 2, fin_mesure: 4 },
-      ],
-    },
-  });
-
-test('la grille se calcule depuis le numéro du temps, sans dérive', () => {
-  const h = film(128, 30);
-  // À 128 BPM et 30 images/s, additionner 32 fois un temps arrondi (14 images) donne 448 : la grille donne 450.
-  assert.equal(h.image(32), 450);
-  assert.equal(h.image(1) * 32, 448);
-});
-
-test('la grille locale d\'une scène repart à zéro', () => {
-  const h = film();
-  const b = h.scene('b');
-  assert.equal(b.debutImage, 120);
-  assert.equal(b.debut, 4);
-  assert.equal(b.t(0), 0);
-  assert.equal(b.t(2), 1);
-  assert.equal(b.d(1, 7), 0.5);
-  assert.equal(h.totalImages, 240);
-  assert.throws(() => h.scene('inconnue'));
-});
-
-test('le ressort part de 0, arrive à 1 et dépasse légèrement', () => {
-  const r = film().ressort(0.7);
-  assert.equal(r(0), 0);
-  assert.equal(r(1), 1);
-  assert.ok(Math.max(...Array.from({ length: 99 }, (_, i) => r((i + 1) / 100))) > 1);
-});
-
-test('le hasard à graine est reproductible', () => {
-  const h = film();
-  const a = h.hasard(7);
-  const b = h.hasard(7);
-  assert.deepEqual([a(), a(), a()], [b(), b(), b()]);
-});
-
-test('une scène propre ne lève aucun écart', () => {
-  const code = `
-    #root { background: var(--fond); font-family: var(--police-titre); }
-    #a-titre { color: var(--encre); }
-    tl.fromTo("#a-titre", { x: -80 }, { x: 0, ease: c.entree, duration: s.d(2) }, s.t(0));`;
-  assert.deepEqual(analyserScene(code, 'x.html'), []);
-});
-
-test('les fautes de scène sont attrapées avec leur ligne', () => {
-  const code = [
-    '#a { color: #ff0000; }',
-    '#b { background: rgba(0,0,0,0.5); }',
-    '#c { font-family: Arial; }',
-    'setTimeout(() => {}, 10);',
-    'fetch("/x");',
-    'tl.from("#a", { opacity: 0 });',
-    'tl.to("#a", { duration: 0.5 });',
-    '// setTimeout( dans un commentaire',
-  ].join('\n');
-  const e = analyserScene(code, 'x.html');
-  assert.deepEqual(e.map((x) => [x.ligne, x.controle, x.niveau]), [
-    [1, 'Look', 'bloquant'],
-    [2, 'Look', 'bloquant'],
-    [3, 'Look', 'bloquant'],
-    [4, 'Déterminisme', 'bloquant'],
-    [5, 'Déterminisme', 'bloquant'],
-    [6, 'Déterminisme', 'bloquant'],
-    [7, 'Grille de temps', 'avertissement'],
-  ]);
-});
-
-test('un sélecteur d\'identifiant n\'est pas pris pour une couleur', () => {
-  assert.deepEqual(analyserScene('#fade { opacity: 1; }\ntl.to("#abc", {});', 'x.html'), []);
-});
-
-test('polices interdites hors charte, admises avec charte', () => {
-  const polices = { titre: { famille: 'Inter' } };
-  assert.equal(analyserLook({ polices }).length, 1);
-  assert.equal(analyserLook({ polices, charte: { source: 'https://exemple.fr' } }).length, 0);
-  assert.equal(analyserLook({ polices: { titre: { famille: 'Outfit' } } }).length, 0);
-});
-
-test('coupes attendues : le début de chaque scène sauf la première', () => {
-  assert.deepEqual(imagesDeCoupe(film()), [120]);
-});
-
-test('une coupe à une image près passe, au-delà elle bloque avec l\'écart en images et en millisecondes', () => {
-  const h = film();
-  assert.deepEqual(comparerCoupes([120, 121, 119], h), []);
-  const [e] = comparerCoupes([123], h);
-  assert.equal(e.niveau, 'bloquant');
-  assert.match(e.message, /3 images de retard/);
-  assert.match(e.message, /100 ms/);
-  assert.match(comparerCoupes([116], h)[0].message, /4 images d'avance/);
-});
-
-test('tenues déclarées en temps de scène, converties en secondes absolues', () => {
-  const h = film();
-  assert.deepEqual(intervallesDeclares(h, [{ scene: 'b', debut_temps: 2, fin_temps: 6 }]), [[5, 7]]);
-  assert.deepEqual(intervallesDeclares(h, [{ debut_temps: 2, fin_temps: 4 }]), [[1, 2]]);
+test('format et durée : dimensions, cadence et bornes bloquent, un écart à la durée demandée se signale', () => {
+  assert.deepEqual(comparerFormat(flux(), FILM), []);
+  assert.equal(comparerFormat(flux({ largeur: 1280, ips: 25 }), FILM).length, 2);
+  assert.equal(comparerFormat({ duree: 20, video: null }, FILM)[0].niveau, 'bloquant');
+  assert.equal(comparerFormat(flux({}, 24.6), FILM).length, 0);
+  assert.equal(comparerFormat(flux({}, 40), FILM)[0].niveau, 'avertissement');
+  assert.equal(comparerFormat(flux({}, 120), FILM)[0].niveau, 'bloquant');
 });
 
 test('portion non couverte la plus longue', () => {
@@ -124,10 +24,20 @@ test('portion non couverte la plus longue', () => {
   assert.equal(plusLongueNonCouverte(1, 5, [[0, 2], [4.5, 9]]), 2.5);
 });
 
-test('image figée : tolérée dans une tenue, bloquante hors tenue', () => {
-  assert.deepEqual(comparerFiges([[1.4, 4.3]], [[2, 4]], 5), []);
-  assert.equal(comparerFiges([[1.4, 4.3]], [], 5).length, 1);
-  assert.match(comparerFiges([[0.5, 3.6]], [], 8)[0].message, /3,10 s hors tenue/);
+test('un passage voulu ne compte que s\'il a une raison', () => {
+  assert.deepEqual(passagesVoulus([{ debut_s: 1, fin_s: 2, motif: 'respiration' }, { debut_s: 3, fin_s: 4 }]), [[1, 2]]);
+});
+
+test('image noire : bloquante, sauf passage voulu', () => {
+  assert.equal(comparerNoirs([[2, 3]], 20)[0].niveau, 'bloquant');
+  assert.deepEqual(comparerNoirs([[2, 3]], 20, [[2, 3]]), []);
+});
+
+test('image figée : libre si courte, conseil si longue, bloquante si le rendu semble cassé', () => {
+  assert.deepEqual(comparerFiges([[19.3, 20.97]], 24), []); // tenue d'un film préféré à l'aveugle
+  assert.equal(comparerFiges([[4, 7]], 24)[0].niveau, 'avertissement');
+  assert.equal(comparerFiges([[4, Infinity]], 24)[0].niveau, 'bloquant');
+  assert.deepEqual(comparerFiges([[4, 12]], 24, [[4, 12]]), []);
 });
 
 test('volume : écart au seuil en unités réelles, correction mécanique', () => {
@@ -140,17 +50,10 @@ test('volume : écart au seuil en unités réelles, correction mécanique', () =
   assert.match(comparerVolume({ lufs: -Infinity, picVrai: -Infinity })[0].message, /muette/);
 });
 
-test('silences : avertissement hors silence déclaré', () => {
-  assert.equal(comparerSilences([[7.3, 8]], [], 8).length, 1);
-  assert.equal(comparerSilences([[7.3, 8]], [[7, 8]], 8).length, 0);
-  assert.equal(comparerSilences([[7.3, 8]], [], 8)[0].niveau, 'avertissement');
-});
-
-test('format : dimensions, nombre d\'images, cadence', () => {
-  const h = film();
-  assert.deepEqual(comparerFormat({ video: { largeur: 1920, hauteur: 1080, images: 240, ips: 30 } }, h), []);
-  assert.match(comparerFormat({ video: { largeur: 1920, hauteur: 1080, images: 238, ips: 30 } }, h)[0].message, /2 images manquantes/);
-  assert.equal(comparerFormat({ video: { largeur: 1280, hauteur: 720, images: 240, ips: 25 } }, h).length, 2);
+test('silence : jamais bloquant, signalé seulement quand il est long', () => {
+  assert.deepEqual(comparerSilences([[7, 8]], 20), []);
+  assert.equal(comparerSilences([[7, 10]], 20)[0].niveau, 'avertissement');
+  assert.deepEqual(comparerSilences([[7, 10]], 20, [[7, 10]]), []);
 });
 
 test('lecture des segments de ffmpeg', () => {
@@ -159,16 +62,39 @@ test('lecture des segments de ffmpeg', () => {
   assert.deepEqual(lireSegments('silence_start: 7.35\nsilence_end: 8 | silence_duration: 0.65', 'silence_start', 'silence_end'), [[7.35, 8]]);
 });
 
-test('constats HyperFrames : erreurs bloquantes, contraste et texte hors cadre toujours bloquants, infos ignorées', () => {
-  const e = depuisHyperframes(
-    [
-      { severity: 'error', code: 'non_deterministic_code', message: 'x' },
-      { severity: 'warning', code: 'contrast_aa_failure', message: 'y', selector: '#a', time: 5.3 },
-      { severity: 'warning', code: 'line_unread', message: 'z' },
-      { severity: 'info', code: 'transient', message: 'w' },
-    ],
-    'Test',
-  );
-  assert.deepEqual(e.map((x) => x.niveau), ['bloquant', 'bloquant', 'avertissement']);
-  assert.match(e[1].message, /#a à 5,30 s/);
+// ---------- Charte ----------
+
+const CHARTE = ['#F8FCFB', '#1A2E2A', '#14B8A6', '#E91E8C'];
+const image = (...couleurs) => Buffer.from(couleurs.flatMap(([hex, n]) => Array(n).fill(lireHex(hex)).flat()));
+
+test('la charte admet ses couleurs, leurs nuances et les gris', () => {
+  assert.equal(couleursHorsCharte(image(['#F8FCFB', 50], ['#14B8A6', 20], ['#E91E8C', 10], ['#8fdcd3', 10], ['#808080', 10]), CHARTE).part, 0);
+});
+
+test('une teinte étrangère à la charte est mesurée et nommée', () => {
+  const r = couleursHorsCharte(image(['#F8FCFB', 990], ['#3b5bdb', 10]), CHARTE);
+  assert.ok(Math.abs(r.part - 0.01) < 1e-9);
+  const [e] = comparerCharte(r);
+  assert.equal(e.niveau, 'bloquant');
+  assert.match(e.message, /1,00 % .*#3c5cdc/);
+  assert.equal(couleursHorsCharte(image(['#3b5bdb', 10]), [...CHARTE, '#3b5bdb']).part, 0);
+});
+
+test('une trace de couleur due à l\'encodage ne bloque pas', () => {
+  assert.deepEqual(comparerCharte({ part: 0.0004, exemples: ['#fcc4fc'] }), []);
+  assert.equal(comparerCharte({ part: 0.002, exemples: ['#fcc4fc'] })[0].niveau, 'avertissement');
+});
+
+test('les polices sont lues dans le CSS, le canevas, Swift et les noms de fichier', () => {
+  const code = `
+    h1 { font-family: "DM Sans", sans-serif; }
+    p { font-family: var(--police); }
+    ctx.font = "700 40px Lobster";
+    let f = CTFontCreateWithName("DMMono-Regular" as CFString, 40, nil)
+    src: url("polices/InstrumentSerif-400.woff2")`;
+  const citees = policesCitees(code);
+  assert.deepEqual(citees.sort(), ['DM Sans', 'DMMono-Regular', 'InstrumentSerif-400', 'Lobster']);
+  const e = comparerPolices(citees, ['Instrument Serif', 'DM Sans', 'DM Mono']);
+  assert.equal(e.length, 1);
+  assert.match(e[0].message, /: Lobster\./);
 });

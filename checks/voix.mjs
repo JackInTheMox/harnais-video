@@ -1,22 +1,21 @@
 // Contrôle de la voix : chaque réplique dit son script, ne déborde ni sur la suivante ni sur la fin du film.
-import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { volume } from '../lib/mesures.mjs';
-import { debutReplique, lireManifeste, repliques } from '../lib/voix.mjs';
+import { lireManifeste, repliques } from '../lib/voix.mjs';
 import { ecart } from './analyse.mjs';
 import { SEUILS } from './seuils.mjs';
 
 const fr = (n) => n.toFixed(2).replace('.', ',');
 
-/** Fonction pure : écarts de la voix à partir de la timeline, de la grille et du manifeste. */
-export function comparerVoix(timeline, harnais, manifeste) {
+/** Fonction pure : écarts de la voix à partir de film.json, de la durée du film et du manifeste. */
+export function comparerVoix(fiche, duree, manifeste) {
   const ecarts = [];
-  const lignes = repliques(timeline);
+  const lignes = repliques(fiche);
   const places = [];
   for (const r of lignes) {
     const m = manifeste[r.id];
     if (!m) {
-      ecarts.push(ecart('Voix', 'bloquant', `La réplique « ${r.id} » n'a pas été générée.`, { fichier: 'timeline.json' }));
+      ecarts.push(ecart('Voix', 'bloquant', `La réplique « ${r.id} » n'a pas été générée.`, { fichier: 'film.json' }));
       continue;
     }
     if (!m.verifiee) {
@@ -28,11 +27,11 @@ export function comparerVoix(timeline, harnais, manifeste) {
       ].filter(Boolean).join(' ; ');
       ecarts.push(
         ecart('Voix contre script', 'bloquant', `Réplique « ${r.id} » : ${details}. Entendu : « ${m.entendu} ». Corriger la prononciation dans le lexique ou reformuler.`, {
-          fichier: 'timeline.json',
+          fichier: 'film.json',
         }),
       );
     }
-    const debut = debutReplique(r, harnais);
+    const debut = r.debut_s;
     places.push({ r, debut, fin: debut + m.duree_s });
   }
   places.sort((a, b) => a.debut - b.debut);
@@ -41,26 +40,16 @@ export function comparerVoix(timeline, harnais, manifeste) {
     if (suivante && p.fin > suivante.debut + 0.02) {
       ecarts.push(
         ecart('Voix', 'bloquant', `La réplique « ${p.r.id} » déborde de ${fr(p.fin - suivante.debut)} s sur « ${suivante.r.id} » : raccourcir le texte ou décaler la suivante.`, {
-          fichier: 'timeline.json',
+          fichier: 'film.json',
         }),
       );
     }
-    if (p.fin > harnais.duree + 0.02) {
+    if (p.fin > duree + 0.02) {
       ecarts.push(
-        ecart('Voix', 'bloquant', `La réplique « ${p.r.id} » dépasse la fin du film de ${fr(p.fin - harnais.duree)} s : allonger la dernière scène ou raccourcir le texte.`, {
-          fichier: 'timeline.json',
+        ecart('Voix', 'bloquant', `La réplique « ${p.r.id} » dépasse la fin du film de ${fr(p.fin - duree)} s : allonger le film ou raccourcir le texte.`, {
+          fichier: 'film.json',
         }),
       );
-    } else if (p.r.scene) {
-      const s = harnais.scene(p.r.scene);
-      const finScene = s.debut + s.duree;
-      if (p.fin > finScene + 0.3) {
-        ecarts.push(
-          ecart('Voix', 'avertissement', `La réplique « ${p.r.id} » parle encore ${fr(p.fin - finScene)} s après la fin de la scène « ${p.r.scene} ».`, {
-            fichier: 'timeline.json',
-          }),
-        );
-      }
     }
   });
   return ecarts;
@@ -74,40 +63,35 @@ export function comparerNiveaux(niveaux) {
       ecart(
         'Voix devant la musique',
         'bloquant',
-        `Réplique « ${n.id} » : la voix n'est que ${(n.voix - n.musique).toFixed(1).replace('.', ',')} LU au-dessus de la musique (minimum ${SEUILS.voixDevantMusiqueMin_LU}). Monter mixage.voix ou baisser mixage.musique_sous_voix.`,
-        { fichier: 'timeline.json', correction: 'script' },
+        `Réplique « ${n.id} » : la voix n'est que ${(n.voix - n.musique).toFixed(1).replace('.', ',')} LU au-dessus de la musique (minimum ${SEUILS.voixDevantMusiqueMin_LU}). Monter la voix ou baisser le reste pendant qu'elle parle.`,
+        { correction: 'agent' },
       ),
     );
 }
 
-/** Mesure, pour chaque réplique, le niveau de la voix et celui de la musique pendant qu'elle parle. */
-export function mesurerNiveaux(film, timeline, harnais) {
-  const manifeste = lireManifeste(film);
-  const musique = path.join(film, 'assets', 'bande-voix.wav');
-  if (!existsSync(musique)) return [];
-  const gain = (v) => 20 * Math.log10(v);
-  return repliques(timeline)
+/** Mesure, pour chaque réplique, le niveau de la voix et celui du reste du son, sur les pistes du mixage. */
+function mesurerNiveaux(film, fiche, manifeste) {
+  const { voix, reste } = fiche.voix.pistes ?? {};
+  if (!voix || !reste) return null;
+  return repliques(fiche)
     .filter((r) => manifeste[r.id])
     .map((r) => {
-      const m = manifeste[r.id];
-      return {
-        id: r.id,
-        voix: volume(path.join(film, m.fichier)).lufs + gain(timeline.mixage?.voix ?? 1),
-        musique: volume(musique, { debut: debutReplique(r, harnais), duree: m.duree_s }).lufs + gain(timeline.mixage?.musique ?? 1),
-      };
+      const fenetre = { debut: r.debut_s, duree: manifeste[r.id].duree_s };
+      return { id: r.id, voix: volume(path.join(film, voix), fenetre).lufs, musique: volume(path.join(film, reste), fenetre).lufs };
     });
 }
 
-export function controleVoix(film, timeline, harnais) {
-  if (repliques(timeline).length === 0) return { ecarts: [], passes: [] };
-  const ecarts = comparerVoix(timeline, harnais, lireManifeste(film));
+export function controleVoix(film, fiche, duree) {
+  if (repliques(fiche).length === 0) return { ecarts: [], passes: [] };
+  const manifeste = lireManifeste(film);
+  const ecarts = comparerVoix(fiche, duree, manifeste);
   try {
-    ecarts.push(...comparerNiveaux(mesurerNiveaux(film, timeline, harnais)));
+    const niveaux = mesurerNiveaux(film, fiche, manifeste);
+    if (niveaux) ecarts.push(...comparerNiveaux(niveaux));
+    else ecarts.push(ecart('Voix devant la musique', 'avertissement', 'Niveaux non mesurés : exporter deux pistes du mixage, la voix seule et le reste, et les déclarer dans film.json (voix.pistes).'));
   } catch (e) {
     ecarts.push(ecart('Voix devant la musique', 'avertissement', `Les niveaux n'ont pas pu être mesurés : ${e.message}`));
   }
-  const passes = ecarts.some((e) => e.niveau === 'bloquant')
-    ? []
-    : [`voix : ${repliques(timeline).length} réplique(s) conformes à leur script, sans débordement, devant la musique`];
+  const passes = ecarts.length ? [] : [`voix : ${repliques(fiche).length} réplique(s) conformes à leur script, sans débordement, devant la musique`];
   return { ecarts, passes };
 }

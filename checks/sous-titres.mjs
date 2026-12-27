@@ -11,13 +11,13 @@ const fr = (n, d = 2) => n.toFixed(d).replace('.', ',');
 const lisible = (t) => t.replace(/ /g, ' ');
 
 /** Fonction pure : écarts des blocs de sous-titres. `blocs` vient de blocsDuFilm. */
-export function comparerSousTitres(blocs, { timeline, manifeste, reglages }) {
+export function comparerSousTitres(blocs, { fiche, manifeste, reglages }) {
   const ecarts = [];
   const s = SEUILS.sousTitres;
-  const noter = (niveau, message) => ecarts.push(ecart('Sous-titres', niveau, message, { fichier: 'timeline.json' }));
+  const noter = (niveau, message) => ecarts.push(ecart('Sous-titres', niveau, message, { fichier: 'film.json' }));
 
   // Texte affiché contre ce qui a été entendu, réplique par réplique.
-  for (const r of repliques(timeline)) {
+  for (const r of repliques(fiche)) {
     const m = manifeste[r.id];
     if (!m) continue;
     const affiche = blocs.filter((b) => b.replique === r.id).map((b) => b.texte).join(' ');
@@ -26,7 +26,7 @@ export function comparerSousTitres(blocs, { timeline, manifeste, reglages }) {
       continue;
     }
     if (!m.verifiee) continue; // déjà signalé par le contrôle de la voix
-    const c = comparerMots(appliquerLexique(affiche, timeline.voix?.lexique), m.entendu);
+    const c = comparerMots(appliquerLexique(affiche, fiche.voix?.lexique), m.entendu);
     if (c.manquants.length || c.ajoutes.length) {
       const details = [
         c.manquants.length ? `affiché mais pas dit : ${c.manquants.join(', ')}` : null,
@@ -61,19 +61,18 @@ export function comparerSousTitres(blocs, { timeline, manifeste, reglages }) {
   return ecarts;
 }
 
-export function controleSousTitres(film, timeline, harnais, look) {
-  if (!sousTitresDemandes(timeline)) return { ecarts: [], passes: [] };
-  const bloquer = (message) => ({ ecarts: [ecart('Sous-titres', 'bloquant', message, { fichier: 'timeline.json' })], passes: [] });
+export function controleSousTitres(film, fiche, duree) {
+  if (!sousTitresDemandes(fiche)) return { ecarts: [], passes: [] };
+  const bloquer = (message) => ({ ecarts: [ecart('Sous-titres', 'bloquant', message, { fichier: 'film.json' })], passes: [] });
   if (!optionActive('sous-titres')) {
     return bloquer("Ce film demande des sous-titres, mais l'option n'est pas active : lancer /harnais-video:option ajouter sous-titres.");
   }
-  if (repliques(timeline).length === 0) {
+  if (repliques(fiche).length === 0) {
     return bloquer('Ce film demande des sous-titres mais n\'a pas de voix : les sous-titres suivent les répliques de "voix".');
   }
   const manifeste = lireManifeste(film);
-  const reglages = reglagesSousTitres(timeline, look);
-  const blocs = blocsDuFilm(timeline, harnais, manifeste, look);
-  const ecarts = comparerSousTitres(blocs, { timeline, manifeste, reglages });
-  const passes = ecarts.length ? [] : [`sous-titres : ${blocs.length} bloc(s) conformes à la voix, lisibles, un seul à la fois`];
+  const blocs = blocsDuFilm(fiche, manifeste, duree);
+  const ecarts = comparerSousTitres(blocs, { fiche, manifeste, reglages: reglagesSousTitres(fiche) });
+  const passes = ecarts.length ? [] : [`sous-titres : ${blocs.length} bloc(s) conformes à la voix et lisibles (leur dessin est jugé à la relecture)`];
   return { ecarts, passes };
 }
