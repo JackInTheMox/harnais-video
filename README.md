@@ -2,7 +2,7 @@
 
 Un plugin Claude Code pour produire des vidéos motion de 5 à 90 secondes, avec pour seul abonnement celui de Claude.
 
-[![Le film de démonstration : un trait rose part du brief, dessine librement, passe les contrôles et finit au visionnage](docs/demo/harnais-video.gif)](docs/demo/harnais-video.mp4)
+[![Le film de démonstration : des règles graduées enferment le mot « film », puis tombent ; il se met à danser sur la seule règle gardée, celle qui protège](docs/demo/harnais-video.gif)](docs/demo/harnais-video.mp4)
 
 *Ce film a été réalisé avec le harnais, à partir d'un brief. [Le voir avec le son](docs/demo/harnais-video.mp4).*
 
