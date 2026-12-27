@@ -1,6 +1,6 @@
 ---
 name: affiner
-description: Améliorer un film déjà fini sans perdre ce qui plaît — vérifier d'abord que l'histoire se raconte, puis corriger un seul défaut par tour et faire comparer l'avant et l'après à l'aveugle par la personne. À utiliser quand la personne trouve le film bon mais veut mieux, demande de le peaufiner, de l'affiner ou d'itérer, ou quand il reste des conseils ouverts qu'elle veut traiter.
+description: Améliorer un film déjà fini sans perdre ce qui plaît — chercher ce qui limite le film entier, puis corriger une seule cause par tour et faire comparer l'avant et l'après à l'aveugle par la personne. À utiliser quand la personne trouve le film bon mais veut mieux, demande de le peaufiner, de l'affiner ou d'itérer, ou quand il reste des conseils ouverts qu'elle veut traiter.
 allowed-tools: Bash(node *), Agent
 ---
 
@@ -8,28 +8,51 @@ allowed-tools: Bash(node *), Agent
 
 Pour un film fini, contrôlé et relu, dont la personne aime déjà la direction. Si elle refuse le film, ce n'est pas ici : reprendre ce que vise son motif (skill `production`).
 
-## 1. D'abord, l'histoire
+## 1. Chercher la cause
 
-Relire « compris après le film » dans la dernière relecture à froid, et le comparer au bloc 2 du brief. Une personne qui n'a rien lu pourrait-elle raconter l'idée ?
+Si la personne a dit ce qu'elle veut changer, c'est la cause à traiter : passer à l'étape 2.
 
-- **Non, ou à moitié** : ne pas peaufiner. Revoir l'histoire : moins d'idées, des phrases plus explicites, ou une durée plus longue. Proposer ce choix à la personne, avec la nouvelle histoire en quelques phrases. Un film qui a trop à dire ne s'allège pas.
-- **Oui** : passer aux tours.
+Sinon, vérifier d'abord que le relecteur a compris l'idée du brief. S'il ne l'a pas comprise, revoir l'histoire avec la personne : la finition n'y changera rien.
 
-## 2. Un tour, un défaut
+Puis donner le film et la demande à trois juges isolés, sans leur dire les défauts déjà connus : un dossier avec les planches et `consigne.md`, puis `node "${CLAUDE_PLUGIN_ROOT}/lib/juge.mjs" <dossier>`. Un sous-agent ordinaire ne convient pas, il reçoit les derniers messages de la personne. Chacun propose trois hypothèses sur **ce qui limite le plus le film entier** : une cause, « le spectateur perd… parce que… », jamais un moyen ; les instants qui la soutiennent ou la contredisent ; la question du tableau qui devrait basculer.
 
-Dire à la personne ce qui ne bougera plus : l'idée, l'histoire, le style, la musique. Puis choisir **un seul** défaut, le plus gênant, dans ses mots à elle ou dans les conseils du relecteur. Pas un score du rapport : une mesure ne dit pas ce qui plaît.
+Retenir la cause que plusieurs trouvent et qui explique le plus du film. La construction du récit passe avant un défaut de plan. S'ils répondent que plus rien d'important ne limite le film, s'arrêter là.
+
+## 2. Un tour, une cause
+
+Écrire d'avance **comment on saura que c'est mieux** : une question sur ce que le spectateur perçoit, posée devant les deux versions, sans dire ce qui a changé. Celles-ci valent pour tout film ; en préciser une, ou en écrire une autre. Sans question possible, choisir une autre cause.
+
+| Effet | Question |
+|---|---|
+| Compréhension | Dans laquelle comprend-on le mieux ce qui se passe, et pourquoi ? |
+| Cause | Dans laquelle voit-on le mieux, à l'image, ce qui produit le changement ? |
+| Suivi | Dans laquelle suit-on le mieux le sujet principal, sans le perdre ? |
+| Temps fort | Dans laquelle le moment clé a-t-il le plus de force ? |
+| Émotion | Dans laquelle ressent-on le plus ce que le moment doit faire ressentir ? |
+| Mémoire | Dans laquelle retient-on le mieux le message ? |
+| Progression | Dans laquelle chaque moment apporte-t-il le plus de neuf ? |
+| Attention | Laquelle regarderait-on le plus volontiers jusqu'au bout ? |
+| Fin | Dans laquelle les dernières secondes concluent-elles le mieux ce que le film a raconté ? |
 
 ```
-node "${CLAUDE_PLUGIN_ROOT}/lib/affiner.mjs" garder "le défaut visé"
+node "${CLAUDE_PLUGIN_ROOT}/lib/affiner.mjs" garder "la cause visée" --effet "la question"
 ```
 
-Corriger ce défaut, et rien d'autre, même si vous voyez mieux ailleurs. Refaire le film, le contrôle, la vue téléphone, puis la relecture à froid par un agent neuf qui ne sait pas qu'il y a eu une retouche. Ensuite :
+Traiter cette cause, et rien d'autre. Le moyen est libre, mais demander avant de toucher à l'idée, à l'histoire, au style ou à la musique que la personne aime. Refaire le film, le contrôle et la relecture à froid, puis :
 
 ```
 node "${CLAUDE_PLUGIN_ROOT}/lib/affiner.mjs" comparer
 ```
 
-Montrer `comparaison/A.mp4` et `comparaison/B.mp4`. Ne pas dire laquelle est la nouvelle, ni ce qui a changé, ni ce qu'en pense le relecteur. Demander laquelle elle préfère, et pourquoi.
+Poser la question à un juge isolé, qui voit A et B sans savoir laquelle est la nouvelle. Il répond « inconnu » si elle porte sur le son ou la fluidité.
+
+```
+node "${CLAUDE_PLUGIN_ROOT}/lib/affiner.mjs" juger
+```
+
+Si la session isolée est impossible, donner les deux films et la question à un agent neuf, puis `affiner.mjs effet <A|B|egal|inconnu>`.
+
+Puis montrer `comparaison/A.mp4` et `comparaison/B.mp4` à la personne, sans dire laquelle est la nouvelle, ni ce qui a changé, ni ce qu'en pensent les agents. **C'est son choix qui décide.**
 
 ```
 node "${CLAUDE_PLUGIN_ROOT}/lib/affiner.mjs" choisir <A|B|egal> "ses mots"
@@ -43,6 +66,8 @@ node "${CLAUDE_PLUGIN_ROOT}/lib/affiner.mjs" choisir <A|B|egal> "ses mots"
 | L'ancienne | Elle est remise en place. Arrêt : demander ce qui a été perdu |
 | Pas de différence | Arrêt. La finition n'apporte plus rien |
 
-Le code de sortie 3 dit que la boucle s'arrête. Ne pas proposer un tour de plus.
+Code de sortie 3 : la boucle s'arrête, ne pas proposer un tour de plus. « C'est suffisant » l'arrête aussi, même s'il reste des défauts.
 
-Noter dans `journal.md` le défaut visé et le choix. Les versions restent dans `versions/`. Le film retenu passe ensuite par la porte `film` (skill `porte`).
+Après plusieurs tours, faire aussi comparer `versions/1/film.mp4` et le film actuel, copiés sous des noms neutres, sans dire lequel est le nouveau, avec toutes les questions : des tours réussis un par un peuvent ne rien apporter à l'ensemble.
+
+Noter dans `journal.md` la cause, la question, la réponse et le choix. Les versions restent dans `versions/`. Le film retenu passe ensuite par la porte `film` (skill `porte`).

@@ -10,7 +10,7 @@ Ces instructions servent à **modifier le harnais**. Pour **faire un film**, sui
 - L'histoire, le dessin, le rythme, la musique et les outils sont laissés à l'agent. Les films faits librement ont été préférés à l'aveugle. Ne pas réintroduire de règle de goût.
 - La vérité, la charte, la lisibilité et les normes bloquent. Le goût conseille.
 - Un contrôle vaut mieux qu'une consigne : ce qui compte est vérifié par un script ou un hook, pas par la mémoire de l'agent.
-- Celui qui écrit ne juge pas son travail. Les relecteurs et les juges sont des sous-agents neufs, à qui on ne dit rien.
+- Celui qui écrit ne juge pas son travail. Les relecteurs et les juges tournent dans une session isolée (`lib/juge.mjs`), à qui on ne dit rien : un sous-agent ordinaire reçoit les derniers messages de la personne.
 - La vérité passe avant l'effet : un film ne fait pas comprendre ce que la source ne dit pas.
 - Ne pas figer un seuil mesuré sur un seul film.
 
@@ -19,7 +19,7 @@ Ces instructions servent à **modifier le harnais**. Pour **faire un film**, sui
 | Dossier | Contenu |
 |---|---|
 | `skills/` | Les consignes données à l'agent, une par étape |
-| `agents/` | Le sous-agent `relecteur`, qui relit le film fini |
+| `agents/` | Le sous-agent `relecteur`, repli quand la session isolée est impossible |
 | `lib/` | Les commandes : créer, relire, portes, livrer, et les briques `hf` et `son` |
 | `checks/` | Le contrôle de `film.mp4` et ses seuils (`seuils.mjs`) |
 | `hooks/` | Ce qui se déclenche seul : contrôle du film, journal, reprise de session |
@@ -34,7 +34,8 @@ Il n'y a pas d'autre liste que celle-ci. Les autorisations générales de la mac
 | Qui | Outils | Où c'est fixé |
 |---|---|---|
 | Agent qui fait un film | Ceux de la session. Les commandes `node` des skills passent sans confirmation, et `Agent` pour `production` et `relecture-a-froid` | `allowed-tools` de chaque `SKILL.md` : une autorisation d'avance, pas une limite |
-| Sous-agent `relecteur` | `Read`, `Glob`, `Write`, rien d'autre | `tools` de chaque fichier de `agents/` : une vraie limite |
+| Juge isolé | `Read`, rien d'autre | `lib/juge.mjs` : une vraie limite |
+| Sous-agent `relecteur`, en repli | `Read`, `Glob`, `Write`, rien d'autre | `tools` de chaque fichier de `agents/` : une vraie limite |
 | Le harnais lui-même | Node 22 ou plus, ffmpeg, et les versions fixées de HyperFrames, Tone.js et GSAP | `lib/chemins.mjs` |
 | Options | Voix de synthèse et sous-titres, seulement si la personne les ajoute | `skills/option` |
 

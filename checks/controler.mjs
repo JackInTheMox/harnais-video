@@ -12,6 +12,8 @@ import { mesurerImageSon, phraseImageSon } from '../lib/image-son.mjs';
 import { journaliser } from '../lib/journal.mjs';
 import { flux, pixels, sortieFiges, sortieNoirs, sortieSilences, volume } from '../lib/mesures.mjs';
 import { vueTelephone } from '../lib/planches.mjs';
+import { FLASHS_MAX, mesurerFlashs } from '../lib/accessibilite.mjs';
+import { decrireRegard, mesurerRegard } from '../lib/regard.mjs';
 import { decrireTension, lireChangement, mesurerTension } from '../lib/tension.mjs';
 import {
   comparerCharte, comparerFiges, comparerFormat, comparerNoirs, comparerPolices, comparerSilences, comparerVolume,
@@ -103,8 +105,13 @@ export function controler(film) {
   const mesures = f?.video && f.audio ? [phraseImageSon(mesurerImageSon(mp4, f.duree))].filter(Boolean) : [];
   if (f?.video) {
     const tension = decrireTension(mesurerTension(mp4, f.duree, { audio: Boolean(f.audio) }), lireChangement(chargerFilm(film), f.duree), f.duree);
-    mesures.push(...tension.mesures);
+    mesures.push(...tension.mesures, ...[decrireRegard(mesurerRegard(mp4, f.video), f.duree)].filter(Boolean));
     if (tension.manque.length) ecarts.push(ecart('Changement', 'avertissement', `Le film déclare un changement, mais rien de net ne le distingue ${tension.manque.map((k) => (k === 'image' ? 'dans le mouvement' : 'dans le son')).join(' ni ')} : l'avant et l'après se ressemblent. Un changement de forme ou d'harmonie échappe à cette mesure.`));
+  }
+  if (f?.video) {
+    const eclats = mesurerFlashs(mp4, f.video.ips);
+    for (const e of eclats) ecarts.push(ecart('Flashs', 'bloquant', `Vers ${e.t.toFixed(1).replace('.', ',')} s, une large zone clignote ${e.flashs} fois en une seconde ; la norme d'accessibilité s'arrête à ${FLASHS_MAX}, car au-delà une personne photosensible risque une crise. Ralentir, adoucir ou réduire la zone.`));
+    if (!eclats.length) passes.push(`pas plus de ${FLASHS_MAX} flashs par seconde`);
   }
   const rapport = ecrireRapport({ film, etape: 'controle', ecarts, passes, lectures, mesures });
   const bloquants = ecarts.filter((e) => e.niveau === 'bloquant').length;

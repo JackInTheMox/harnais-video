@@ -1,5 +1,7 @@
 # Harnais vidéo
 
+[English version](README.en.md)
+
 Un plugin Claude Code pour produire des vidéos motion de 5 à 90 secondes, avec pour seul abonnement celui de Claude.
 
 [![Le film de démonstration : des règles graduées enferment le mot « film », puis tombent ; il se met à danser sur la seule règle gardée, celle qui protège](docs/demo/harnais-video.gif)](docs/demo/harnais-video.mp4)
@@ -44,7 +46,7 @@ Pour mettre à jour : `/plugin marketplace update harnais-video`, puis `/harnais
 | `/harnais-video:porte <brief\|film> <ok\|refus> [motif]` | Enregistre votre décision |
 | `/harnais-video:option <lister\|ajouter\|retirer> [nom]` | Gère les options |
 
-Les autres skills se chargent seuls : `production` (le déroulé), `mise-en-scene` et `style-visuel` (deux bibliothèques où Claude peut puiser une façon de raconter et une façon de dessiner), `briques`, `relecture-a-froid`, `affiner` (améliorer un film fini, un défaut à la fois), `voix-script`, `sous-titres`.
+Les autres skills se chargent seuls : `production` (le déroulé), `mise-en-scene` et `style-visuel` (deux bibliothèques où Claude peut puiser une façon de raconter et une façon de dessiner), `briques`, `relecture-a-froid`, `affiner` (améliorer un film fini, en cherchant d’abord ce qui le limite en entier), `voix-script`, `sous-titres`.
 
 ## Comment ça marche
 
@@ -76,13 +78,18 @@ Le contrôle part seul dès que `film.mp4` change après une commande, quel que 
 |---|---|---|
 | Format et durée | Dimensions, cadence, film hors de 5 à 90 s | Durée loin de la demande |
 | Image | Image noire imprévue, plus de 5 s figées | Plus de 2 s figées |
+| Flashs | Une large zone qui clignote plus de trois fois par seconde (norme d'accessibilité WCAG, hors flashs rouges) | |
 | Charte, si elle est donnée | Teinte étrangère sur 0,5 % de l'image ou plus | Trace de couleur étrangère, police hors charte citée dans le code |
 | Son | Piste absente, volume ou pic hors norme malgré la correction automatique | Plus de 2 s de silence |
 | Relecture à froid | Promesse absente des sources, contenu faux ou manquant, élément refusé, texte illisible | Trop de choses à lire à la fois, style qui gêne le message, composition, clarté |
 
+La relecture à froid passe par une session neuve de Claude Code, qui ne reçoit ni vos messages ni votre mémoire. Elle compte dans votre abonnement. Si la commande `claude` est introuvable, un sous-agent la remplace et Claude vous le dit.
+
 Chaque contrôle indique aussi quels gestes forts de l'image tombent sans aucun son, pour information.
 
 Le rapport dessine aussi la courbe de tension du film, image et son. Si le film raconte un changement, il compare l'avant et l'après, et le relecteur dit s'il les perçoit sans lire les textes.
+
+Il simule enfin le parcours du regard : où le film fait courir l'œil, et où il le laisse se poser. C'est une information, jamais une note : un regard dispersé peut servir la tension, un regard posé le calme.
 
 Chaque contrôle fabrique aussi une vue du film à la taille d'un téléphone. Claude doit l'ouvrir et agrandir ce qui s'y lit mal, avant la relecture.
 
@@ -92,7 +99,7 @@ Le volume et le pic du son sont corrigés seuls, sans réencoder l'image. Un pas
 
 ### Améliorer un film déjà fini
 
-Si le film vous plaît mais peut être meilleur, Claude vérifie d'abord que l'histoire se comprend. Sinon, c'est elle qu'il faut revoir, pas la finition. Ensuite, il corrige un seul défaut et vous montre l'avant et l'après, sans dire lequel est lequel. Vous choisissez. La boucle s'arrête dès que vous préférez l'ancien ou ne voyez pas de différence. Aucune version n'est perdue.
+Si le film vous plaît mais peut être meilleur, Claude vérifie d'abord que l'histoire se comprend. Sinon, c'est elle qu'il faut revoir, pas la finition. Ensuite, il cherche ce qui limite le plus le film entier, corrige cette seule cause et vous montre l'avant et l'après, sans dire lequel est lequel. Vous choisissez. La boucle s'arrête dès que vous préférez l'ancien ou ne voyez pas de différence. Aucune version n'est perdue.
 
 ### Pourquoi ce choix
 
