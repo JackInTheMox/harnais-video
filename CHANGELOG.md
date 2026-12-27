@@ -1,5 +1,14 @@
 # Journal des changements
 
+## 0.10.0
+
+- Nouveau skill `affiner` et commande `lib/affiner.mjs` : améliorer un film fini, un défaut par tour. La version d'avant est mise de côté, puis la personne compare l'avant et l'après à l'aveugle. La boucle s'arrête si elle préfère l'ancienne ou ne voit pas de différence. L'histoire est vérifiée d'abord : lors du seul essai fait, sur un film de 15 secondes, la personne n'avait pas vu de différence après la retouche, alors que l'histoire restait trop peu claire.
+- La relecture à froid a un point de contrôle de plus, `style` : le relecteur dit si l'image porte le message sans l'aide des textes, l'accompagne ou le gêne, puis ce que le style choisi y ajoute. C'est un conseil, il ne bloque pas.
+- Nouvelle règle : le changement raconté doit se lire dans le mouvement et dans le son, pas seulement dans les textes. Elle vaut avec ou sans personnage. Constaté sur un film dont l'histoire se comprenait par les phrases, alors que la personne ne sentait ni la contrainte ni la libération.
+- Nouveau contrôle, la courbe de tension : le rapport dessine le mouvement et le son seconde par seconde, puis compare l'avant et l'après du changement noté dans `film.json` (`changement`). Le relecteur dit s'il les perçoit sans lire. C'est un conseil, il ne bloque pas : la mesure voit des signes physiques, pas l'émotion.
+- L'agent note pourquoi le style choisi sert l'idée du film, et le dit au visionnage. Constaté sur quatre films qui racontent la même histoire : dans les deux préférés, une simple ligne du style suffisait à dire « règle ».
+- Six rendus de plus dans `style-visuel` : 3D à facettes peinte (avec Blender, s'il est déjà installé), manga, pantins raides, plans de verre, fil de fer en 3D, personnage dessiné sur décor en 3D. Chacun a été essayé en images avant d'écrire sa fiche.
+
 ## 0.9.0
 
 - Nouveau skill `mise-en-scene` : une bibliothèque de 29 styles (metteurs en scène, animés, mouvements de cinéma), décrits par leur récit, leur montage, leur cadre, leur musique et leur rythmique. L'agent y puise s'il le souhaite et choisit lui-même. Aucun contrôle ne porte sur ce choix.

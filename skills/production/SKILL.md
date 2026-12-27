@@ -42,6 +42,7 @@ node "${CLAUDE_PLUGIN_ROOT}/lib/porte.mjs" brief ok
 | `duree_s` | Durée demandée |
 | `charte` | `null`, ou `{ "couleurs": ["#…"], "polices": ["…"], "admises": [] }`. Les nuances de ces couleurs sont permises ; `admises` : d'autres couleurs acceptées par la personne, par exemple celles d'un logo |
 | `voulus` | `noirs`, `figes`, `silences` : passages voulus, `{ "debut_s", "fin_s", "motif" }` |
+| `changement` | Si le film raconte un changement : `{ "debut_s", "fin_s" }`, l'instant où il commence et celui où il est accompli. Le contrôle compare l'avant et l'après |
 | `son` | `false` pour un film muet |
 | `affiche_s` | L'instant de l'image d'affiche |
 
@@ -51,7 +52,9 @@ Histoire, accroche, dessin, rythme, mouvement, musique, bruitages, outils : tout
 
 Viser le meilleur film dont vous êtes capable, et le regarder vous-même avant de le montrer : en tirer des images, mesurer le son.
 
-Un seul conseil, sur la musique, parce que les bandes-son du harnais ont longtemps été mécaniques : l'écrire à partir de l'histoire et des gestes à l'image, pas sur une grille. Donner un son aux gestes qui comptent. Oser le silence et les écarts de volume.
+**Le changement raconté se lit dans le mouvement et dans le son**, pas seulement dans les textes. Si le film fait passer d'un état à un autre, l'avant et l'après doivent se percevoir textes cachés, puis yeux fermés. Tout peut le porter : un personnage, une forme, la caméra, le rythme du montage, un timbre, une harmonie. Par exemple, des gestes droits et saccadés qui deviennent courbes, un son étroit qui s'ouvre. Noter ses instants dans `film.json` (`changement`). Un film qui ne raconte pas de changement, comme une liste, n'est pas concerné.
+
+Un conseil, sur la musique, parce que les bandes-son du harnais ont longtemps été mécaniques : l'écrire à partir de l'histoire et des gestes à l'image, pas sur une grille. Donner un son aux gestes qui comptent. Oser le silence et les écarts de volume.
 
 Pour chercher un parti pris de mise en scène, une bibliothèque de styles (réalisateurs, animés, mouvements de cinéma) est à disposition : skill `mise-en-scene`. Une autre aide à choisir un rendu, selon ce qui doit bouger (silhouette, papier découpé, typographie…) : skill `style-visuel`. Vous choisissez, ou vous n'en prenez aucun.
 
@@ -90,17 +93,22 @@ Ensuite, la relecture à froid (skill `relecture-a-froid`). Elle vient en dernie
 
 **L'accord entre l'image et le son.** Le rapport compte les gestes forts qui tombent avec un son, et donne les instants de ceux qui n'en ont pas. S'en servir pour retrouver un son oublié ou décalé. Ne pas chercher un meilleur chiffre : sur treize films, il ne prédit pas la préférence.
 
+**La courbe de tension.** Le rapport dessine, seconde par seconde, le mouvement et le son. Si `changement` est noté, il dit ce qui diffère entre l'avant et l'après : mouvement, à-coups, volume, notes, timbre, largeur du son. Si rien ne diffère, il donne un conseil. Ce sont des signes physiques : un silence tendu paraît calme, une dissonance passe inaperçue. Ne pas monter le volume pour satisfaire la mesure. Le relecteur dit ensuite s'il a vu l'avant et l'après sans lire.
+
 **La vue téléphone.** Chaque contrôle écrit `reports/telephone.jpg` : le film à la taille d'un téléphone. L'ouvrir avant la relecture à froid. Un texte lu avec effort est à agrandir, surtout le nom, l'adresse et les libellés, qu'on croit secondaires. Un bout de phrase resté au bord est à effacer. Aucun programme ne juge cette image : c'est à vous de la regarder.
 
 ## 4. Le visionnage
 
-Montrer `film.mp4` à la personne, avec trois choses :
+Montrer `film.mp4` à la personne, avec quatre choses :
 
-- ce que le relecteur a compris, dans ses mots ;
+- le style choisi, s'il y en a un, et pourquoi il va avec cette histoire ;
+- ce que le relecteur a compris, dans ses mots, et ce que le style apporte selon lui ;
 - les conseils restés ouverts ;
 - ce qui n'a pas été vérifié : personne n'a écouté la musique ni jugé le mouvement.
 
 Puis enregistrer sa réponse (skill `porte`). Son accord crée `livraison/`.
+
+Si elle aime le film mais le veut meilleur, ne pas tout reprendre : skill `affiner`, un défaut par tour, l'avant et l'après comparés à l'aveugle.
 
 ## S'arrêter
 
