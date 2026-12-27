@@ -101,6 +101,17 @@ test('un refus demande un motif, deux refus de suite arrêtent l\'agent', () => 
   assert.ok(md.indexOf('(toujours trop lent)') < md.indexOf('## Refaire le film'));
 });
 
+test('le journal garde sa forme avec des fins de ligne Windows', () => {
+  const f = filmPret();
+  const journal = path.join(f, 'journal.md');
+  writeFileSync(journal, readFileSync(journal, 'utf8').replace(/\r?\n/g, '\r\n'));
+  decider(f, 'film', 'refus', { motif: 'trop lent' });
+  const md = readFileSync(journal, 'utf8');
+  assert.ok(md.indexOf('(trop lent)') < md.indexOf('## Refaire le film'));
+  assert.equal(md.match(/## Décisions/g).length, 1);
+  assert.doesNotMatch(md, /[^\r]\n/);
+});
+
 test('chaque commande se charge et répond hors d\'un film, sans rester bloquée', () => {
   const vide = temporaire();
   for (const [nom, ...args] of [['lib/dire.mjs'], ['lib/relecture.mjs', 'preparer'], ['lib/porte.mjs', 'brief', 'ok'], ['checks/controler.mjs']]) {
