@@ -11,10 +11,10 @@ test('sans écart, le rapport garde ce que le relecteur a compris', () => {
   assert.match(r.passes[1], /écrit moins de code/);
 });
 
-test('la vérité, le contenu, les refus et la lisibilité bloquent ; l\'attention et le goût jamais', () => {
-  const types = ['verite', 'contenu', 'refus', 'lisibilite', 'attention', 'gout', 'inconnu'];
+test('la vérité, le contenu, les refus et la lisibilité bloquent ; l\'attention, le style et le goût jamais', () => {
+  const types = ['verite', 'contenu', 'refus', 'lisibilite', 'attention', 'style', 'gout', 'inconnu'];
   const { ecarts } = lireReponse(reponse(types.map((type) => ({ type, gravite: 'bloquant', instant_s: 4.5, constat: 'Vu.', attendu: 'Autre.' }))), IMAGES);
-  assert.deepEqual(ecarts.map((e) => e.niveau), ['bloquant', 'bloquant', 'bloquant', 'bloquant', 'avertissement', 'avertissement', 'avertissement']);
+  assert.deepEqual(ecarts.map((e) => e.niveau), ['bloquant', 'bloquant', 'bloquant', 'bloquant', 'avertissement', 'avertissement', 'avertissement', 'avertissement']);
   assert.equal(ecarts[4].controle, 'Attention');
   assert.equal(ecarts[0].message, 'À 4,5 s : Vu. Attendu : Autre.');
   assert.ok(ecarts.slice(4).every((e) => e.correction === 'humain'));
@@ -34,7 +34,15 @@ test('la consigne fait regarder avant de lire, sans rien dire du film ni du code
   assert.match(c, /`ensuite\/sources\/fiche\.json`/);
   assert.match(c, /#14B8A6/);
   assert.match(c, /`attention`.*conseil/);
+  assert.match(c, /`style`.*conseil/);
   assert.doesNotMatch(c, /atelier|film\.json/);
+});
+
+test('le rôle du style est rapporté, et son absence ne rend pas la relecture nulle', () => {
+  assert.match(lireReponse(reponse([], { style: { niveau: 'porte', element: 'Les traits de case enferment le héros.' } }), IMAGES).passes.join('\n'), /l'image porte le message\. Les traits de case/);
+  const sans = lireReponse(reponse([]), IMAGES);
+  assert.equal(sans.nulle, false);
+  assert.match(sans.passes.join('\n'), /le style et le message : non dit/);
 });
 
 test('deux relectures bloquantes de suite arrêtent l\'agent ; une réponse nulle ne compte pas', () => {

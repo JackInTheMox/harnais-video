@@ -44,7 +44,7 @@ Pour mettre à jour : `/plugin marketplace update harnais-video`, puis `/harnais
 | `/harnais-video:porte <brief\|film> <ok\|refus> [motif]` | Enregistre votre décision |
 | `/harnais-video:option <lister\|ajouter\|retirer> [nom]` | Gère les options |
 
-Les autres skills se chargent seuls : `production` (le déroulé), `mise-en-scene` et `style-visuel` (deux bibliothèques où Claude peut puiser une façon de raconter et une façon de dessiner), `briques`, `relecture-a-froid`, `voix-script`, `sous-titres`.
+Les autres skills se chargent seuls : `production` (le déroulé), `mise-en-scene` et `style-visuel` (deux bibliothèques où Claude peut puiser une façon de raconter et une façon de dessiner), `briques`, `relecture-a-froid`, `affiner` (améliorer un film fini, un défaut à la fois), `voix-script`, `sous-titres`.
 
 ## Comment ça marche
 
@@ -78,15 +78,21 @@ Le contrôle part seul dès que `film.mp4` change après une commande, quel que 
 | Image | Image noire imprévue, plus de 5 s figées | Plus de 2 s figées |
 | Charte, si elle est donnée | Teinte étrangère sur 0,5 % de l'image ou plus | Trace de couleur étrangère, police hors charte citée dans le code |
 | Son | Piste absente, volume ou pic hors norme malgré la correction automatique | Plus de 2 s de silence |
-| Relecture à froid | Promesse absente des sources, contenu faux ou manquant, élément refusé, texte illisible | Trop de choses à lire à la fois, composition, style, clarté |
+| Relecture à froid | Promesse absente des sources, contenu faux ou manquant, élément refusé, texte illisible | Trop de choses à lire à la fois, style qui gêne le message, composition, clarté |
 
 Chaque contrôle indique aussi quels gestes forts de l'image tombent sans aucun son, pour information.
+
+Le rapport dessine aussi la courbe de tension du film, image et son. Si le film raconte un changement, il compare l'avant et l'après, et le relecteur dit s'il les perçoit sans lire les textes.
 
 Chaque contrôle fabrique aussi une vue du film à la taille d'un téléphone. Claude doit l'ouvrir et agrandir ce qui s'y lit mal, avant la relecture.
 
 Le volume et le pic du son sont corrigés seuls, sans réencoder l'image. Un passage noir, figé ou silencieux voulu se déclare dans `film.json`, avec sa raison.
 
 **Ce qui n'est pas vérifié :** la beauté, la musique et le mouvement. Aucun contrôle n'écoute ni ne regarde le film bouger. C'est le rôle du visionnage. Les polices sont cherchées dans le code, pas lues à l'image.
+
+### Améliorer un film déjà fini
+
+Si le film vous plaît mais peut être meilleur, Claude vérifie d'abord que l'histoire se comprend. Sinon, c'est elle qu'il faut revoir, pas la finition. Ensuite, il corrige un seul défaut et vous montre l'avant et l'après, sans dire lequel est lequel. Vous choisissez. La boucle s'arrête dès que vous préférez l'ancien ou ne voyez pas de différence. Aucune version n'est perdue.
 
 ### Pourquoi ce choix
 

@@ -1,6 +1,6 @@
 # Fiches de styles visuels
 
-Des lectures courtes, pour donner des idées. Tout peut se faire en SVG, en canvas ou en HTML, sans rien télécharger.
+Des lectures courtes, pour donner des idées. Presque tout peut se faire en SVG, en canvas ou en HTML, sans rien télécharger. Une fiche demande Blender : elle le dit.
 
 ## Trait unique
 - **Ce qu'on voit** : une seule ligne qui dessine tout, sans remplissage.
@@ -51,12 +51,26 @@ Des lectures courtes, pour donner des idées. Tout peut se faire en SVG, en canv
 - **Fabriquer** : des formes aux bords un peu irréguliers, une ombre courte, une animation par à-coups de 8 à 12 images par seconde.
 - **Piège** : les à-coups se font sur les objets, jamais sur le texte à lire.
 
+## Pantins raides
+- **Ce qu'on voit** : des personnages en papier, de face, tout ronds, qui glissent et sautillent au lieu de marcher.
+- **Anime bien** : le dialogue, la réaction à contretemps, l'humour sec, le regard.
+- **Anime mal** : la grâce, l'action, l'émotion douce.
+- **Fabriquer** : un corps en trois morceaux à ombre courte, deux grands yeux dont seule la pupille bouge, une bouche à deux positions. Dix images par seconde. La raideur fait rire : ne pas l'adoucir. Tenir la pose d'un choc au moins deux images, sinon on ne la voit pas.
+- **Piège** : bonnet rond et gros yeux collés rappellent tout de suite une série connue. Inventer sa propre tête : un objet, un œil en bandeau, des yeux qui débordent.
+
 ## Couches de papier
 - **Ce qu'on voit** : un paysage en plans superposés, du plus proche au plus lointain.
 - **Anime bien** : les travellings lents, l'ouverture d'un lieu, la profondeur.
 - **Anime mal** : l'action rapide.
 - **Fabriquer** : quatre à six plans qui glissent à des vitesses différentes, plus pâles au loin.
 - **Piège** : beaucoup de décor pour peu d'idée.
+
+## Plans de verre
+- **Ce qu'on voit** : du papier découpé posé sur plusieurs vitres, avec de la brume et de la lumière entre elles.
+- **Anime bien** : une petite figure dans un grand lieu, la nuit, la forêt, la neige, le souvenir.
+- **Anime mal** : le comique rapide, les schémas, les textes longs.
+- **Fabriquer** : des plans qui glissent à des vitesses différentes, flous au loin et tout près, nets au milieu. De la brume claire entre deux plans, une seule source de lumière. La figure à douze images par seconde, la brume en continu. Baisser la brume pendant l'action, sinon elle délave tout.
+- **Piège** : un élément flou au premier plan finit par cacher la figure. Vérifier son passage image par image.
 
 ## Collage
 - **Ce qu'on voit** : des morceaux de sources différentes assemblés avec malice.
@@ -100,6 +114,13 @@ Des lectures courtes, pour donner des idées. Tout peut se faire en SVG, en canv
 - **Fabriquer** : des cases qui s'ouvrent, une trame de points, un mot-bruit sur le choc.
 - **Piège** : trop de cases à la fois. Une seule se lit à chaque instant.
 
+## Manga
+- **Ce qu'on voit** : de l'encre noire, des gris faits de points, des cases obliques, des lignes de vitesse.
+- **Anime bien** : les chocs, la course, la peur, le passage d'un très gros plan à une case presque vide.
+- **Anime mal** : les fondus, les zooms lents, les nuances douces, les textes longs.
+- **Fabriquer** : un contour d'épaisseur variable, redessiné huit fois par seconde. Une trame de gros points fixée à l'écran, pas au dessin. Une seule couleur, gardée pour une seule idée. Avant le choc, une case vide et le silence.
+- **Piège** : les lignes de vitesse passent sur le texte. Les tenir hors de sa zone, avec un liseré clair autour des mots.
+
 ## Affiche imprimée
 - **Ce qu'on voit** : deux ou trois encres, de grands caractères, des superpositions.
 - **Anime bien** : les chocs de taille, les cadrages serrés, les slogans.
@@ -134,6 +155,27 @@ Des lectures courtes, pour donner des idées. Tout peut se faire en SVG, en canv
 - **Anime mal** : les idées sans objet.
 - **Fabriquer** : les pièces alignées sur un axe, écartées l'une après l'autre, une étiquette à la fois.
 - **Piège** : étiqueter toutes les pièces en même temps.
+
+## Fil de fer en 3D
+- **Ce qu'on voit** : un objet réduit à ses arêtes, qui tourne dans l'espace.
+- **Anime bien** : faire le tour d'un objet, montrer sa structure, le construire, passer d'un objet à un autre.
+- **Anime mal** : les personnages, la matière, les objets très détaillés.
+- **Fabriquer** : une liste de points et d'arêtes, une rotation et une perspective calculées en quelques lignes dans un canvas. Les arêtes proches plus épaisses et plus foncées. Des faces remplies de la couleur du fond, pour cacher ce qui est derrière. Une couleur par pièce.
+- **Piège** : les arêtes du fond se mélangent à celles de devant. Les pâlir nettement. Tracer un cercle d'un seul geste, sinon il apparaît en pointillés.
+
+## 3D à facettes peinte
+- **Ce qu'on voit** : des volumes très simples, en grandes facettes, avec une lumière contrastée et des touches de pinceau.
+- **Anime bien** : un bonhomme bâton sans visage, une pose forte, un objet qui entoure le personnage, une caméra qui tourne.
+- **Anime mal** : une longue marche, les mains, les visages.
+- **Fabriquer** : Blender piloté par un script, s'il est déjà sur la machine. Une lumière en trois tons à bord net, un liseré coloré. Le personnage à douze poses par seconde, la caméra en continu. Peu de poses, tenues, avec un passage rapide de l'une à l'autre.
+- **Piège** : un barreau, un éclat ou une écharpe cache la pose au moment fort. Vérifier chaque pose clé en silhouette noire avant de rendre. Le volume peut aussi alourdir une idée simple : si le mouvement suffit, prendre les bonshommes de fil, à plat.
+
+## Personnage dessiné, décor en 3D
+- **Ce qu'on voit** : un paysage en volume que la caméra survole, et un personnage plat, dessiné, posé dedans.
+- **Anime bien** : révéler un lieu puis quelqu'un, passer du très grand au très petit, un voyage, un héros seul face au monde. La caméra vole, plonge, tourne, puis s'arrête presque : c'est là que le personnage joue.
+- **Anime mal** : un message abstrait sans lieu, un texte long, un personnage qui marche longtemps, un film où tout doit bouger à la fois.
+- **Fabriquer** : Blender piloté par un script, s'il est déjà sur la machine. Un relief calculé, quelques modèles d'arbres répétés, une brume qui dépend de la distance, un soleil bas. Le personnage en formes plates, tourné vers la caméra, à douze poses par seconde ; la caméra, elle, en continu. Des vues hautes, penchées, au grand angle, puis une focale plus longue à l'arrêt.
+- **Piège** : le personnage paraît collé sur l'image. Son ombre portée au sol le pose, un liseré clair le détache. Garder un fond calme derrière lui. Une brume trop dense efface le relief.
 
 ## Isométrie
 - **Ce qu'on voit** : un petit monde vu de trois quarts, sans perspective.

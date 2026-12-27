@@ -41,4 +41,4 @@ Partir de l'effet voulu sur le spectateur, pas du sujet. Lire ensuite les fiches
 - La vérité, la charte et la lisibilité passent avant le style. Un récit dans le désordre ne doit pas faire comprendre une chose fausse.
 - Si la personne a demandé un style dans son brief, c'est le sien qui compte.
 
-Noter dans `journal.md`, à « Décisions », le style retenu et pourquoi, ou « aucun ». Une ligne suffit.
+Noter dans `journal.md`, à « Décisions », le style retenu et **ce qui, en lui, sert l'idée du film**, ou « aucun ». Une ligne suffit.

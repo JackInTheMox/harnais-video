@@ -12,6 +12,7 @@ import { mesurerImageSon, phraseImageSon } from '../lib/image-son.mjs';
 import { journaliser } from '../lib/journal.mjs';
 import { flux, pixels, sortieFiges, sortieNoirs, sortieSilences, volume } from '../lib/mesures.mjs';
 import { vueTelephone } from '../lib/planches.mjs';
+import { decrireTension, lireChangement, mesurerTension } from '../lib/tension.mjs';
 import {
   comparerCharte, comparerFiges, comparerFormat, comparerNoirs, comparerPolices, comparerSilences, comparerVolume,
   couleursHorsCharte, ecart, lireHex, lireSegments, passagesVoulus, policesCitees,
@@ -100,6 +101,11 @@ export function controler(film) {
     lectures.push({ titre: "Vue téléphone, à ouvrir : chaque texte doit s'y lire sans effort, et aucun bout de texte ne doit traîner au bord", chemin: vue });
   }
   const mesures = f?.video && f.audio ? [phraseImageSon(mesurerImageSon(mp4, f.duree))].filter(Boolean) : [];
+  if (f?.video) {
+    const tension = decrireTension(mesurerTension(mp4, f.duree, { audio: Boolean(f.audio) }), lireChangement(chargerFilm(film), f.duree), f.duree);
+    mesures.push(...tension.mesures);
+    if (tension.manque.length) ecarts.push(ecart('Changement', 'avertissement', `Le film déclare un changement, mais rien de net ne le distingue ${tension.manque.map((k) => (k === 'image' ? 'dans le mouvement' : 'dans le son')).join(' ni ')} : l'avant et l'après se ressemblent. Un changement de forme ou d'harmonie échappe à cette mesure.`));
+  }
   const rapport = ecrireRapport({ film, etape: 'controle', ecarts, passes, lectures, mesures });
   const bloquants = ecarts.filter((e) => e.niveau === 'bloquant').length;
   if (correction && correction.etat !== 'conforme') {
