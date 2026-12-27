@@ -1,6 +1,7 @@
 // Boucle 2 — images clés : la page est chargée dans Chrome et inspectée aux coupes et le long du film,
 // sans rendu complet. Mise en page, texte hors cadre ou superposé, contraste, temps de lecture.
 import { chargerFilm } from '../lib/grille.mjs';
+import { ecartsTextes } from '../lib/histoire.mjs';
 import { hyperframes, lireJson } from '../lib/hyperframes.mjs';
 import { sonAJour } from '../lib/rendre.mjs';
 import { optionActive } from '../lib/options.mjs';
@@ -49,6 +50,8 @@ export async function controleImagesCles(film) {
   } catch (e) {
     ecarts.push(ecart('Images clés', 'bloquant', `L'inspection n'a pas pu tourner : ${e.message}`));
   }
+
+  ecarts.push(...ecartsTextes(film));
 
   try {
     const s = lireJson(hyperframes(['snapshot', '.', '--review', '--json'], { cwd: film }).stdout);

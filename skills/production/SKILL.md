@@ -20,12 +20,12 @@ Le niveau d'accompagnement, rappelé au début de la session, module ce déroul�
 | Étape | Ce que fait l'agent | Skill | Porte |
 |---|---|---|---|
 | 1. Brief | Vérifie les sept blocs, pose les questions manquantes, annonce les valeurs par défaut | `brief-motion` | **1** — le brief et les valeurs par défaut |
-| 2. Variantes de look | Écrit trois looks à partir du même brief, rend une image de chacun | `brief-motion` | **2** — la personne choisit ; la variante devient `look.json` |
-| 3. Timeline et scènes | Écrit `timeline.json` (tempo, scènes en mesures, tenues), puis le code des scènes et la bande-son | `timeline`, `regles-motion` | — |
+| 2. Histoire et look | Écrit au moins trois histoires, les fait juger à l'aveugle par deux sous-agents ; puis écrit trois looks et rend une image de chacun | `histoire`, `brief-motion` | **2** — l'histoire, au choix parmi les admises, et le look ; la variante devient `look.json` |
+| 3. Timeline et scènes | Écrit `timeline.json` (tempo, scènes en mesures, tenues) à partir de `histoire.json`, textes repris à la lettre, puis le code des scènes et la bande-son | `timeline`, `regles-motion` | — |
 | 4. Boucle des images clés | Contrôle, lit la planche, corrige, jusqu'à zéro écart bloquant ; fait relire l'animatique à froid par un sous-agent ; puis rend le brouillon | `controle-rendu`, `revue-planche`, `relecture-a-froid` | **3** — l'animatique : planche contact et brouillon vidéo |
 | 5. Rendu complet et son | Rend le film, lit le rapport final, corrige les écarts restants | `controle-rendu` | **4** — visionnage final, puis livraison |
 
-Le rendu final est l'étape la plus chère : il ne part qu'après la porte 3. Un hook le refuse sinon. La porte 3 elle-même est refusée tant que la relecture à froid n'a pas été faite, sans écart bloquant, sur la version actuelle du film.
+Le rendu final est l'étape la plus chère : il ne part qu'après la porte 3. Un hook le refuse sinon. La porte 2 est refusée tant qu'aucune histoire n'a passé le contrôle, sur la version actuelle du brief. La porte 3 elle-même est refusée tant que la relecture à froid n'a pas été faite, sans écart bloquant, sur la version actuelle du film.
 
 ## Commandes
 
@@ -33,6 +33,8 @@ Toutes se lancent depuis le dossier du film.
 
 | Besoin | Commande |
 |---|---|
+| Préparer le jugement des histoires | `node "${CLAUDE_PLUGIN_ROOT}/lib/histoire.mjs" preparer` |
+| Enregistrer le jugement | `node "${CLAUDE_PLUGIN_ROOT}/lib/histoire.mjs" enregistrer` |
 | Contrôler le code sans rendre | `node "${CLAUDE_PLUGIN_ROOT}/checks/controler.mjs" pre-rendu` |
 | Contrôler les images clés | `node "${CLAUDE_PLUGIN_ROOT}/checks/controler.mjs" images-cles` |
 | Préparer la relecture à froid | `node "${CLAUDE_PLUGIN_ROOT}/lib/relecture.mjs" preparer` |
@@ -64,6 +66,7 @@ Le rapport indique pour chaque écart qui doit le corriger :
 
 - **correction mécanique** : un réglage chiffré (le volume). Le rendu final corrige seul le volume et le pic vrai ; s'il reste un écart, changer le nombre, ne pas réécrire la scène.
 - **à corriger dans le code** : une coupe décalée, un texte hors cadre, une couleur en dur.
+- **à réécrire dans histoires.json** : l'histoire promet autre chose que la source. La réécrire, puis la faire rejuger. Une simple faiblesse vue par un juge est une **décision humaine** : la montrer, ne pas réécrire seul.
 - **décision humaine** : le ressenti et les choix. Poser la question, ne pas trancher à la place de la personne.
 
 ## Tenir le journal

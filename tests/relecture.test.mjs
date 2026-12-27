@@ -4,8 +4,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { journaliser, lireJournal } from '../lib/journal.mjs';
-import { decider, empreinteRelecture, etatRelecture } from '../lib/portes.mjs';
+import { decider, empreinteHistoire, empreinteRelecture, etatRelecture } from '../lib/portes.mjs';
 import { lireReponse, redigerConsigne } from '../lib/relecture.mjs';
+
+/** Une histoire admise sur la version actuelle du brief : la porte 2 la demande. */
+const jugerHistoire = (f) => journaliser(f, 'histoire', { admises: 1, empreinte: empreinteHistoire(f) });
 
 const CADRE = { planches: ['review-beats.jpg', 'review-phone.jpg'], scenes: ['accroche', 'preuve'] };
 
@@ -17,6 +20,7 @@ function film() {
   mkdirSync(path.join(f, 'compositions'));
   writeFileSync(path.join(f, 'compositions', 'accroche.html'), '<template></template>');
   decider(f, 1, 'ok');
+  jugerHistoire(f);
   decider(f, 2, 'ok');
   return f;
 }

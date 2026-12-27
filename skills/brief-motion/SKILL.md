@@ -44,6 +44,10 @@ Résumer en cinq lignes : à quoi sert le film, l'idée, la durée et le tempo r
 
 Les interdits généraux s'appliquent toujours, sans les redemander : pas d'image figée non prévue, pas deux fois la même entrée, texte immobile pendant sa lecture, pas de police par défaut sauf charte.
 
+## Avant la porte 2 — l'histoire
+
+Le brief validé, écrire et faire juger les histoires (skill `histoire`) avant les looks. La porte 2 est refusée sans cela.
+
 ## Porte 2 — trois variantes de look
 
 Proposer trois variantes réellement différentes (pas trois nuances de la même), pour que la personne choisisse au lieu de dépendre du premier tirage.
@@ -70,7 +74,7 @@ La commande relève les couleurs et les polices du site et les affiche. S'en ser
 node "${CLAUDE_PLUGIN_ROOT}/lib/variantes-look.mjs" . --temps <temps du film>
 ```
 
-Produit une image par variante et une planche `looks/variantes.png`. Choisir un temps où le titre est posé. Montrer la planche, décrire chaque variante en une ligne, attendre le choix.
+Produit une image par variante et une planche `looks/variantes.png`. Choisir un temps où le titre est posé. Montrer les histoires admises et celle qui est proposée, puis la planche ; décrire chaque variante en une ligne, attendre le choix.
 
 ```
 node "${CLAUDE_PLUGIN_ROOT}/lib/variantes-look.mjs" . --choisir <nom>

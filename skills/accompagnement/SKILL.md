@@ -33,7 +33,7 @@ Deux portes deviennent des contrôles automatiques. Elles s'enregistrent avec la
 | Porte | Qui valide | Condition |
 |---|---|---|
 | 1 — brief | La personne | Inchangé : c'est sa commande. Poser toutes les questions ici, il n'y aura plus d'arrêt avant la fin. |
-| 2 — look | Le harnais | L'agent rend les trois variantes, choisit celle qui répond le mieux au brief et écrit pourquoi en une phrase. Avec une charte importée, il n'y a pas de choix : le motif le dit. |
+| 2 — look | Le harnais | Une histoire a passé le contrôle (skill `histoire`) ; l'agent garde celle qui est proposée. L'agent rend les trois variantes, choisit celle qui répond le mieux au brief et écrit pourquoi en une phrase. Avec une charte importée, il n'y a pas de choix : le motif le dit. |
 | 3 — animatique | Le harnais | Images clés sans écart bloquant et relecture à froid sans écart bloquant, toutes deux sur la version actuelle du film. |
 | 4 — visionnage | La personne | Inchangé : le ressenti ne se contrôle pas. |
 
@@ -42,7 +42,7 @@ node "${CLAUDE_PLUGIN_ROOT}/lib/porte.mjs" 2 auto "<pourquoi ce look répond au 
 node "${CLAUDE_PLUGIN_ROOT}/lib/porte.mjs" 3 auto
 ```
 
-Si la commande refuse, elle liste ce qui manque : le corriger, puis la relancer. Ne jamais contourner un refus avec `ok` ou `--malgre-relecture` : ce sont des décisions de la personne.
+Si la commande refuse, elle liste ce qui manque : le corriger, puis la relancer. Ne jamais contourner un refus avec `ok`, `--malgre-histoire` ou `--malgre-relecture` : ce sont des décisions de la personne.
 
 Le brouillon vidéo n'est pas nécessaire en mode autonome : il sert à montrer l'animatique, et personne ne la regarde.
 
@@ -54,7 +54,7 @@ Le brouillon vidéo n'est pas nécessaire en mode autonome : il sert à montrer 
 
 ### À la porte 4
 
-Lancer `etat` et montrer à la personne, avec le film : le look retenu et sa raison, et les remarques non bloquantes de la relecture à froid. Si son refus vise le look, repartir de trois nouvelles variantes et, cette fois, lui présenter la porte 2.
+Lancer `etat` et montrer à la personne, avec le film : l'histoire retenue et les autres admises, le look retenu et sa raison, et les remarques non bloquantes de la relecture à froid. Si son refus vise le look, repartir de trois nouvelles variantes et, cette fois, lui présenter la porte 2.
 
 ## Mode guidé
 

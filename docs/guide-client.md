@@ -31,9 +31,11 @@ Claude travaille seul entre quatre moments où il s'arrête et vous demande votr
 | Porte | Ce qu'on vous montre | Ce que vous décidez |
 |---|---|---|
 | 1. Brief | Le résumé de votre demande et les choix par défaut | C'est bien ce que je veux |
-| 2. Look | Trois images de style | Laquelle je retiens |
+| 2. Look | Les histoires possibles et trois images de style | L'histoire et le style que je retiens |
 | 3. Animatique | Une planche d'images et un brouillon vidéo | Le mouvement me convient |
 | 4. Visionnage | Le film fini | Je le prends |
+
+Avant la porte 2, Claude écrit au moins trois histoires. Deux lecteurs indépendants les comparent sans savoir qui les a écrites. Une histoire qui promet plus que votre brief est écartée. Pour les autres, leur classement est un avis : c'est vous qui choisissez.
 
 Pour refuser, dites pourquoi en une phrase : Claude reprend seulement ce qui est visé. Après deux refus de suite à la même porte, il s'arrête et vous demande comment continuer.
 
@@ -67,7 +69,7 @@ Avant chaque porte, des contrôles automatiques tournent : texte dans le cadre e
 ## Ce qu'il ne vérifie pas
 
 - **Le ressenti** : la fluidité d'un mouvement et l'émotion d'une musique se jugent en regardant le film. C'est le rôle de la porte 4.
-- **Le goût du concept** : il vient de votre brief et de votre choix à la porte 2.
+- **Le goût du concept** : les histoires sont comparées entre elles, pas notées dans l'absolu. Votre brief et votre choix à la porte 2 décident.
 
 ## Limites de cette version
 

@@ -4,7 +4,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { analyserCommande, mots } from '../hooks/commun.mjs';
-import { decider, empreinteSources, etatPortes, porteValidee } from '../lib/portes.mjs';
+import { journaliser } from '../lib/journal.mjs';
+import { decider, empreinteHistoire, empreinteSources, etatPortes, porteValidee } from '../lib/portes.mjs';
+
+/** Une histoire admise sur la version actuelle du brief : la porte 2 la demande. */
+const jugerHistoire = (f) => journaliser(f, 'histoire', { admises: 1, empreinte: empreinteHistoire(f) });
 
 function filmVide() {
   const film = mkdtempSync(path.join(os.tmpdir(), 'harnais-film-'));
@@ -54,6 +58,7 @@ test('un refus exige un motif, deux refus de suite arrêtent l\'agent', () => {
   assert.equal(decider(film, 2, 'refus', { motif: 'trop sombre' }).arret, false);
   assert.equal(decider(film, 2, 'refus', { motif: 'encore trop sombre' }).arret, true);
   assert.equal(etatPortes(film)[2].refusDeSuite, 2);
+  jugerHistoire(film);
   assert.equal(decider(film, 2, 'ok').arret, false);
   assert.equal(etatPortes(film)[2].refusDeSuite, 0);
 });

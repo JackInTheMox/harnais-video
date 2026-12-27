@@ -31,6 +31,7 @@ Ce que la version 0.1.0 fait autrement que la spécification « Harnais vidéo m
 | Clonage de voix, musique fournie, Blender | À venir. `/option`, la voix de synthèse (0.2.0) et les sous-titres (0.3.0) sont faits. |
 | Sous-titres incrustés par ffmpeg | Dessinés dans la page du film, pas par ffmpeg : le ffmpeg courant n'a pas toujours `libass`, et la page garde la police et les couleurs du look. Un `.srt` est livré à part. |
 | Mode autonome | Fait en 0.6.0. La spécification laissait ouvert « quelles portes deviennent des contrôles automatiques » : le choix retenu est les portes 2 (look) et 3 (animatique) ; les portes 1 (brief) et 4 (visionnage) restent à la personne. Le mode guidé n'est qu'une consigne donnée à l'agent : rien ne contrôle qu'il explique. |
+| Contrôle de l'histoire | Ajouté en 0.7.0, hors spécification. Un film d'essai avait passé tous les contrôles avec une accroche qui faisait comprendre une fonction inexistante. Seule une fausse promesse élimine. Au départ, le classement éliminait aussi ; il est devenu un avis après un essai où il écartait l'histoire du film préféré à l'aveugle. Un seul essai : à confirmer sur d'autres sujets. |
 | Mode dream, banc d'essai, `/mettre-a-jour` | Version 3. Le journal d'événements qui les alimentera est en place. |
 
 ## Mesures relevées sur les films de référence (Mac mini M6)

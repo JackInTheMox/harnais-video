@@ -3,8 +3,8 @@
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-const TITRES = { 'pre-rendu': 'garde de pré-rendu', 'images-cles': 'images clés', 'rendu-complet': 'rendu complet', relecture: 'relecture à froid' };
-const CORRECTIONS = { script: 'correction mécanique', agent: "à corriger dans le code", humain: 'décision humaine' };
+const TITRES = { 'pre-rendu': 'garde de pré-rendu', 'images-cles': 'images clés', 'rendu-complet': 'rendu complet', relecture: 'relecture à froid', histoire: "contrôle de l'histoire" };
+const CORRECTIONS = { script: 'correction mécanique', agent: "à corriger dans le code", histoire: 'à réécrire dans histoires.json', humain: 'décision humaine' };
 
 // Les chemins des rapports s'écrivent toujours avec des barres obliques, sur Mac comme sur Windows.
 const relatif = (film, chemin) => (path.relative(film, chemin) || chemin).split(path.sep).join('/');

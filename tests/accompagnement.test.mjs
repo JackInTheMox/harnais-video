@@ -5,7 +5,10 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { decisionsAutomatiques, manquesPorteAuto, modeAccompagnement, nomDeMode, validerAuto } from '../lib/accompagnement.mjs';
 import { journaliser, lireJournal } from '../lib/journal.mjs';
-import { decider, empreinteRelecture, porteValidee } from '../lib/portes.mjs';
+import { decider, empreinteHistoire, empreinteRelecture, porteValidee } from '../lib/portes.mjs';
+
+/** Une histoire admise sur la version actuelle du brief : la porte 2 la demande. */
+const jugerHistoire = (f) => journaliser(f, 'histoire', { admises: 1, empreinte: empreinteHistoire(f) });
 
 const POURQUOI = 'Le look sobre sert le ton sérieux demandé au bloc 3 du brief.';
 
@@ -53,6 +56,7 @@ test('la porte 2 automatique attend la porte 1 et une raison écrite', () => {
   const f = film();
   assert.throws(() => validerAuto(f, 2, { motif: POURQUOI }), /porte 1/);
   decider(f, 1, 'ok');
+  jugerHistoire(f);
   assert.throws(() => validerAuto(f, 2, { motif: 'ok' }), /pourquoi ce look/);
   assert.match(validerAuto(f, 2, { motif: POURQUOI }).message, /validée par le harnais/);
   const porte = lireJournal(f).filter((e) => e.type === 'porte').pop();
@@ -63,6 +67,7 @@ test('la porte 2 automatique attend la porte 1 et une raison écrite', () => {
 test('la porte 3 automatique exige des images clés et une relecture au vert, sur la version actuelle', () => {
   const f = film();
   decider(f, 1, 'ok');
+  jugerHistoire(f);
   validerAuto(f, 2, { motif: POURQUOI });
   assert.deepEqual(manquesPorteAuto(f, 3).length, 2); // ni contrôle ni relecture
   controler(f, 1);
@@ -85,6 +90,7 @@ test('la porte 3 automatique exige des images clés et une relecture au vert, su
 test('les décisions prises sans la personne sont listées pour la porte 4', () => {
   const f = film();
   decider(f, 1, 'ok');
+  jugerHistoire(f);
   validerAuto(f, 2, { motif: POURQUOI });
   controler(f);
   relire(f, 0, 2);

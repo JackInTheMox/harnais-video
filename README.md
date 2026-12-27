@@ -4,7 +4,7 @@ Un plugin Claude Code pour produire des vidéos motion de 5 à 90 secondes, avec
 
 Claude ne génère pas de vidéo : il écrit le code qui dessine chaque image, [HyperFrames](https://github.com/heygen-com/hyperframes) rend ce code en MP4, et des contrôles automatiques vérifient l'image et le son avant que vous regardiez le résultat. Quatre portes vous laissent valider avant chaque étape chère.
 
-> Version 0.6.0 : socle complet, relecture à froid, correction automatique du son, trois niveaux d'accompagnement dont un mode autonome, et deux options, la voix de synthèse et les sous-titres. Vérifié sur macOS ; la vérification Windows passe par GitHub Actions.
+> Version 0.7.0 : socle complet, contrôle de l'histoire, relecture à froid, correction automatique du son, trois niveaux d'accompagnement dont un mode autonome, et deux options, la voix de synthèse et les sous-titres. Vérifié sur macOS ; la vérification Windows passe par GitHub Actions.
 
 Pour faire un film : [docs/guide-client.md](docs/guide-client.md).
 
@@ -41,7 +41,7 @@ Pour mettre à jour : `/plugin marketplace update harnais-video`, puis `/harnais
 | `/harnais-video:option <lister\|ajouter\|retirer> [nom]` | Gère les options |
 | `/harnais-video:accompagnement [guide\|standard\|autonome]` | Règle le niveau d'accompagnement |
 
-Les autres skills se chargent seuls selon l'étape : `production` (le déroulé), `brief-motion`, `regles-motion`, `timeline`, `controle-rendu`, `revue-planche`, `relecture-a-froid`, `voix-script`, `sous-titres`.
+Les autres skills se chargent seuls selon l'étape : `production` (le déroulé), `brief-motion`, `histoire`, `regles-motion`, `timeline`, `controle-rendu`, `revue-planche`, `relecture-a-froid`, `voix-script`, `sous-titres`.
 
 ## Comment ça marche
 
@@ -50,6 +50,7 @@ Un film est un dossier de données. La méthode, les contrôles et les scripts r
 ```
 mon-film/
 ├─ brief.md          la demande, en sept blocs
+├─ histoires.json   les histoires proposées ; histoire.json : celle qui est retenue
 ├─ look.json         couleurs, polices, tailles : la seule source du style
 ├─ timeline.json     format, tempo, scènes en mesures, tenues : la seule source du temps
 ├─ compositions/     une scène par fichier
@@ -67,6 +68,7 @@ mon-film/
 
 | Boucle | Déclencheur | Ce qu'elle vérifie |
 |---|---|---|
+| Histoire | Avant la porte 2 | Au moins trois histoires, jugées à l'aveugle par deux sous-agents : une fausse promesse est écartée ; le classement sur l'accroche et sur l'ensemble n'est qu'un avis |
 | Garde de pré-rendu | Hook avant toute commande de rendu | Déterminisme, couleurs et polices en dur, polices interdites, caractères absents de la police, lint. Le rendu est bloqué tant qu'un écart reste. |
 | Images clés | Fin d'écriture d'une scène | Texte hors cadre ou superposé, contraste, temps de lecture ; planches à lire |
 | Relecture à froid | Avant la porte 3 | Un sous-agent qui n'a vu ni le code ni la conversation relit les planches contre le brief : contenu manquant, élément refusé, texte illisible, idée qui ne passe pas |
@@ -78,11 +80,11 @@ Chaque contrôle écrit un rapport qui ne montre que les écarts, avec leur vale
 ### Les portes
 
 1. **Brief** — la demande et les valeurs par défaut.
-2. **Look** — une variante parmi trois.
+2. **Look** — l'histoire, à choisir parmi celles qui sont vraies, et une variante parmi trois.
 3. **Animatique** — la planche contact et un brouillon vidéo, avant le rendu final.
 4. **Visionnage** — le film fini, puis la livraison.
 
-La porte 3 n'est validée qu'après la relecture à froid ; la personne peut passer outre, avec un motif. Le rendu final est refusé tant que la porte 3 n'est pas validée. Deux refus de suite à la même porte arrêtent l'agent.
+La porte 2 n'est validée qu'après le contrôle de l'histoire, la porte 3 qu'après la relecture à froid ; la personne peut passer outre, avec un motif. Le rendu final est refusé tant que la porte 3 n'est pas validée. Deux refus de suite à la même porte arrêtent l'agent.
 
 ### Niveau d'accompagnement
 
@@ -90,7 +92,7 @@ La porte 3 n'est validée qu'après la relecture à froid ; la personne peut pas
 |---|---|
 | `guide` | L'agent annonce chaque étape et explique chaque écart en mots simples. |
 | `standard` | Par défaut : l'agent travaille seul entre les quatre portes. |
-| `autonome` | Après la porte 1, l'agent enchaîne jusqu'au film fini. La porte 2 (look) est validée par l'agent, qui écrit pourquoi ; la porte 3 (animatique) par le harnais, si les images clés et la relecture à froid sont sans écart bloquant. Les portes 1 et 4 restent à la personne, qui voit à la porte 4 ce qui a été décidé sans elle. |
+| `autonome` | Après la porte 1, l'agent enchaîne jusqu'au film fini. La porte 2 (look) est validée par l'agent, qui écrit pourquoi, une fois l'histoire jugée ; la porte 3 (animatique) par le harnais, si les images clés et la relecture à froid sont sans écart bloquant. Les portes 1 et 4 restent à la personne, qui voit à la porte 4 ce qui a été décidé sans elle. |
 
 Le réglage vaut pour tous les films ; un film peut fixer le sien avec `"accompagnement"` dans `timeline.json`.
 
