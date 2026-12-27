@@ -2,9 +2,13 @@
 
 Un plugin Claude Code pour produire des vidéos motion de 5 à 90 secondes, avec pour seul abonnement celui de Claude.
 
+[![Le film de démonstration : un trait rose part du brief, dessine librement, passe les contrôles et finit au visionnage](docs/demo/harnais-video.gif)](docs/demo/harnais-video.mp4)
+
+*Ce film a été réalisé avec le harnais, à partir d'un brief. [Le voir avec le son](docs/demo/harnais-video.mp4).*
+
 Claude est le réalisateur : il choisit l'histoire, le dessin, le rythme, la musique et ses outils. Le harnais ne lui dit pas comment faire un bon film. Il tient ce qui vous protège : votre brief, votre charte, la vérité, la lisibilité, les normes du son, et votre accord final.
 
-> Version 0.8.0 : le mode libre remplace l'ancien déroulé en scènes imposées. Un film fait avec la version 0.7 ou plus ancienne ne se rend plus avec celle-ci. Voir le [journal des changements](CHANGELOG.md).
+> Depuis la version 0.8.0, le mode libre remplace l'ancien déroulé en scènes imposées. Un film fait avec la version 0.7 ou plus ancienne ne se rend plus avec celle-ci. Voir le [journal des changements](CHANGELOG.md).
 
 Pour faire un film : [docs/guide-client.md](docs/guide-client.md).
 
@@ -40,7 +44,7 @@ Pour mettre à jour : `/plugin marketplace update harnais-video`, puis `/harnais
 | `/harnais-video:porte <brief\|film> <ok\|refus> [motif]` | Enregistre votre décision |
 | `/harnais-video:option <lister\|ajouter\|retirer> [nom]` | Gère les options |
 
-Les autres skills se chargent seuls : `production` (le déroulé), `briques`, `relecture-a-froid`, `voix-script`, `sous-titres`.
+Les autres skills se chargent seuls : `production` (le déroulé), `mise-en-scene` et `style-visuel` (deux bibliothèques où Claude peut puiser une façon de raconter et une façon de dessiner), `briques`, `relecture-a-froid`, `voix-script`, `sous-titres`.
 
 ## Comment ça marche
 
@@ -74,7 +78,11 @@ Le contrôle part seul dès que `film.mp4` change après une commande, quel que 
 | Image | Image noire imprévue, plus de 5 s figées | Plus de 2 s figées |
 | Charte, si elle est donnée | Teinte étrangère sur 0,5 % de l'image ou plus | Trace de couleur étrangère, police hors charte citée dans le code |
 | Son | Piste absente, volume ou pic hors norme malgré la correction automatique | Plus de 2 s de silence |
-| Relecture à froid | Promesse absente des sources, contenu faux ou manquant, élément refusé, texte illisible | Composition, style, clarté |
+| Relecture à froid | Promesse absente des sources, contenu faux ou manquant, élément refusé, texte illisible | Trop de choses à lire à la fois, composition, style, clarté |
+
+Chaque contrôle indique aussi quels gestes forts de l'image tombent sans aucun son, pour information.
+
+Chaque contrôle fabrique aussi une vue du film à la taille d'un téléphone. Claude doit l'ouvrir et agrandir ce qui s'y lit mal, avant la relecture.
 
 Le volume et le pic du son sont corrigés seuls, sans réencoder l'image. Un passage noir, figé ou silencieux voulu se déclare dans `film.json`, avec sa raison.
 

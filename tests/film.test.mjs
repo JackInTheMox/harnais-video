@@ -1,14 +1,17 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { filmDeLaCommande, mots } from '../hooks/commun.mjs';
 import { chargerFilm, empreinteControle, empreinteRelecture, estUnAncienFilm, estUnFilm, sourcesTexte, trouverFilm } from '../lib/film.mjs';
+import { controler } from '../checks/controler.mjs';
 import { RACINE } from '../lib/chemins.mjs';
 import { journaliser } from '../lib/journal.mjs';
 import { creerFilm } from '../lib/nouveau-film.mjs';
+import { mesurerImageSon, phraseImageSon } from '../lib/image-son.mjs';
+import { planches } from '../lib/planches.mjs';
 import { decider, etatPortes, etatVerification, manques } from '../lib/portes.mjs';
 
 const temporaire = () => mkdtempSync(path.join(os.tmpdir(), 'harnais-film-'));
@@ -120,4 +123,40 @@ test('chaque commande se charge et répond hors d\'un film, sans rester bloquée
     assert.match(r.stderr, /Aucun film trouvé ici/, nom);
     assert.doesNotMatch(r.stderr, /await/, nom);
   }
+});
+
+test('chaque contrôle écrit la vue téléphone et la signale dans le rapport', () => {
+  const f = filmPret();
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc2=s=640x360:r=30:d=6', '-pix_fmt', 'yuv420p', path.join(f, 'film.mp4')], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  const { texte } = controler(f);
+  assert.ok(statSync(path.join(f, 'reports', 'telephone.jpg')).size > 1000);
+  assert.match(texte, /Vue téléphone.*`reports\/telephone\.jpg`/);
+});
+
+test('les planches gardent les couleurs d\'un film BT.709', () => {
+  const d = temporaire(), mp4 = path.join(d, 'a.mp4'), jpg = path.join(d, 'a.jpg');
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'color=0x14B8A6:s=320x180:d=1:r=30,format=gbrp', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', mp4], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  planches(mp4, jpg, { pas: 1, colonnes: 1, lignes: 1, largeur: 320 });
+  const lu = spawnSync('ffmpeg', ['-v', 'error', '-i', jpg, '-vf', 'crop=2:2:100:90,format=rgb24', '-f', 'rawvideo', '-']).stdout;
+  [0x14, 0xb8, 0xa6].forEach((v, i) => assert.ok(Math.abs(lu[i] - v) <= 5, `composante ${i} : ${lu[i]} au lieu de ${v}`));
+});
+
+test('l\'accord entre l\'image et le son distingue un son juste d\'un son en retard', () => {
+  const d = temporaire();
+  const mesure = (retard) => {
+    const mp4 = path.join(d, `retard-${retard}.mp4`);
+    const image = "color=white:s=320x180:r=30:d=13,drawbox=x=100:y=50:w=100:h=75:color=black:t=fill:enable='gte(mod(t,2.6),1.3)'";
+    const son = `aevalsrc='0.5*sin(880*2*PI*t)*exp(-12*mod(t+1.3-${retard},1.3))*gte(t,1)':s=48000:d=13`;
+    const r = spawnSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', image, '-f', 'lavfi', '-i', son, '-pix_fmt', 'yuv420p', mp4], { encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+    return mesurerImageSon(mp4, 13);
+  };
+  const juste = mesure(0), retard = mesure(0.2);
+  assert.equal(juste.gestes, 9);
+  assert.equal(juste.avecSon, 9);
+  assert.equal(retard.avecSon, 0);
+  assert.match(phraseImageSon(retard), /un son : 0 sur 9.*sans son/);
+  assert.equal(phraseImageSon(null), null);
 });

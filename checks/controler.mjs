@@ -3,13 +3,15 @@
 // charte, volume, pic vrai, silences, et la voix si le film en a une. Écrit un rapport d'écarts.
 // Usage : node checks/controler.mjs [dossier-du-film] [--json]
 // Code de sortie : 0 sans écart bloquant, 2 avec au moins un écart bloquant, 1 si le contrôle n'a pas pu tourner.
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { corrigerSon, resumeCorrection } from '../lib/correction-son.mjs';
 import { AUCUN_FILM, chargerFilm, empreinteControle, mp4DuFilm, trouverFilm } from '../lib/film.mjs';
+import { mesurerImageSon, phraseImageSon } from '../lib/image-son.mjs';
 import { journaliser } from '../lib/journal.mjs';
 import { flux, pixels, sortieFiges, sortieNoirs, sortieSilences, volume } from '../lib/mesures.mjs';
+import { vueTelephone } from '../lib/planches.mjs';
 import {
   comparerCharte, comparerFiges, comparerFormat, comparerNoirs, comparerPolices, comparerSilences, comparerVolume,
   couleursHorsCharte, ecart, lireHex, lireSegments, passagesVoulus, policesCitees,
@@ -88,7 +90,17 @@ export function mesurer(film) {
 
 export function controler(film) {
   const { ecarts, passes, correction } = mesurer(film);
-  const rapport = ecrireRapport({ film, etape: 'controle', ecarts, passes, lectures: [{ titre: 'Film', chemin: mp4DuFilm(film) }] });
+  const mp4 = mp4DuFilm(film);
+  const lectures = [{ titre: 'Film', chemin: mp4 }];
+  const f = existsSync(mp4) ? flux(mp4) : null;
+  if (f?.video) {
+    const vue = path.join(film, 'reports', 'telephone.jpg');
+    mkdirSync(path.dirname(vue), { recursive: true });
+    vueTelephone(mp4, vue, { duree: f.duree, vertical: f.video.hauteur > f.video.largeur });
+    lectures.push({ titre: "Vue téléphone, à ouvrir : chaque texte doit s'y lire sans effort, et aucun bout de texte ne doit traîner au bord", chemin: vue });
+  }
+  const mesures = f?.video && f.audio ? [phraseImageSon(mesurerImageSon(mp4, f.duree))].filter(Boolean) : [];
+  const rapport = ecrireRapport({ film, etape: 'controle', ecarts, passes, lectures, mesures });
   const bloquants = ecarts.filter((e) => e.niveau === 'bloquant').length;
   if (correction && correction.etat !== 'conforme') {
     const m = (x) => (x ? { lufs: x.lufs, pic_vrai: x.picVrai } : null);

@@ -1,5 +1,16 @@
 # Journal des changements
 
+## 0.9.0
+
+- Nouveau skill `mise-en-scene` : une bibliothèque de 29 styles (metteurs en scène, animés, mouvements de cinéma), décrits par leur récit, leur montage, leur cadre, leur musique et leur rythmique. L'agent y puise s'il le souhaite et choisit lui-même. Aucun contrôle ne porte sur ce choix.
+- Nouveau skill `style-visuel` : une bibliothèque de 26 rendus (silhouette, papier découpé, typographie, isométrie…). Chaque fiche dit ce que le style anime bien, ce qu'il anime mal et comment le fabriquer. Facultative elle aussi : la charte passe avant.
+- Chaque contrôle écrit une vue du film à la taille d'un téléphone, `reports/telephone.jpg`. L'agent doit la regarder avant la relecture : deux relecteurs de suite y avaient trouvé des textes trop petits.
+- Le rapport de contrôle décrit l'accord entre l'image et le son : les gestes forts qui tombent avec un son, et les instants de ceux qui n'en ont pas. Sans seuil : sur treize films, cet accord ne prédit pas la préférence.
+- Conseil de dosage des modèles selon l'étape : le plus fort pour l'idée, l'histoire et la musique, un plus léger pour les corrections vérifiables. Le relecteur garde le modèle de la session.
+- La relecture à froid regarde aussi l'attention : tout ce qui s'affiche en même temps doit pouvoir être lu et suivi. C'est un conseil, le temps de l'essayer sur plusieurs films.
+- Les planches montrées aux relecteurs gardent les couleurs exactes du film. Le teal et le rose y étaient légèrement décalés.
+- Un film de démonstration en tête du README, réalisé avec le harnais.
+
 ## 0.8.0
 
 Le mode libre remplace l'ancien déroulé. **Rupture : un film fait avec la version 0.7 ou plus ancienne ne se rend plus.** Pour le retoucher, garder la version 0.7.0.

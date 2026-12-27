@@ -23,7 +23,7 @@ function ligne(e, film) {
   return `- **${e.controle}** : ${e.message}${ou}${code} _(${CORRECTIONS[e.correction] ?? e.correction})_`;
 }
 
-export function redigerRapport({ film, etape, iteration, ecarts, passes, lectures }) {
+export function redigerRapport({ film, etape, iteration, ecarts, passes, lectures, mesures }) {
   const bloquants = ecarts.filter((e) => e.niveau === 'bloquant');
   const avertissements = ecarts.filter((e) => e.niveau !== 'bloquant');
   const l = [];
@@ -36,6 +36,7 @@ export function redigerRapport({ film, etape, iteration, ecarts, passes, lecture
   );
   if (bloquants.length) l.push('## Écarts bloquants', '', ...bloquants.map((e) => ligne(e, film)), '');
   if (avertissements.length) l.push('## Conseils', '', ...avertissements.map((e) => ligne(e, film)), '');
+  if (mesures?.length) l.push('## Mesures, pour information', '', ...mesures.map((m) => `- ${m}`), '');
   if (lectures?.length) {
     l.push('## À lire', '', ...lectures.map((x) => `- ${x.titre} : \`${relatif(film, x.chemin)}\``), '');
   }

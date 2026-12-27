@@ -6,5 +6,6 @@ reports/
 logs/
 .hyperframes/
 *.mp4
+!docs/demo/*.mp4
 *.wav
 films/
