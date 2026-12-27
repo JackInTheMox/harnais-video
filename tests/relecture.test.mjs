@@ -35,6 +35,7 @@ test('la consigne fait regarder avant de lire, sans rien dire du film ni du code
   assert.match(c, /#14B8A6/);
   assert.match(c, /`attention`.*conseil/);
   assert.match(c, /`style`.*conseil/);
+  assert.match(c, /dans la langue de `ensuite\/brief\.md`/);
   assert.doesNotMatch(c, /atelier|film\.json/);
 });
 
