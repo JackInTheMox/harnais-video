@@ -27,7 +27,7 @@ node "${CLAUDE_PLUGIN_ROOT}/checks/diagnostic.mjs"
 node "${CLAUDE_PLUGIN_ROOT}/lib/installer-deps.mjs"
 ```
 
-Installe HyperFrames et Tone.js à versions fixées dans `~/.harnais-video/deps/`, puis trouve Chrome (ou télécharge un Chrome sans interface s'il n'y en a pas). Annoncer avant de lancer : environ 300 Mo, une à deux minutes.
+Installe HyperFrames, Tone.js et GSAP à versions fixées dans `~/.harnais-video/deps/`, puis trouve Chrome (ou télécharge un Chrome sans interface s'il n'y en a pas). Annoncer avant de lancer : environ 300 Mo, une à deux minutes.
 
 ## 3. Film de bienvenue
 
@@ -35,7 +35,7 @@ Installe HyperFrames et Tone.js à versions fixées dans `~/.harnais-video/deps/
 node "${CLAUDE_PLUGIN_ROOT}/lib/bienvenue.mjs"
 ```
 
-Rend un film de 5 secondes et contrôle le code, l'image, le format et le son. Chaque ligne est `OK` ou `ÉCART`.
+Fabrique un film de 5 secondes avec les briques fournies, contrôle l'image et le son, et prépare une relecture. Chaque ligne est `OK` ou `ÉCART`.
 
 - Tout est `OK` : dire que le socle fonctionne et donner le chemin du MP4 pour que la personne le regarde.
 - Une ligne `ÉCART` : la citer telle quelle, relancer le diagnostic de l'étape 1, et ne pas déclarer le socle installé. Ne pas modifier le film de bienvenue pour le faire passer.

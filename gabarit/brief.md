@@ -1,28 +1,27 @@
-# Brief — {{NOM}}
+# Brief : {{NOM}}
 
-Remplissez avec vos mots, sans vocabulaire de designer. Les blocs 1, 2 et 5 sont obligatoires ; pour les autres, le harnais propose une valeur par défaut que vous validez.
+Remplissez avec vos mots. Les blocs 1, 2 et 5 sont obligatoires. Ce que vous laissez vide, l'agent le choisit.
 
 ## 1. La demande (obligatoire)
 À quoi sert le film, pour qui, où il sera diffusé.
 
 ## 2. L'idée (obligatoire)
 Ce que le spectateur doit retenir, en une phrase.
-S'il y en a un : l'élément qui revient dans tout le film (un logo, une forme, un objet).
 
 ## 3. La durée et l'énergie
-Durée approximative.
-Énergie : calme · posée · vive · percutante. Le harnais en déduit le tempo.
+Durée approximative, de 5 à 90 secondes.
+L'ambiance, avec vos mots.
 
 ## 4. Le style
-Adresse du site ou fichier de charte, si vous en avez un.
-Sinon, trois adjectifs (ex. sobre, chaleureux, technique) et, si possible, un film ou une marque dont vous aimez le style.
+Adresse du site ou charte, si vous en avez une : couleurs et polices imposées.
+Sinon, rien : l'agent propose.
 
 ## 5. Le contenu à montrer (obligatoire)
-Textes à l'écran, chiffres, logos, captures fournies.
+Textes, chiffres, noms et crédits qui doivent apparaître.
+Déposez dans `sources/` les documents et images dont le film peut se servir. Il ne dira rien qui n'y soit pas.
 
 ## 6. Le son
-Musique : fichier fourni, ou créée pour le film.
-Voix : texte à dire, ou aucune voix.
+Une voix ? Le texte à dire. Sinon, musique et bruitages créés pour le film.
 
 ## 7. Ce que vous ne voulez pas
 Ce qui ne doit jamais apparaître (une couleur, un mot, un effet).

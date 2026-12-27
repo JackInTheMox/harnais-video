@@ -42,7 +42,7 @@ jobs:
       - name: Diagnostic
         run: node checks/diagnostic.mjs
 
-      - name: Film de bienvenue (rendu et contrôles)
+      - name: Film de bienvenue (image, son, contrôle, planches)
         run: node lib/bienvenue.mjs
 
       - name: Conserver le film et les rapports
@@ -51,6 +51,6 @@ jobs:
         with:
           name: bienvenue-${{ matrix.os }}
           path: |
-            .harnais-video/bienvenue/renders/final.mp4
+            .harnais-video/bienvenue/film.mp4
             .harnais-video/bienvenue/reports/
           if-no-files-found: warn

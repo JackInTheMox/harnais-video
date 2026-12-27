@@ -3,8 +3,8 @@
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-const TITRES = { 'pre-rendu': 'garde de pré-rendu', 'images-cles': 'images clés', 'rendu-complet': 'rendu complet', relecture: 'relecture à froid', histoire: "contrôle de l'histoire" };
-const CORRECTIONS = { script: 'correction mécanique', agent: "à corriger dans le code", histoire: 'à réécrire dans histoires.json', humain: 'décision humaine' };
+const TITRES = { controle: 'contrôle du film', relecture: 'relecture à froid' };
+const CORRECTIONS = { script: 'réglage du son', agent: 'à corriger dans le film', humain: 'décision de la personne' };
 
 // Les chemins des rapports s'écrivent toujours avec des barres obliques, sur Mac comme sur Windows.
 const relatif = (film, chemin) => (path.relative(film, chemin) || chemin).split(path.sep).join('/');
@@ -30,12 +30,12 @@ export function redigerRapport({ film, etape, iteration, ecarts, passes, lecture
   l.push(`# Rapport d'écarts — itération ${iteration} (${TITRES[etape] ?? etape})`, '');
   l.push(
     bloquants.length
-      ? `**${bloquants.length} écart(s) bloquant(s)** : l'étape suivante est interdite tant qu'ils restent.`
+      ? `**${bloquants.length} écart(s) bloquant(s)** : le film ne peut pas être livré tant qu'ils restent.`
       : '**Aucun écart bloquant.**',
     '',
   );
   if (bloquants.length) l.push('## Écarts bloquants', '', ...bloquants.map((e) => ligne(e, film)), '');
-  if (avertissements.length) l.push('## Avertissements', '', ...avertissements.map((e) => ligne(e, film)), '');
+  if (avertissements.length) l.push('## Conseils', '', ...avertissements.map((e) => ligne(e, film)), '');
   if (lectures?.length) {
     l.push('## À lire', '', ...lectures.map((x) => `- ${x.titre} : \`${relatif(film, x.chemin)}\``), '');
   }

@@ -1,7 +1,7 @@
 {
   "name": "harnais-video",
-  "version": "0.7.0",
-  "description": "Produire des vidéos motion de 5 à 90 secondes avec Claude Code : le code dessine chaque image, HyperFrames la rend en MP4, des contrôles automatiques vérifient l'image et le son.",
+  "version": "0.8.0",
+  "description": "Produire des vidéos motion de 5 à 90 secondes avec Claude Code : Claude les réalise librement, des contrôles vérifient la charte, la vérité, la lisibilité et le son.",
   "author": { "name": "Antoine Nguyen" },
   "keywords": ["video", "motion", "hyperframes", "gsap"]
 }

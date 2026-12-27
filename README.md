@@ -2,9 +2,9 @@
 
 Un plugin Claude Code pour produire des vidéos motion de 5 à 90 secondes, avec pour seul abonnement celui de Claude.
 
-Claude ne génère pas de vidéo : il écrit le code qui dessine chaque image, [HyperFrames](https://github.com/heygen-com/hyperframes) rend ce code en MP4, et des contrôles automatiques vérifient l'image et le son avant que vous regardiez le résultat. Quatre portes vous laissent valider avant chaque étape chère.
+Claude est le réalisateur : il choisit l'histoire, le dessin, le rythme, la musique et ses outils. Le harnais ne lui dit pas comment faire un bon film. Il tient ce qui vous protège : votre brief, votre charte, la vérité, la lisibilité, les normes du son, et votre accord final.
 
-> Version 0.7.0 : socle complet, contrôle de l'histoire, relecture à froid, correction automatique du son, trois niveaux d'accompagnement dont un mode autonome, et deux options, la voix de synthèse et les sous-titres. Vérifié sur macOS ; la vérification Windows passe par GitHub Actions.
+> Version 0.8.0 : le mode libre remplace l'ancien déroulé en scènes imposées. Un film fait avec la version 0.7 ou plus ancienne ne se rend plus avec celle-ci. Voir le [journal des changements](CHANGELOG.md).
 
 Pour faire un film : [docs/guide-client.md](docs/guide-client.md).
 
@@ -27,7 +27,7 @@ Dans Claude Code :
 /harnais-video:installer
 ```
 
-La dernière commande installe les dépendances du harnais dans `~/.harnais-video/` (rien en global), puis crée, contrôle et rend un film de bienvenue de 5 secondes. S'il passe, le socle fonctionne sur votre machine.
+La dernière commande installe les dépendances du harnais dans `~/.harnais-video/` (rien en global), puis fabrique et contrôle un film de bienvenue de 5 secondes. S'il passe, le socle fonctionne sur votre machine.
 
 Pour mettre à jour : `/plugin marketplace update harnais-video`, puis `/harnais-video:installer`.
 
@@ -35,86 +35,74 @@ Pour mettre à jour : `/plugin marketplace update harnais-video`, puis `/harnais
 
 | Commande | Rôle |
 |---|---|
-| `/harnais-video:installer` | Installe ou répare le socle, rend le film de bienvenue |
+| `/harnais-video:installer` | Installe ou répare le socle, fabrique le film de bienvenue |
 | `/harnais-video:nouveau-film <nom>` | Crée le dossier d'un film (formats 16:9, 9:16, 1:1) |
-| `/harnais-video:porte <1-4> <ok\|refus> [motif]` | Enregistre la décision d'une porte |
+| `/harnais-video:porte <brief\|film> <ok\|refus> [motif]` | Enregistre votre décision |
 | `/harnais-video:option <lister\|ajouter\|retirer> [nom]` | Gère les options |
-| `/harnais-video:accompagnement [guide\|standard\|autonome]` | Règle le niveau d'accompagnement |
 
-Les autres skills se chargent seuls selon l'étape : `production` (le déroulé), `brief-motion`, `histoire`, `regles-motion`, `timeline`, `controle-rendu`, `revue-planche`, `relecture-a-froid`, `voix-script`, `sous-titres`.
+Les autres skills se chargent seuls : `production` (le déroulé), `briques`, `relecture-a-froid`, `voix-script`, `sous-titres`.
 
 ## Comment ça marche
 
-Un film est un dossier de données. La méthode, les contrôles et les scripts restent dans le plugin : une mise à jour profite à tous les films.
+| Étape | Qui décide |
+|---|---|
+| 1. Le brief | Vous |
+| 2. Le film | Claude, librement |
+| 3. Le contrôle et la relecture à froid | Un programme, puis un agent qui n'a rien vu du travail |
+| 4. Le visionnage | Vous |
 
 ```
 mon-film/
-├─ brief.md          la demande, en sept blocs
-├─ histoires.json   les histoires proposées ; histoire.json : celle qui est retenue
-├─ look.json         couleurs, polices, tailles : la seule source du style
-├─ timeline.json     format, tempo, scènes en mesures, tenues : la seule source du temps
-├─ compositions/     une scène par fichier
-├─ audio/bande.js    la bande-son, écrite en Tone.js
-├─ journal.md        état, décisions, écarts ouverts, prochaine action
-├─ reports/          un rapport d'écarts par itération
-├─ logs/             journal d'événements, écrit par les hooks
-├─ renders/          brouillon et rendu final
-└─ livraison/        MP4, affiche, planche contact, dernier rapport, sous-titres .srt
+├─ brief.md       votre demande, en sept blocs
+├─ sources/       documents et images dont le film peut se servir
+├─ film.json      format, durée, charte, passages voulus
+├─ atelier/       le travail de Claude, à sa façon
+├─ film.mp4       le film
+├─ journal.md     état, décisions, comment refaire le film
+├─ reports/       un rapport par contrôle ou relecture
+├─ logs/          journal d'événements, sans contenu du film
+└─ livraison/     MP4, affiche, planche contact, dernier contrôle, sous-titres .srt
 ```
 
-`index.html` et `harnais/` sont dérivés de `look.json` et `timeline.json` : ils ne se modifient pas à la main.
+### Ce qui est vérifié
 
-### Les contrôles
+Le contrôle part seul dès que `film.mp4` change après une commande, quel que soit l'outil qui l'a fabriqué.
 
-| Boucle | Déclencheur | Ce qu'elle vérifie |
+| Sujet | Bloque | Conseille |
 |---|---|---|
-| Histoire | Avant la porte 2 | Au moins trois histoires, jugées à l'aveugle par deux sous-agents : une fausse promesse est écartée ; le classement sur l'accroche et sur l'ensemble n'est qu'un avis |
-| Garde de pré-rendu | Hook avant toute commande de rendu | Déterminisme, couleurs et polices en dur, polices interdites, caractères absents de la police, lint. Le rendu est bloqué tant qu'un écart reste. |
-| Images clés | Fin d'écriture d'une scène | Texte hors cadre ou superposé, contraste, temps de lecture ; planches à lire |
-| Relecture à froid | Avant la porte 3 | Un sous-agent qui n'a vu ni le code ni la conversation relit les planches contre le brief : contenu manquant, élément refusé, texte illisible, idée qui ne passe pas |
-| Correction du son | Dans le rendu final | Volume et pic vrai ramenés dans la norme par ffmpeg (gain, limiteur si besoin), sans réencoder l'image et sans solliciter l'agent |
-| Rendu complet | Hook après le rendu final | Format, coupes sur les temps, images noires ou figées, volume, pic vrai, silences, déterminisme |
+| Format et durée | Dimensions, cadence, film hors de 5 à 90 s | Durée loin de la demande |
+| Image | Image noire imprévue, plus de 5 s figées | Plus de 2 s figées |
+| Charte, si elle est donnée | Teinte étrangère sur 0,5 % de l'image ou plus | Trace de couleur étrangère, police hors charte citée dans le code |
+| Son | Piste absente, volume ou pic hors norme malgré la correction automatique | Plus de 2 s de silence |
+| Relecture à froid | Promesse absente des sources, contenu faux ou manquant, élément refusé, texte illisible | Composition, style, clarté |
 
-Chaque contrôle écrit un rapport qui ne montre que les écarts, avec leur valeur au seuil : « Coupe à l'image 153 : 33 images de retard sur la mesure 2,00 (≈ 1100 ms) ».
+Le volume et le pic du son sont corrigés seuls, sans réencoder l'image. Un passage noir, figé ou silencieux voulu se déclare dans `film.json`, avec sa raison.
 
-### Les portes
+**Ce qui n'est pas vérifié :** la beauté, la musique et le mouvement. Aucun contrôle n'écoute ni ne regarde le film bouger. C'est le rôle du visionnage. Les polices sont cherchées dans le code, pas lues à l'image.
 
-1. **Brief** — la demande et les valeurs par défaut.
-2. **Look** — l'histoire, à choisir parmi celles qui sont vraies, et une variante parmi trois.
-3. **Animatique** — la planche contact et un brouillon vidéo, avant le rendu final.
-4. **Visionnage** — le film fini, puis la livraison.
+### Pourquoi ce choix
 
-La porte 2 n'est validée qu'après le contrôle de l'histoire, la porte 3 qu'après la relecture à froid ; la personne peut passer outre, avec un motif. Le rendu final est refusé tant que la porte 3 n'est pas validée. Deux refus de suite à la même porte arrêtent l'agent.
-
-### Niveau d'accompagnement
-
-| Mode | Ce qui change |
-|---|---|
-| `guide` | L'agent annonce chaque étape et explique chaque écart en mots simples. |
-| `standard` | Par défaut : l'agent travaille seul entre les quatre portes. |
-| `autonome` | Après la porte 1, l'agent enchaîne jusqu'au film fini. La porte 2 (look) est validée par l'agent, qui écrit pourquoi, une fois l'histoire jugée ; la porte 3 (animatique) par le harnais, si les images clés et la relecture à froid sont sans écart bloquant. Les portes 1 et 4 restent à la personne, qui voit à la porte 4 ce qui a été décidé sans elle. |
-
-Le réglage vaut pour tous les films ; un film peut fixer le sien avec `"accompagnement"` dans `timeline.json`.
+Sur trois sujets, la personne qui a commandé les films a comparé à l'aveugle un film fait librement et des films existants, dont un fait avec l'ancien harnais. Elle a préféré le film libre les trois fois. Un quatrième film, libre mais avec sa charte imposée, lui a autant plu. C'est peu : une seule personne, et l'ancien harnais n'était en jeu que sur un sujet.
 
 ## Options
 
-Le socle suffit pour des films motion avec un son généré par le code. Le reste s'ajoute une option à la fois.
+Le socle suffit pour un film sans voix. Le reste s'ajoute une option à la fois.
 
 | Option | Pour quel besoin | Installe | État |
 |---|---|---|---|
 | `voix-synthese` | Explicatifs narrés, en français | Kokoro dans un environnement Python isolé, un modèle Whisper ; environ 1 Go ; demande Python 3 | Disponible |
 | `sous-titres` | Films vus sans le son, réseaux sociaux, accessibilité | Rien de plus ; demande `voix-synthese` | Disponible |
 | Clonage de voix | Faire parler une personne réelle, avec son consentement écrit | — | À venir |
-| Musique fournie ou générée | Monter sur une piste existante, musique réaliste | — | À venir |
+| Musique générée par un modèle | Musique réaliste | — | À venir |
 | 3D réaliste | Scènes rendues dans Blender | — | À venir |
 
 ```
 /harnais-video:option ajouter voix-synthese
 ```
 
-L'option est installée dans `~/.harnais-video/options/`, vérifiée, puis testée sur une phrase. Avec une voix, trois contrôles s'ajoutent : chaque réplique dit bien son texte, aucune ne déborde, et la voix domine la musique d'au moins 10 LU. La musique baisse d'elle-même pendant que la voix parle.
+L'option est installée dans `~/.harnais-video/options/`, vérifiée, puis testée sur une phrase. Avec une voix, trois contrôles s'ajoutent : chaque réplique dit bien son texte, aucune ne déborde, et la voix domine le reste du son d'au moins 10 LU.
 
-Avec `sous-titres`, le texte des répliques s'affiche en blocs courts calés sur la voix, et sort aussi en fichier `.srt` à la livraison. Le contrôle vérifie que le texte affiché est celui qui est dit, que chaque bloc tient en deux lignes et se lit à 20 caractères par seconde au plus, et qu'aucun ne sort du cadre.
+Avec `sous-titres`, le texte des répliques est découpé en blocs courts calés sur la voix. Il sort en fichier `.srt`, et en données que Claude dessine dans le film. Le contrôle vérifie que le texte est celui qui est dit et qu'il se lit à 20 caractères par seconde au plus.
 
 ## Ce qui est installé, et où
 
@@ -123,14 +111,10 @@ Avec `sous-titres`, le texte des répliques s'affiche en blocs courts calés sur
 | Le plugin | Skills, hooks, contrôles et scripts. Mis à jour avec le plugin. |
 | `~/.harnais-video/deps/` | HyperFrames, Tone.js et GSAP, à versions fixées. |
 | `~/.harnais-video/options/` | Les options ajoutées, chacune dans son dossier. |
-| `~/.harnais-video/profil.json` | Version du socle, options actives, niveau d'accompagnement. |
+| `~/.harnais-video/profil.json` | Version du socle, options actives. |
 | `~/.harnais-video/bienvenue/` | Le film de bienvenue rendu sur votre machine. |
 
-HyperFrames est lancé sans télémétrie ni mise à jour automatique. Le rendu se fait sans réseau : GSAP et les polices sont servis en local.
-
-## Films d'exemple
-
-`exemples/` contient les sources de quatre films : `bienvenue` (5 s), `titre` (9 s, un carton-titre), `lancement` (22 s, cinq scènes) et `explicatif` (30 s, avec voix). Les trois derniers servent de films de référence pour étalonner les seuils.
+HyperFrames (image) et Tone.js (son) sont des briques fournies, pas des obligations. Elles tournent sur Mac et Windows. HyperFrames est lancé sans télémétrie ni mise à jour automatique.
 
 ## Développer le harnais
 

@@ -1,5 +1,7 @@
 # Écarts avec la spécification
 
+> **Depuis la version 0.8.0, le harnais s'écarte de la spécification sur le fond.** Le montage imposé (scènes, tempo, look, portes 2 et 3, contrôle de l'histoire, niveaux d'accompagnement) est retiré. Les tableaux ci-dessous décrivent les versions 0.1 à 0.7 et sont gardés comme historique. Ce qui en reste : la correction du son, la voix, les sous-titres, la relecture à froid et le journal d'événements.
+
 Ce que la version 0.1.0 fait autrement que la spécification « Harnais vidéo motion », et pourquoi. À reprendre quand la spécification sera réécrite.
 
 ## Ce qui a changé

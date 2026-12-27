@@ -1,100 +1,14 @@
-// Fonctions pures des contrôles : aucune commande lancée ici, tout est testable sans rendu.
-import { POLICES_INTERDITES, SEUILS } from './seuils.mjs';
+// Fonctions pures des contrôles : aucune commande lancée ici, tout est testable sans film.
+import { SEUILS } from './seuils.mjs';
 
-/** Fabrique un écart. `correction` : niveau le moins cher capable de corriger (script, agent, humain). */
+/** Fabrique un écart. `correction` : le niveau le moins cher capable de corriger (script, agent, humain). */
 export function ecart(controle, niveau, message, extra = {}) {
   return { controle, niveau, message, correction: 'agent', ...extra };
 }
 
 const fr = (n, decimales = 1) => n.toFixed(decimales).replace('.', ',').replace('-', '−');
 
-// ---------- Règles statiques sur le code d'une scène ----------
-
-const REGLES_SCENE = [
-  {
-    controle: 'Déterminisme',
-    motif: /\b(setTimeout|setInterval|requestIdleCallback)\s*\(/,
-    message: (m) => `${m[1]} pilote le temps hors de la timeline : positionner l'animation dans la timeline GSAP.`,
-  },
-  {
-    controle: 'Déterminisme',
-    motif: /\b(fetch|XMLHttpRequest|WebSocket)\s*\(/,
-    message: (m) => `${m[1]} appelle le réseau pendant le rendu : embarquer la donnée dans le film.`,
-  },
-  {
-    controle: 'Déterminisme',
-    motif: /\.\s*from\s*\(/,
-    message: () => 'tl.from() dérive quand la scène est repositionnée : utiliser tl.fromTo().',
-  },
-  {
-    controle: 'Look',
-    motif: /:\s*[^;{}\n]*?(#[0-9a-fA-F]{3,8})\b(?![-\w])/,
-    message: (m) => `Couleur ${m[1]} écrite en dur : utiliser une variable de look.json (var(--…)).`,
-  },
-  {
-    controle: 'Look',
-    motif: /\b(rgba?|hsla?)\s*\(/,
-    message: (m) => `Couleur ${m[1]}(…) écrite en dur : utiliser une variable de look.json (var(--…)).`,
-  },
-  {
-    controle: 'Look',
-    motif: /font-family\s*:\s*(?!\s*var\()/,
-    message: () => 'Police écrite en dur : utiliser var(--police-titre) ou var(--police-texte).',
-  },
-  {
-    controle: 'Grille de temps',
-    niveau: 'avertissement',
-    motif: /\bduration\s*:\s*\d/,
-    message: () => 'Durée écrite en secondes : la calculer sur la grille avec s.d(n).',
-  },
-];
-
-/** Applique les règles propres au harnais au code d'une scène. */
-export function analyserScene(code, fichier) {
-  const ecarts = [];
-  code.split(/\r?\n/).forEach((ligne, i) => {
-    const utile = ligne.replace(/\/\/.*$/, '').replace(/<!--.*?-->/g, '');
-    for (const r of REGLES_SCENE) {
-      const m = r.motif.exec(utile);
-      if (m) ecarts.push(ecart(r.controle, r.niveau ?? 'bloquant', r.message(m), { fichier, ligne: i + 1 }));
-    }
-  });
-  return ecarts;
-}
-
-/** Polices de look.json : interdites par défaut, admises si la charte du client les impose. */
-export function analyserLook(look) {
-  if (look.charte) return [];
-  const ecarts = [];
-  for (const [role, p] of Object.entries(look.polices ?? {})) {
-    if (POLICES_INTERDITES.some((x) => x.toLowerCase() === String(p.famille).toLowerCase())) {
-      ecarts.push(
-        ecart('Polices', 'bloquant', `Police « ${p.famille} » (${role}) interdite hors charte : en choisir une autre.`, {
-          fichier: 'look.json',
-        }),
-      );
-    }
-  }
-  return ecarts;
-}
-
-// ---------- Timeline : instants attendus ----------
-
-/** Images où une coupe est attendue : le début de chaque scène, hors début du film. */
-export function imagesDeCoupe(harnais) {
-  return harnais.film.timeline.scenes.map((s) => harnais.scene(s.id).debutImage).filter((i) => i > 0 && i < harnais.totalImages);
-}
-
-/** Intervalles en secondes déclarés dans timeline.json (tenues ou silences), en temps absolu. */
-export function intervallesDeclares(harnais, liste = []) {
-  return liste.map((x) => {
-    if (x.scene) {
-      const s = harnais.scene(x.scene);
-      return [s.debut + s.t(x.debut_temps), s.debut + s.t(x.fin_temps)];
-    }
-    return [harnais.seconde(x.debut_temps), harnais.seconde(x.fin_temps)];
-  });
-}
+// ---------- Intervalles ----------
 
 /** Plus longue portion continue de [debut, fin] qui n'est couverte par aucun intervalle. */
 export function plusLongueNonCouverte(debut, fin, intervalles) {
@@ -111,7 +25,10 @@ export function plusLongueNonCouverte(debut, fin, intervalles) {
   return Math.max(max, fin - curseur);
 }
 
-// ---------- Lecture des sorties de ffmpeg ----------
+/** Passages voulus, déclarés dans film.json avec leur raison : [{ debut_s, fin_s, motif }]. */
+export function passagesVoulus(liste = []) {
+  return liste.filter((x) => String(x.motif ?? '').trim() && x.fin_s > x.debut_s).map((x) => [x.debut_s, x.fin_s]);
+}
 
 export function lireSegments(stderr, cleDebut, cleFin) {
   const debuts = [...stderr.matchAll(new RegExp(`${cleDebut}[:=]\\s*(-?[\\d.]+)`, 'g'))].map((m) => Number(m[1]));
@@ -119,140 +36,154 @@ export function lireSegments(stderr, cleDebut, cleFin) {
   return debuts.map((d, i) => [d, fins[i] ?? Infinity]);
 }
 
-// ---------- Comparaisons mesure / attendu ----------
+// ---------- Image ----------
 
-/** Coupes franches détectées dans le rendu, comparées aux débuts de scène. */
-export function comparerCoupes(coupesDetectees, harnais) {
-  const attendues = imagesDeCoupe(harnais);
-  const ips = harnais.ips;
+export function comparerFormat(flux, film) {
+  const f = film.format;
+  if (!flux.video) return [ecart('Format', 'bloquant', 'Le fichier ne contient pas de vidéo.')];
   const ecarts = [];
-  for (const image of coupesDetectees) {
-    let proche = null;
-    for (const a of attendues) if (proche === null || Math.abs(a - image) < Math.abs(proche - image)) proche = a;
-    const delta = proche === null ? null : image - proche;
-    if (delta === null) {
-      ecarts.push(ecart('Coupes', 'bloquant', `Coupe à l'image ${image} (${fr(image / ips, 2)} s) alors qu'aucun changement de scène n'est prévu.`));
-    } else if (Math.abs(delta) > SEUILS.coupeToleranceImages) {
-      const sens = delta > 0 ? 'de retard' : "d'avance";
-      const mesure = fr((proche * harnais.bpm) / (ips * 60) / 4, 2);
-      ecarts.push(
-        ecart(
-          'Coupes',
-          'bloquant',
-          `Coupe à l'image ${image} : ${Math.abs(delta)} images ${sens} sur la mesure ${mesure} (≈ ${Math.round((Math.abs(delta) / ips) * 1000)} ms).`,
-        ),
-      );
-    }
-  }
-  return ecarts;
-}
-
-/** Images figées : écart si une portion hors tenue déclarée dépasse le seuil. */
-export function comparerFiges(segments, tenues, duree) {
-  const ecarts = [];
-  for (const [d, f] of segments) {
-    const fin = Math.min(f, duree);
-    const hors = plusLongueNonCouverte(d, fin, tenues);
-    if (hors > SEUILS.figeHorsTenueMax_s) {
-      ecarts.push(
-        ecart(
-          'Images figées',
-          'bloquant',
-          `Image figée de ${fr(d, 2)} à ${fr(fin, 2)} s, dont ${fr(hors, 2)} s hors tenue déclarée (maximum ${fr(SEUILS.figeHorsTenueMax_s)} s) : animer ce passage ou déclarer la tenue dans timeline.json.`,
-        ),
-      );
-    }
-  }
-  return ecarts;
-}
-
-export function comparerNoirs(segments, duree) {
-  return segments.map(([d, f]) =>
-    ecart('Images noires', 'bloquant', `Image noire de ${fr(d, 2)} à ${fr(Math.min(f, duree), 2)} s : rien n'est affiché.`),
-  );
-}
-
-/** Volume intégré et pic vrai. Correction mécanique possible : niveau « script ». */
-export function comparerVolume({ lufs, picVrai }) {
-  const ecarts = [];
-  if (!Number.isFinite(lufs)) {
-    ecarts.push(ecart('Volume', 'bloquant', 'La piste audio est muette.'));
-    return ecarts;
-  }
-  if (lufs > SEUILS.lufsMax) {
-    ecarts.push(
-      ecart('Volume', 'bloquant', `${fr(lufs - SEUILS.lufsMax)} LU trop fort (${fr(lufs)} au lieu de ${fr(SEUILS.lufsMax, 0)} LUFS au plus).`, {
-        correction: 'script',
-      }),
-    );
-  } else if (lufs < SEUILS.lufsMin) {
-    ecarts.push(
-      ecart('Volume', 'bloquant', `${fr(SEUILS.lufsMin - lufs)} LU trop faible (${fr(lufs)} au lieu de ${fr(SEUILS.lufsMin, 0)} LUFS au moins).`, {
-        correction: 'script',
-      }),
-    );
-  }
-  if (picVrai > SEUILS.picVraiMax) {
-    ecarts.push(
-      ecart('Pic vrai', 'bloquant', `${fr(picVrai - SEUILS.picVraiMax)} dB au-dessus du plafond (${fr(picVrai)} au lieu de ${fr(SEUILS.picVraiMax, 0)} dBTP au plus).`, {
-        correction: 'script',
-      }),
-    );
-  }
-  return ecarts;
-}
-
-export function comparerSilences(segments, silencesDeclares, duree) {
-  const ecarts = [];
-  for (const [d, f] of segments) {
-    const fin = Math.min(f, duree);
-    const hors = plusLongueNonCouverte(d, fin, silencesDeclares);
-    if (hors >= SEUILS.silenceDetection.dureeMin_s) {
-      ecarts.push(
-        ecart('Silences', 'avertissement', `Silence de ${fr(d, 2)} à ${fr(fin, 2)} s non prévu dans timeline.json.`),
-      );
-    }
-  }
-  return ecarts;
-}
-
-export function comparerFormat(flux, harnais) {
-  const f = harnais.film.timeline.format;
-  const ecarts = [];
-  if (!flux.video) return [ecart('Format', 'bloquant', 'Le fichier rendu ne contient pas de vidéo.')];
   if (flux.video.largeur !== f.largeur || flux.video.hauteur !== f.hauteur) {
     ecarts.push(ecart('Format', 'bloquant', `Image en ${flux.video.largeur}×${flux.video.hauteur} au lieu de ${f.largeur}×${f.hauteur}.`));
   }
-  if (flux.video.images !== harnais.totalImages) {
-    const delta = flux.video.images - harnais.totalImages;
-    ecarts.push(
-      ecart('Format', 'bloquant', `${Math.abs(delta)} images ${delta > 0 ? 'en trop' : 'manquantes'} (${flux.video.images} au lieu de ${harnais.totalImages}).`),
-    );
-  }
-  if (Math.abs(flux.video.ips - f.ips) > 0.01) {
+  if (f.ips && Math.abs(flux.video.ips - f.ips) > 0.01) {
     ecarts.push(ecart('Format', 'bloquant', `${fr(flux.video.ips, 2)} images/s au lieu de ${f.ips}.`));
+  }
+  const { min, max } = SEUILS.dureeFilm_s;
+  if (flux.duree < min - 0.05 || flux.duree > max + 0.05) {
+    ecarts.push(ecart('Durée', 'bloquant', `Le film dure ${fr(flux.duree)} s : le harnais produit des films de ${min} à ${max} s.`));
+  } else if (film.duree_s && Math.abs(flux.duree - film.duree_s) > film.duree_s * SEUILS.dureeDemandeeTolerance) {
+    ecarts.push(ecart('Durée', 'avertissement', `Le film dure ${fr(flux.duree)} s pour ${fr(film.duree_s, 0)} s demandées.`, { correction: 'humain' }));
   }
   return ecarts;
 }
 
-// Constats que HyperFrames peut classer en simple avertissement mais que le harnais tient pour
-// bloquants : texte hors cadre ou superposé, contraste insuffisant.
-const TOUJOURS_BLOQUANTS = new Set([
-  'contrast_aa_failure', 'canvas_overflow', 'content_overlap', 'escaped_container',
-  'panel_out_of_canvas', 'outside_safe_zone', 'motion_off_frame',
-]);
+export function comparerNoirs(segments, duree, voulus = []) {
+  return segments
+    .filter(([d, f]) => plusLongueNonCouverte(d, Math.min(f, duree), voulus) >= SEUILS.noirDetection.dureeMin_s)
+    .map(([d, f]) =>
+      ecart('Image noire', 'bloquant', `Image noire de ${fr(d, 2)} à ${fr(Math.min(f, duree), 2)} s : la remplir, ou la déclarer dans film.json (voulus.noirs) avec sa raison.`),
+    );
+}
 
-/** Constats de HyperFrames (lint, check) convertis en écarts du harnais. */
-export function depuisHyperframes(constats, controle) {
-  return (constats ?? [])
-    .filter((c) => c.severity === 'error' || c.severity === 'warning')
-    .map((c) => {
-      const ou = [c.selector, c.time != null ? `à ${fr(Number(c.time), 2)} s` : null].filter(Boolean).join(' ');
-      const bloquant = c.severity === 'error' || TOUJOURS_BLOQUANTS.has(c.code);
-      return ecart(controle, bloquant ? 'bloquant' : 'avertissement', `${c.message}${ou ? ` (${ou})` : ''}`, {
-        code: c.code,
-        fichier: c.file ?? undefined,
-        ligne: c.line ?? undefined,
-      });
-    });
+export function comparerFiges(segments, duree, voulus = []) {
+  const ecarts = [];
+  for (const [d, f] of segments) {
+    const fin = Math.min(f, duree);
+    const hors = plusLongueNonCouverte(d, fin, voulus);
+    if (hors <= SEUILS.figeConseil_s) continue;
+    const casse = hors > SEUILS.figeBloquant_s;
+    ecarts.push(
+      ecart(
+        'Image figée',
+        casse ? 'bloquant' : 'avertissement',
+        `Rien ne bouge de ${fr(d, 2)} à ${fr(fin, 2)} s. ${casse ? 'Rendu cassé ? Le corriger, ou déclarer la tenue dans film.json (voulus.figes) avec sa raison.' : 'À garder si la tenue est voulue.'}`,
+      ),
+    );
+  }
+  return ecarts;
+}
+
+// ---------- Son ----------
+
+/** Volume intégré et pic vrai. Le contrôle les corrige seul : s'il en reste un, la correction a échoué. */
+export function comparerVolume({ lufs, picVrai }) {
+  if (!Number.isFinite(lufs)) return [ecart('Volume', 'bloquant', 'La piste audio est muette.')];
+  const ecarts = [];
+  if (lufs > SEUILS.lufsMax) {
+    ecarts.push(ecart('Volume', 'bloquant', `${fr(lufs - SEUILS.lufsMax)} LU trop fort (${fr(lufs)} au lieu de ${fr(SEUILS.lufsMax, 0)} LUFS au plus).`, { correction: 'script' }));
+  } else if (lufs < SEUILS.lufsMin) {
+    ecarts.push(ecart('Volume', 'bloquant', `${fr(SEUILS.lufsMin - lufs)} LU trop faible (${fr(lufs)} au lieu de ${fr(SEUILS.lufsMin, 0)} LUFS au moins).`, { correction: 'script' }));
+  }
+  if (picVrai > SEUILS.picVraiMax) {
+    ecarts.push(ecart('Pic vrai', 'bloquant', `${fr(picVrai - SEUILS.picVraiMax)} dB au-dessus du plafond (${fr(picVrai)} au lieu de ${fr(SEUILS.picVraiMax, 0)} dBTP au plus).`, { correction: 'script' }));
+  }
+  return ecarts;
+}
+
+export function comparerSilences(segments, duree, voulus = []) {
+  return segments
+    .filter(([d, f]) => plusLongueNonCouverte(d, Math.min(f, duree), voulus) >= SEUILS.silenceConseil_s)
+    .map(([d, f]) => ecart('Silence', 'avertissement', `Silence de ${fr(d, 2)} à ${fr(Math.min(f, duree), 2)} s. À garder s'il est voulu.`));
+}
+
+// ---------- Charte ----------
+
+export function lireHex(hex) {
+  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(hex).trim());
+  if (!m) return null;
+  const h = m[1].length === 3 ? [...m[1]].map((c) => c + c).join('') : m[1];
+  return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+}
+
+const enHex = (c) => `#${c.map((x) => x.toString(16).padStart(2, '0')).join('')}`;
+
+/** Couleur en OKLab, rendue en { chroma, teinte } : ce que l'œil appelle vivacité et teinte. */
+export function teinte([r, v, b]) {
+  const l = (x) => (x /= 255) <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+  const [R, V, B] = [l(r), l(v), l(b)];
+  const L = Math.cbrt(0.4122214708 * R + 0.5363325363 * V + 0.0514459929 * B);
+  const M = Math.cbrt(0.2119034982 * R + 0.6806995451 * V + 0.1073969566 * B);
+  const S = Math.cbrt(0.0883024619 * R + 0.2817188376 * V + 0.6299787005 * B);
+  const A = 1.9779984951 * L - 2.428592205 * M + 0.4505937099 * S;
+  const Bb = 0.0259040371 * L + 0.7827717662 * M - 0.808675766 * S;
+  return { chroma: Math.hypot(A, Bb), teinte: (Math.atan2(Bb, A) * 180) / Math.PI };
+}
+
+/**
+ * Part des pixels dont la teinte n'appartient pas à la charte. `pixels` : suite d'octets rouge, vert, bleu.
+ * Les nuances d'une couleur de la charte (plus claire, plus sombre, plus pâle) sont admises, les gris aussi.
+ */
+export function couleursHorsCharte(pixels, couleurs, seuils = SEUILS.charte) {
+  const teintes = couleurs.map(lireHex).filter(Boolean).map(teinte).filter((t) => t.chroma >= 0.03).map((t) => t.teinte);
+  const comptes = new Map(); // regroupées par 8 niveaux : assez fin pour l'œil, assez gros pour être rapide
+  for (let i = 0; i + 2 < pixels.length; i += 3) {
+    const cle = ((pixels[i] >> 3) << 10) | ((pixels[i + 1] >> 3) << 5) | (pixels[i + 2] >> 3);
+    comptes.set(cle, (comptes.get(cle) ?? 0) + 1);
+  }
+  let hors = 0;
+  const exemples = [];
+  for (const [cle, n] of comptes) {
+    const c = [cle >> 10, (cle >> 5) & 31, cle & 31].map((x) => (x << 3) | 4);
+    const t = teinte(c);
+    if (t.chroma < seuils.chromaMin) continue;
+    const proche = teintes.some((h) => Math.abs(((t.teinte - h + 540) % 360) - 180) <= seuils.ecartTeinte_deg);
+    if (proche) continue;
+    hors += n;
+    exemples.push([n, c]);
+  }
+  const total = Math.floor(pixels.length / 3);
+  return { part: total ? hors / total : 0, exemples: exemples.sort((a, b) => b[0] - a[0]).slice(0, 3).map(([, c]) => enHex(c)) };
+}
+
+export function comparerCharte({ part, exemples }) {
+  if (part < SEUILS.charte.partConseil) return [];
+  const bloque = part >= SEUILS.charte.partBloquante;
+  return [
+    ecart('Charte', bloque ? 'bloquant' : 'avertissement', `${fr(part * 100, 2)} % de l'image, en moyenne, est dans une teinte absente de la charte (${exemples.join(', ')}). La corriger, ou ajouter la couleur à charte.admises si la personne l'accepte.`),
+  ];
+}
+
+const GENERIQUES = new Set(['serif', 'sans-serif', 'monospace', 'cursive', 'system-ui', 'inherit', 'initial', 'unset']);
+const cleFamille = (nom) => nom.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/** Polices citées dans un code source : CSS, canevas, SVG, Swift (CoreText, AppKit) et fichiers de police. */
+export function policesCitees(code) {
+  const noms = new Set();
+  const ajouter = (n) => {
+    const propre = String(n).trim().replace(/^["'\\]+|["'\\]+$/g, '').trim();
+    if (propre && !GENERIQUES.has(propre.toLowerCase()) && !/^(var\(|\$|--)/.test(propre)) noms.add(propre);
+  };
+  for (const m of code.matchAll(/font-?family\s*[:=]\s*(?:"([^"\n]+)"|'([^'\n]+)'|([^;}"'\n]+))/gi)) (m[1] ?? m[2] ?? m[3]).split(',').slice(0, 1).forEach(ajouter);
+  for (const m of code.matchAll(/\.font\s*=\s*[`"'][^`"'\n]*?\d(?:px|pt|em)\s+["']?([^,"'`\n]+)/g)) ajouter(m[1]);
+  for (const m of code.matchAll(/(?:CTFontCreateWithName\(\s*|NSFont\(\s*name:\s*)"([^"]+)"/g)) ajouter(m[1]);
+  for (const m of code.matchAll(/([\w-]+)\.(?:woff2?|ttf|otf)\b/g)) ajouter(m[1]);
+  return [...noms];
+}
+
+/** Une police du code fait-elle partie de la charte ? « DMSans-Medium » compte pour « DM Sans ». */
+export function comparerPolices(citees, admises) {
+  const cles = admises.map(cleFamille);
+  const hors = citees.filter((n) => !cles.some((c) => cleFamille(n).startsWith(c)));
+  if (hors.length === 0) return [];
+  return [ecart('Police', 'avertissement', `Police(s) hors charte citée(s) dans atelier/ : ${hors.join(', ')}. Vérifier dans le code qu'aucun texte du film ne s'en sert.`)];
 }

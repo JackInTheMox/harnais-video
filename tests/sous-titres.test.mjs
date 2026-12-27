@@ -1,27 +1,21 @@
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
 import { test } from 'node:test';
 import { comparerSousTitres } from '../checks/sous-titres.mjs';
-import { blocsDuFilm, blocsReplique, enBlocs, enLignes, instantsDesMots, jetons, reglagesSousTitres, sceneSousTitres, versSrt } from '../lib/sous-titres.mjs';
-
-const require = createRequire(import.meta.url);
-const { creerHarnais } = require('../gabarit/harnais/harnais.js');
+import { blocsDuFilm, blocsReplique, enBlocs, enLignes, instantsDesMots, jetons, reglagesSousTitres, versSrt } from '../lib/sous-titres.mjs';
 
 const R = { caracteres: 42, lignes: 2 };
 // Mots horodatés réguliers : un mot toutes les 0,3 s.
 const horodater = (texte) => jetons(texte).map((m, i) => ({ texte: m, debut: i * 0.3, fin: (i + 1) * 0.3 }));
 const film = (texte, extra = {}) => {
-  const timeline = {
+  const fiche = {
     format: { largeur: 1920, hauteur: 1080, ips: 30 },
-    bpm: 120,
-    scenes: [{ id: 'a', debut_mesure: 0, fin_mesure: 4 }],
-    voix: { repliques: [{ id: 'r', scene: 'a', debut_temps: 1, texte }] },
+    voix: { repliques: [{ id: 'r', debut_s: 0.5, texte }] },
     sous_titres: { actifs: true },
     ...extra,
   };
   const mots = horodater(texte);
   const manifeste = { r: { duree_s: mots.at(-1).fin, verifiee: true, entendu: texte, mots } };
-  return { timeline, manifeste, harnais: creerHarnais({ look: {}, timeline }) };
+  return { fiche, manifeste };
 };
 
 test('la ponctuation isolée reste collée au mot précédent', () => {
@@ -67,19 +61,19 @@ test('sans correspondance mot à mot, les mots sont répartis sur la durée parl
 });
 
 test('les blocs du film sont en secondes du film, sur des images entières, sans chevauchement', () => {
-  const { timeline, manifeste, harnais } = film('Il compare chaque mesure à un seuil, et ne vous montre que les écarts.');
-  const blocs = blocsDuFilm(timeline, harnais, manifeste);
+  const { fiche, manifeste } = film('Il compare chaque mesure à un seuil, et ne vous montre que les écarts.');
+  const blocs = blocsDuFilm(fiche, manifeste, 8);
   assert.equal(blocs.length, 2);
-  assert.equal(blocs[0].debut, 0.5); // temps 1 à 120 BPM
+  assert.equal(blocs[0].debut, 0.5);
   for (const b of blocs) assert.ok(Math.abs(b.debut * 30 - Math.round(b.debut * 30)) < 1e-6);
   assert.ok(blocs[0].fin <= blocs[1].debut);
-  assert.ok(blocs.at(-1).fin <= harnais.duree);
+  assert.ok(blocs.at(-1).fin <= 8);
 });
 
 test('sans la clé sous_titres, aucun bloc', () => {
-  const { timeline, manifeste, harnais } = film('Une phrase.');
-  delete timeline.sous_titres;
-  assert.deepEqual(blocsDuFilm(timeline, harnais, manifeste), []);
+  const { fiche, manifeste } = film('Une phrase.');
+  delete fiche.sous_titres;
+  assert.deepEqual(blocsDuFilm(fiche, manifeste, 8), []);
 });
 
 test('en format vertical, les sous-titres remontent et les lignes raccourcissent', () => {
@@ -90,25 +84,25 @@ test('en format vertical, les sous-titres remontent et les lignes raccourcissent
 });
 
 test('des sous-titres conformes ne donnent aucun écart', () => {
-  const { timeline, manifeste, harnais } = film('Il compare chaque mesure à un seuil, et ne vous montre que les écarts.');
-  const reglages = reglagesSousTitres(timeline);
-  assert.deepEqual(comparerSousTitres(blocsDuFilm(timeline, harnais, manifeste), { timeline, manifeste, reglages }), []);
+  const { fiche, manifeste } = film('Il compare chaque mesure à un seuil, et ne vous montre que les écarts.');
+  const reglages = reglagesSousTitres(fiche);
+  assert.deepEqual(comparerSousTitres(blocsDuFilm(fiche, manifeste, 8), { fiche, manifeste, reglages }), []);
 });
 
 test('un sous-titre qui ne suit pas la voix est bloquant', () => {
-  const { timeline, manifeste, harnais } = film('Il compare chaque mesure à un seuil.');
+  const { fiche, manifeste } = film('Il compare chaque mesure à un seuil.');
   manifeste.r.entendu = 'Il compare chaque mesure';
-  const e = comparerSousTitres(blocsDuFilm(timeline, harnais, manifeste), { timeline, manifeste, reglages: reglagesSousTitres(timeline) });
+  const e = comparerSousTitres(blocsDuFilm(fiche, manifeste, 8), { fiche, manifeste, reglages: reglagesSousTitres(fiche) });
   assert.equal(e.length, 1);
   assert.equal(e[0].niveau, 'bloquant');
   assert.match(e[0].message, /affiché mais pas dit : .*seuil/);
 });
 
 test('le lexique ne fausse pas la comparaison', () => {
-  const { timeline, manifeste, harnais } = film('Le brief est prêt.');
-  timeline.voix.lexique = { brief: 'brif' };
+  const { fiche, manifeste } = film('Le brief est prêt.');
+  fiche.voix.lexique = { brief: 'brif' };
   manifeste.r.entendu = 'Le brif est prêt';
-  assert.deepEqual(comparerSousTitres(blocsDuFilm(timeline, harnais, manifeste), { timeline, manifeste, reglages: reglagesSousTitres(timeline) }), []);
+  assert.deepEqual(comparerSousTitres(blocsDuFilm(fiche, manifeste, 8), { fiche, manifeste, reglages: reglagesSousTitres(fiche) }), []);
 });
 
 test('un bloc trop rapide à lire ou coupé par la fin du film est signalé', () => {
@@ -116,8 +110,8 @@ test('un bloc trop rapide à lire ou coupé par la fin du film est signalé', ()
     { replique: 'r', texte: 'Un texte beaucoup trop long pour une seconde', lignes: ['Un texte beaucoup trop', 'long pour une seconde'], debut: 0, fin: 1, finMots: 1 },
     { replique: 'r', texte: 'coupé net', lignes: ['coupé net'], debut: 1, fin: 2, finMots: 2.6 },
   ];
-  const timeline = { voix: { repliques: [] } };
-  const e = comparerSousTitres(blocs, { timeline, manifeste: {}, reglages: R });
+  const fiche = { voix: { repliques: [] } };
+  const e = comparerSousTitres(blocs, { fiche, manifeste: {}, reglages: R });
   assert.match(e[0].message, /caractères par seconde/);
   assert.match(e[1].message, /avant la fin de ses mots/);
 });
@@ -125,42 +119,4 @@ test('un bloc trop rapide à lire ou coupé par la fin du film est signalé', ()
 test('le fichier .srt est numéroté et horodaté', () => {
   const srt = versSrt([{ lignes: ['Bonjour,', 'tout le monde !'], debut: 1.5, fin: 3.25 }, { lignes: ['Fin.'], debut: 3661.004, fin: 3662 }]);
   assert.equal(srt, '1\n00:00:01,500 --> 00:00:03,250\nBonjour,\ntout le monde !\n\n2\n01:01:01,004 --> 01:01:02,000\nFin.\n');
-});
-
-test('la scène générée échappe le texte et ne contient aucune horloge', () => {
-  const html = sceneSousTitres([{ lignes: ['A < B & "C"'], debut: 1, fin: 2 }], { bas: 76, taille: 46 }, { largeur: 1920, hauteur: 1080 });
-  assert.match(html, /A &lt; B &amp; &quot;C&quot;/);
-  assert.match(html, /tl\.set\("#sous-titre-1", \{ visibility: "visible" \}, 1\)/);
-  assert.doesNotMatch(html, /setTimeout|Date\.now|Math\.random/);
-});
-
-// Polices : couverture des caractères.
-import { comparerPolices, texteAffiche } from '../checks/polices.mjs';
-import { caracteresAbsents, caracteresDeLaPolice } from '../lib/police.mjs';
-import { fileURLToPath } from 'node:url';
-
-const OUTFIT = fileURLToPath(new URL('../gabarit/assets/fonts/Outfit-latin.woff2', import.meta.url));
-
-test('la police du gabarit contient les caractères du français', () => {
-  const points = caracteresDeLaPolice(OUTFIT);
-  assert.ok(points && points.size > 200);
-  assert.deepEqual(caracteresAbsents('àâçéèêëîïôùûüœæ ÀÂÉÈÊÇÔŒ « » ’ … – — € ° ?!:;', points), []);
-  assert.deepEqual(caracteresAbsents('Ж et 中', points), ['Ж', '中']);
-});
-
-test('un fichier qui n\'est pas une police rend null', () => {
-  assert.equal(caracteresDeLaPolice(fileURLToPath(import.meta.url)), null);
-});
-
-test('le texte affiché d\'une scène exclut styles, scripts et balises, et décode les entités', () => {
-  const html = '<template><style>#a{color:red}</style><h1 id="a">Déjà&nbsp;prêt&nbsp;?</h1><!-- note --><script>const x = "Ж";</script></template>';
-  assert.equal(texteAffiche(html), 'Déjà prêt ?');
-});
-
-test('un caractère absent de la police est un écart bloquant, avec le fichier', () => {
-  const e = comparerPolices([{ fichier: 'compositions/a.html', texte: 'Déjà' }], [{ famille: 'Test', points: new Set([...'Dj'].map((c) => c.codePointAt(0))) }]);
-  assert.equal(e.length, 1);
-  assert.equal(e[0].niveau, 'bloquant');
-  assert.match(e[0].message, /« é », « à »/);
-  assert.equal(e[0].fichier, 'compositions/a.html');
 });
