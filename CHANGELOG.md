@@ -4,6 +4,7 @@
 
 - **Un film à plusieurs parties se découpe en unités**, pour l'améliorer au bon niveau. Demandé par la personne. Constaté sur un film de cinq projets : trois tours sur le film entier ont laissé de côté des défauts propres à un seul chapitre, pourtant signalés par plusieurs juges. Isolés, les passages entre chapitres ont gagné sur trois axes, validés par les juges en quatre essais. Un seul film.
 - `lib/unites.mjs` crée les chapitres et les mécanismes (ouverture, passages, fin), chacun comme un petit film avec son brief, son contrôle et ses tours, et dit lesquels sont prêts. La méthode est dans `skills/production/decoupage.md`.
+- Chaque chapitre prend l'identité du projet qu'il présente, les mécanismes gardent celle de la personne. Demandé par la personne : la charte commune effaçait celle de deux projets sur cinq.
 - `affiner.mjs causes` prépare et lance les trois juges qui cherchent la cause, jusque-là à monter à la main. `affiner.mjs trancher` laisse deux juges choisir dans une unité. Pour le film entier, la personne décide toujours.
 
 ## 0.13.0

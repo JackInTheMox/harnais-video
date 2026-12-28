@@ -34,6 +34,12 @@ Chaque unité est un petit film dans `unites/<nom>/`. Toutes les commandes du ha
 
 La boucle est celle du skill `affiner`. Dans une unité, deux juges tranchent (`affiner.mjs trancher`). Pour le film entier, c'est la personne.
 
+## Une identité par niveau
+
+Quand un chapitre présente un produit, un projet ou une marque qui n'est pas à la personne, il prend l'identité de ce qu'il présente : couleurs, police, motifs, relevés dans les sources ou sur son site. Les mécanismes gardent la charte de la personne. Ainsi on reconnaît le projet, et on reconnaît l'émission. On ne pose une identité que si le sujet n'en a pas.
+
+La charte va dans le `film.json` de chaque unité. Reprendre une identité n'est pas copier un logo ni parler au nom du projet : dire d'où viennent les affirmations. Le film entier réunit alors plusieurs chartes : dans son `film.json`, ajouter leurs couleurs à `charte.admises` et leurs polices à `charte.polices`.
+
 ## À surveiller en assemblant
 
 - La même information donnée par le mécanisme, puis par le chapitre, puis par la fin.
