@@ -83,7 +83,7 @@ node "${CLAUDE_PLUGIN_ROOT}/checks/controler.mjs"
 - **Conseil ou mesure** : à vous de juger. Aucun chiffre du rapport n'est une note à améliorer.
 - **La vue téléphone**, `reports/telephone.jpg` (plusieurs fichiers numérotés au-delà de 100 s) : l'ouvrir. Aucun programme ne la juge. Un texte lu avec effort est à agrandir, un bout de phrase resté au bord est à effacer.
 
-Puis la relecture à froid (skill `relecture-a-froid`), en dernier : toute retouche du film l'annule.
+Puis la relecture à froid (skill `relecture-a-froid`), qui regarde aussi le rythme, en dernier : toute retouche du film l'annule.
 
 ## 4. Le visionnage
 

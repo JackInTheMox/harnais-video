@@ -1,5 +1,10 @@
 # Journal des changements
 
+## 0.13.0
+
+- **L'image du rythme** (`lib/mouvement.mjs`), proposée par la personne : une case par seconde, où toutes les images de la seconde sont superposées. Gris pour ce qui n'a pas bougé, teal pour le début de la seconde, rose pour la fin. Le relecteur et les juges de `affiner` la reçoivent en plus des planches. Constaté sur un film de cinq minutes : tripler le nombre d'images ne changeait pas l'avis des juges, alors qu'avec elle deux juges sur deux ont vu une différence de rythme qu'ils jugeaient « égale » sans elle. Un seul essai.
+- Elle sert au rythme seulement, et ne bloque jamais. Un juge y a vu deux textes se recouvrir alors qu'ils se succédaient : la consigne interdit d'y juger la lisibilité.
+
 ## 0.12.0
 
 - **Films jusqu'à 6 minutes**, au lieu de 90 secondes. L'ancien plafond datait du premier jour du dépôt, sans raison notée ni défaut constaté. Demandé par la personne pour un top 5 à une minute par projet. Au-delà de 90 secondes, le relecteur reçoit une image par seconde au lieu de deux, et plus de temps pour lire : il voit donc moins finement la durée des textes. Au-delà de 100 secondes, la vue téléphone est découpée en plusieurs fichiers.

@@ -31,7 +31,9 @@ Ne lui dire ni le sujet du film, ni ce qui vient d'être corrigé, ni ce que vou
 
 Lire aussi ce qu'il a compris après trois secondes et après tout le film. Si ce n'est pas l'idée du brief, le film a un problème, même sans écart.
 
-Il ne juge que des images fixes : ni le mouvement, ni le son. Ne pas appauvrir l'un ou l'autre pour lui plaire.
+Il ne juge que des images fixes : ni la fluidité, ni le son. Ne pas appauvrir l'un ou l'autre pour lui plaire.
+
+Pour le rythme, il reçoit aussi `mouvement-01.jpg` et suivantes : une case par seconde, gris pour ce qui n'a pas bougé, en couleur pour ce qui a bougé. Il s'en sert pour signaler, en conseil, une attention qui retombe. Une tenue voulue se garde. Deux textes qui s'y recouvrent se succèdent peut-être dans le film : regarder le film avant de corriger.
 
 Le relecteur peut se tromper. Ouvrir l'image qu'il cite. S'il a tort, ne pas l'écarter seul : montrer l'image et l'écart à la personne au visionnage. Si elle passe outre, enregistrer son motif avec `--malgre-ecarts` (skill `porte`).
 

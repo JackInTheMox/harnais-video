@@ -14,7 +14,7 @@ Si la personne a dit ce qu'elle veut changer, c'est la cause à traiter : passer
 
 Sinon, vérifier d'abord que le relecteur a compris l'idée du brief. S'il ne l'a pas comprise, revoir l'histoire avec la personne : la finition n'y changera rien.
 
-Puis donner le film et la demande à trois juges isolés, sans leur dire les défauts déjà connus : un dossier avec les planches et `consigne.md`, puis `node "${CLAUDE_PLUGIN_ROOT}/lib/juge.mjs" <dossier>`. Un sous-agent ordinaire ne convient pas, il reçoit les derniers messages de la personne. Chacun propose trois hypothèses sur **ce qui limite le plus le film entier** : une cause, « le spectateur perd… parce que… », jamais un moyen ; les instants qui la soutiennent ou la contredisent ; la question du tableau qui devrait basculer.
+Puis donner le film et la demande à trois juges isolés, sans leur dire les défauts déjà connus : un dossier avec les planches, les images du rythme (`node "${CLAUDE_PLUGIN_ROOT}/lib/mouvement.mjs" <film.mp4> <dossier>`) et `consigne.md`, qui reprend la légende affichée par la commande, puis `node "${CLAUDE_PLUGIN_ROOT}/lib/juge.mjs" <dossier>`. Un sous-agent ordinaire ne convient pas, il reçoit les derniers messages de la personne. Chacun propose trois hypothèses sur **ce qui limite le plus le film entier** : une cause, « le spectateur perd… parce que… », jamais un moyen ; les instants qui la soutiennent ou la contredisent ; la question du tableau qui devrait basculer.
 
 Retenir la cause que plusieurs trouvent et qui explique le plus du film. La construction du récit passe avant un défaut de plan. S'ils répondent que plus rien d'important ne limite le film, s'arrêter là.
 

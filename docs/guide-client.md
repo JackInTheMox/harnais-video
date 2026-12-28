@@ -38,7 +38,7 @@ Claude invente l'histoire, dessine, écrit la musique et choisit ses outils. Il 
 
 ## 5. Regarder le film
 
-On vous montre le film, pourquoi son style va avec l'histoire, ce que le relecteur a compris, et les remarques qui restent, par exemple un moment où il y a trop à lire à la fois. Regardez-le avec le son : la musique et le mouvement ne sont jugés par personne d'autre que vous.
+On vous montre le film, pourquoi son style va avec l'histoire, ce que le relecteur a compris, et les remarques qui restent, par exemple un moment où il y a trop à lire à la fois, ou un passage où plus rien de neuf n'arrive. Regardez-le avec le son : la musique et la fluidité ne sont jugées par personne d'autre que vous.
 
 - Il vous convient : dites-le. Le dossier `livraison/` contient le MP4, une affiche, une planche contact et le dernier contrôle.
 - Il vous plaît, mais vous le voulez meilleur : dites-le aussi. Claude cherche ce qui limite le plus le film entier, corrige cette seule cause, puis vous montre deux films, A et B, sans dire lequel est le nouveau. Vous gardez celui que vous préférez. Si vous ne voyez pas de différence, il s'arrête. « C'est suffisant » l'arrête aussi.
