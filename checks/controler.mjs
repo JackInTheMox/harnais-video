@@ -97,10 +97,10 @@ export function controler(film) {
   const lectures = [{ titre: 'Film', chemin: mp4 }];
   const f = existsSync(mp4) ? flux(mp4) : null;
   if (f?.video) {
-    const vue = path.join(film, 'reports', 'telephone.jpg');
-    mkdirSync(path.dirname(vue), { recursive: true });
-    vueTelephone(mp4, vue, { duree: f.duree, vertical: f.video.hauteur > f.video.largeur });
-    lectures.push({ titre: "Vue téléphone, à ouvrir : chaque texte doit s'y lire sans effort, et aucun bout de texte ne doit traîner au bord", chemin: vue });
+    const rapports = path.join(film, 'reports');
+    mkdirSync(rapports, { recursive: true });
+    const vues = vueTelephone(mp4, rapports, { duree: f.duree, vertical: f.video.hauteur > f.video.largeur });
+    for (const vue of vues) lectures.push({ titre: "Vue téléphone, à ouvrir : chaque texte doit s'y lire sans effort, et aucun bout de texte ne doit traîner au bord", chemin: path.join(rapports, vue) });
   }
   const mesures = f?.video && f.audio ? [phraseImageSon(mesurerImageSon(mp4, f.duree))].filter(Boolean) : [];
   if (f?.video) {

@@ -46,7 +46,7 @@ On vous montre le film, pourquoi son style va avec l'histoire, ce que le relecte
 
 ## Limites de cette version
 
-- Films de 5 à 90 secondes.
+- Films de 5 secondes à 6 minutes.
 - Une voix française est possible avec l'option `voix-synthese` (`/harnais-video:option ajouter voix-synthese`), des sous-titres avec l'option `sous-titres`.
 - Pas de clonage de voix, pas de 3D réaliste.
 - Un film fait avec la version 0.7 ou plus ancienne ne se retouche plus avec celle-ci.

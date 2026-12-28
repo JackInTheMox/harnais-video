@@ -1,6 +1,6 @@
 // Seuils des contrôles. Ce qui bloque est une panne ou une norme de diffusion ; le reste est un conseil.
 export const SEUILS = {
-  dureeFilm_s: { min: 5, max: 90 },
+  dureeFilm_s: { min: 5, max: 360 },
   // Écart à la durée demandée au-delà duquel on le signale.
   dureeDemandeeTolerance: 0.25,
   // Image figée : une tenue voulue est un choix de rythme (un film préféré à l'aveugle en contient de 1,7 s).
