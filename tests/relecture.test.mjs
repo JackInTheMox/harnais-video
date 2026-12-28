@@ -12,9 +12,9 @@ test('sans écart, le rapport garde ce que le relecteur a compris', () => {
 });
 
 test('la vérité, le contenu, les refus et la lisibilité bloquent ; l\'attention, le style et le goût jamais', () => {
-  const types = ['verite', 'contenu', 'refus', 'lisibilite', 'attention', 'style', 'gout', 'inconnu'];
+  const types = ['verite', 'contenu', 'refus', 'lisibilite', 'attention', 'importance', 'style', 'gout', 'inconnu'];
   const { ecarts } = lireReponse(reponse(types.map((type) => ({ type, gravite: 'bloquant', instant_s: 4.5, constat: 'Vu.', attendu: 'Autre.' }))), IMAGES);
-  assert.deepEqual(ecarts.map((e) => e.niveau), ['bloquant', 'bloquant', 'bloquant', 'bloquant', 'avertissement', 'avertissement', 'avertissement', 'avertissement']);
+  assert.deepEqual(ecarts.map((e) => e.niveau), ['bloquant', 'bloquant', 'bloquant', 'bloquant', 'avertissement', 'avertissement', 'avertissement', 'avertissement', 'avertissement']);
   assert.equal(ecarts[4].controle, 'Attention');
   assert.equal(ecarts[0].message, 'À 4,5 s : Vu. Attendu : Autre.');
   assert.ok(ecarts.slice(4).every((e) => e.correction === 'humain'));
@@ -34,6 +34,7 @@ test('la consigne fait regarder avant de lire, sans rien dire du film ni du code
   assert.match(c, /`ensuite\/sources\/fiche\.json`/);
   assert.match(c, /#14B8A6/);
   assert.match(c, /`attention`.*conseil/);
+  assert.match(c, /`importance`.*conseil/);
   assert.match(c, /`style`.*conseil/);
   assert.match(c, /dans la langue de `ensuite\/brief\.md`/);
   assert.doesNotMatch(c, /atelier|film\.json/);

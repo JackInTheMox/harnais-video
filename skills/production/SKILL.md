@@ -23,7 +23,7 @@ Les blocs 1 (la demande), 2 (l'idée) et 5 (le contenu) sont obligatoires. S'il 
 
 C'est le seul moment pour demander. Vérifier donc :
 
-- **La vérité.** Ce que le film peut dire est dans le brief ou dans `sources/`. Un chiffre ou une promesse sans source : le demander, ou s'en passer.
+- **La vérité.** Ce que le film peut dire est dans le brief ou dans `sources/`. Un chiffre ou une promesse sans source : le demander, ou s'en passer. Une précaution (« d'après ses auteurs », « non testé ») se dit une fois, en petit, sauf si la personne ou la loi demande plus : ne pas laisser croire une chose ne veut pas dire l'écrire en grand.
 - **La charte**, s'il y en a une : couleurs exactes et fichiers de police. Pour lire celle d'un site : `node "${CLAUDE_PLUGIN_ROOT}/lib/charte.mjs" . <adresse>`, puis faire confirmer.
 - **Les parties.** Si le film en a plusieurs, chacune avec son sujet, le découper en chapitres et en mécanismes : lire [decoupage.md](decoupage.md), et montrer ce découpage avec le brief.
 - **Une voix ou des sous-titres** : ce sont des options (skill `option`).
@@ -68,6 +68,7 @@ Viser le meilleur film dont vous êtes capable.
 **Une fois le film fait, le regarder** : en tirer des images, mesurer le son. Quatre questions, à se poser à ce moment-là seulement :
 
 - Quelqu'un qui n'a rien lu pourrait-il raconter l'idée du brief ?
+- Chaque texte mérite-t-il sa place ? Ce que le spectateur perdrait sans lui décide de sa taille. S'il ne perd rien, l'enlever.
 - Si le film raconte un changement, le perçoit-on textes cachés, puis yeux fermés ? Noter ses instants dans `film.json` (`changement`), puis relancer le contrôle.
 - Quand un texte apparaît, le regard va vers lui. A-t-on le temps de le lire avant qu'autre chose de nouveau apparaisse ou bouge ailleurs ? Le vérifier sur des images serrées, texte par texte. Le rapport dit où le regard se disperse et où il se pose : cela va-t-il avec les moments tendus et calmes de l'histoire ?
 - Image, son et silence sont-ils dosés selon le moment, pour que chaque temps fort soit précédé d'un temps plus retenu ?
