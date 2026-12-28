@@ -91,6 +91,8 @@ Le rapport dessine aussi la courbe de tension du film, image et son. Si le film 
 
 Il simule enfin le parcours du regard : où le film fait courir l'œil, et où il le laisse se poser. C'est une information, jamais une note : un regard dispersé peut servir la tension, un regard posé le calme.
 
+Un film à plusieurs parties est découpé en chapitres et en passages. Chaque partie a sa propre boucle d'amélioration, puis le film entier a la sienne.
+
 Le relecteur reçoit aussi une image du rythme : une case par seconde, où ce qui a bougé est en couleur et le reste en gris. Elle ne donne que des conseils.
 
 Chaque contrôle fabrique aussi une vue du film à la taille d'un téléphone. Claude doit l'ouvrir et agrandir ce qui s'y lit mal, avant la relecture.

@@ -91,6 +91,8 @@ Each check also reports, for information:
 - **Tension:** the film's tension curve, in image and sound. If the film tells of a change, the report compares before and after, and the reviewer says whether they can sense it without reading the text.
 - **Eye path:** a simulation of where the film makes the eye run and where it lets it rest. This is never a score: a scattered gaze can serve tension, a settled one can serve calm.
 
+A film with several parts is split into chapters and transitions. Each part gets its own improvement loop, then the whole film gets one.
+
 The reviewer also gets a rhythm image: one tile per second, with whatever moved in color and the rest in gray. It only leads to advice.
 
 Each check also produces a phone-sized view of the film. Claude must open it and enlarge anything hard to read, before the review.

@@ -20,7 +20,7 @@ Ces instructions servent à **modifier le harnais**. Pour **faire un film**, sui
 |---|---|
 | `skills/` | Les consignes données à l'agent, une par étape |
 | `agents/` | Le sous-agent `relecteur`, repli quand la session isolée est impossible |
-| `lib/` | Les commandes : créer, relire, portes, livrer, et les briques `hf` et `son` |
+| `lib/` | Les commandes : créer, découper, relire, portes, livrer, et les briques `hf` et `son` |
 | `checks/` | Le contrôle de `film.mp4` et ses seuils (`seuils.mjs`) |
 | `hooks/` | Ce qui se déclenche seul : contrôle du film, journal, reprise de session |
 | `gabarit/` | Le point de départ d'un film |

@@ -1,5 +1,11 @@
 # Journal des changements
 
+## 0.14.0
+
+- **Un film à plusieurs parties se découpe en unités**, pour l'améliorer au bon niveau. Demandé par la personne. Constaté sur un film de cinq projets : trois tours sur le film entier ont laissé de côté des défauts propres à un seul chapitre, pourtant signalés par plusieurs juges. Isolés, les passages entre chapitres ont gagné sur trois axes, validés par les juges en quatre essais. Un seul film.
+- `lib/unites.mjs` crée les chapitres et les mécanismes (ouverture, passages, fin), chacun comme un petit film avec son brief, son contrôle et ses tours, et dit lesquels sont prêts. La méthode est dans `skills/production/decoupage.md`.
+- `affiner.mjs causes` prépare et lance les trois juges qui cherchent la cause, jusque-là à monter à la main. `affiner.mjs trancher` laisse deux juges choisir dans une unité. Pour le film entier, la personne décide toujours.
+
 ## 0.13.0
 
 - **L'image du rythme** (`lib/mouvement.mjs`), proposée par la personne : une case par seconde, où toutes les images de la seconde sont superposées. Gris pour ce qui n'a pas bougé, teal pour le début de la seconde, rose pour la fin. Le relecteur et les juges de `affiner` la reçoivent en plus des planches. Constaté sur un film de cinq minutes : tripler le nombre d'images ne changeait pas l'avis des juges, alors qu'avec elle deux juges sur deux ont vu une différence de rythme qu'ils jugeaient « égale » sans elle. Un seul essai.

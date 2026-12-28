@@ -25,6 +25,7 @@ C'est le seul moment pour demander. Vérifier donc :
 
 - **La vérité.** Ce que le film peut dire est dans le brief ou dans `sources/`. Un chiffre ou une promesse sans source : le demander, ou s'en passer.
 - **La charte**, s'il y en a une : couleurs exactes et fichiers de police. Pour lire celle d'un site : `node "${CLAUDE_PLUGIN_ROOT}/lib/charte.mjs" . <adresse>`, puis faire confirmer.
+- **Les parties.** Si le film en a plusieurs, chacune avec son sujet, le découper en chapitres et en mécanismes : lire [decoupage.md](decoupage.md), et montrer ce découpage avec le brief.
 - **Une voix ou des sous-titres** : ce sont des options (skill `option`).
 - **Pas disponible** : clonage de voix, 3D réaliste. Le dire.
 

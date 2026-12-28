@@ -18,6 +18,7 @@ Sinon, rien : l'agent propose.
 
 ## 5. Le contenu à montrer (obligatoire)
 Textes, chiffres, noms et crédits qui doivent apparaître.
+Si le film a plusieurs parties : la liste, dans l'ordre, et ce que chacune doit laisser au spectateur.
 Déposez dans `sources/` les documents et images dont le film peut se servir. Il ne dira rien qui n'y soit pas.
 
 ## 6. Le son
