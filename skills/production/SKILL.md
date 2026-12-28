@@ -71,7 +71,7 @@ Viser le meilleur film dont vous êtes capable.
 
 - Quelqu'un qui n'a rien lu pourrait-il raconter l'idée du brief ?
 - Chaque texte mérite-t-il sa place ? Ce que le spectateur perdrait sans lui décide de sa taille. S'il ne perd rien, l'enlever. Un signe que le film a déjà expliqué (une étoile, une couleur) remplace la phrase.
-- La fin donne-t-elle au spectateur le moyen de faire ce que le brief attend de lui ?
+- La fin donne-t-elle au spectateur le moyen de faire ce que le brief attend de lui ? Il mettra en pause : la barre du lecteur cache alors le bas de l'image, environ le dernier quart dans une petite fenêtre. N'y mettre ni code, ni adresse, ni ligne utile.
 - Si le film raconte un changement, le perçoit-on textes cachés, puis yeux fermés ? Noter ses instants dans `film.json` (`changement`), puis relancer le contrôle.
 - Quand un texte apparaît, le regard va vers lui. A-t-on le temps de le lire avant qu'autre chose de nouveau apparaisse ou bouge ailleurs ? Le vérifier sur des images serrées, texte par texte. Le rapport dit où le regard se disperse et où il se pose : cela va-t-il avec les moments tendus et calmes de l'histoire ?
 - Image, son et silence sont-ils dosés selon le moment, pour que chaque temps fort soit précédé d'un temps plus retenu ?
