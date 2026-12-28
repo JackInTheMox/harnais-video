@@ -6,6 +6,8 @@
 - `lib/unites.mjs` crée les chapitres et les mécanismes (ouverture, passages, fin), chacun comme un petit film avec son brief, son contrôle et ses tours, et dit lesquels sont prêts. La méthode est dans `skills/production/decoupage.md`.
 - Chaque chapitre prend l'identité du projet qu'il présente, les mécanismes gardent celle de la personne. Demandé par la personne : la charte commune effaçait celle de deux projets sur cinq.
 - `affiner.mjs causes` prépare et lance les trois juges qui cherchent la cause, jusque-là à monter à la main. `affiner.mjs trancher` laisse deux juges choisir dans une unité. Pour le film entier, la personne décide toujours.
+- **Les juges voient toutes les images d'un film long.** Le lot de planches est recompressé avant d'être remis, sans changer ses dimensions (`alleger`, dans `lib/juge.mjs`). Constaté sur un film de six minutes : 30 Mo de planches, le relecteur n'avait gardé que les dernières et laissait passer des mentions illisibles. À 12 Mo, il a ouvert les 79 images et trouvé deux textes trop petits.
+- `affiner` demande de mettre le brief à jour avant de juger, quand une correction change la demande. Constaté deux fois le même jour : les juges ont écarté une version parce que l'ancien brief l'interdisait.
 
 ## 0.13.0
 

@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { consigneJuge } from '../lib/affiner.mjs';
-import { arguments_, juger, lireJson, REPLI } from '../lib/juge.mjs';
+import { alleger, arguments_, juger, lireJson, REPLI } from '../lib/juge.mjs';
+import { ffmpeg } from '../lib/planches.mjs';
 
 function dossier() {
   const d = mkdtempSync(path.join(os.tmpdir(), 'harnais-cerf-volant-'));
@@ -41,4 +43,16 @@ test('une réponse sans JSON reste lisible, et la consigne ne dit pas laquelle e
   assert.equal(lireJson('{cassé}'), null);
   assert.ok(!arguments_().includes('--model'));
   assert.match(consigneJuge('Laquelle est la plus claire ?'), /Laquelle est la plus claire \?/);
+});
+
+test('un lot de planches trop lourd est recompressé, sans changer leurs dimensions ; un lot léger reste intact', () => {
+  const d = mkdtempSync(path.join(os.tmpdir(), 'lot-'));
+  const image = path.join(d, 'planche-01.jpg');
+  ffmpeg(['-f', 'lavfi', '-i', 'testsrc2=s=640x360,noise=alls=40', '-frames:v', '1', '-q:v', '2', image]);
+  const avant = statSync(image).size, taille = () => execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', image], { encoding: 'utf8' }).trim();
+  assert.equal(alleger(d, avant), avant);
+  assert.ok(alleger(d, avant * 0.7) < avant * 0.7);
+  assert.equal(taille(), '640,360');
+  assert.deepEqual(readdirSync(d), ['planche-01.jpg']);
+  rmSync(d, { recursive: true });
 });

@@ -48,7 +48,7 @@ Retenir la cause que plusieurs trouvent et qui explique le plus du film. La cons
 node "${CLAUDE_PLUGIN_ROOT}/lib/affiner.mjs" garder "la cause visée" --effet "la question"
 ```
 
-Traiter cette cause, et rien d'autre. Le moyen est libre, mais demander avant de toucher à l'idée, à l'histoire, au style ou à la musique que la personne aime. Refaire le film, le contrôle et la relecture à froid, puis :
+Traiter cette cause, et rien d'autre. Le moyen est libre, mais demander avant de toucher à l'idée, à l'histoire, au style ou à la musique que la personne aime. Si le tour change ce que le brief demande, mettre le brief à jour d'abord : les juges s'y fient. Refaire le film, le contrôle et la relecture à froid, puis :
 
 ```
 node "${CLAUDE_PLUGIN_ROOT}/lib/affiner.mjs" comparer
