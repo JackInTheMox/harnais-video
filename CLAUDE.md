@@ -11,6 +11,7 @@ Ces instructions servent à **modifier le harnais**. Pour **faire un film**, sui
 - La vérité, la charte, la lisibilité et les normes bloquent. Le goût conseille.
 - Un contrôle vaut mieux qu'une consigne : ce qui compte est vérifié par un script ou un hook, pas par la mémoire de l'agent.
 - Celui qui écrit ne juge pas son travail. Les relecteurs et les juges tournent dans une session isolée (`lib/juge.mjs`), à qui on ne dit rien : un sous-agent ordinaire reçoit les derniers messages de la personne.
+- Les retours d'une personne sur un film servent deux fois : corriger le film, puis chercher pourquoi le harnais ne l'a pas vu. Souvent une consigne trop prudente en est la cause.
 - La vérité passe avant l'effet : un film ne fait pas comprendre ce que la source ne dit pas.
 - Ne pas figer un seuil mesuré sur un seul film.
 - Toute boucle a une sortie. Ce qui rend le film faux ou inutilisable se corrige toujours ; le reste s'arrête quand le gain ne dépasse plus le désaccord des juges, et la personne tranche.

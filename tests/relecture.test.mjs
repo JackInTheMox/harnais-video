@@ -20,6 +20,15 @@ test('la vérité, le contenu, les refus et la lisibilité bloquent ; l\'attenti
   assert.ok(ecarts.slice(4).every((e) => e.correction === 'humain'));
 });
 
+test("un texte répété ou inutile devient un conseil, un texte utile n'est pas signalé", () => {
+  const { ecarts } = lireReponse(reponse([], { textes: [
+    { texte: 'Non essayé.', instants_s: [66, 133], perte: 'Rien.', avis: 'une_fois' },
+    { texte: 'Le nom du projet.', instants_s: [2, 40], avis: 'garder' }, { avis: 'retirer' }, null,
+    { texte: 'Selon eux.', instants_s: [1, 2, 3], avis: 'garder' },
+  ] }), IMAGES);
+  assert.deepEqual(ecarts.map((e) => [e.controle, e.niveau, e.message]), [['Importance', 'avertissement', '« Non essayé. » (66,0 s, 133,0 s) : le dire une seule fois suffit. Rien.'], ['Importance', 'avertissement', '« Selon eux. » (1,0 s, 2,0 s, 3,0 s) : dit 3 fois, jugé utile par le relecteur ; à vous de voir.']]);
+});
+
 test('une réponse incomplète ou une planche non ouverte ne compte pas', () => {
   for (const r of [null, { ecarts: [] }, reponse([], { compris: ' ' }), reponse([], { images_lues: ['planche-01.jpg'] })]) {
     const lu = lireReponse(r, IMAGES);

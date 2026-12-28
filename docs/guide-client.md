@@ -19,7 +19,7 @@ Formats : `16:9` pour une présentation ou un site, `9:16` pour les réseaux soc
 Ouvrez `brief.md` dans le dossier créé et répondez avec vos mots. Trois blocs sont obligatoires :
 
 - **La demande** : à quoi sert le film, pour qui, où il sera diffusé.
-- **L'idée** : ce que le spectateur doit retenir, en une phrase.
+- **L'idée** : ce que le spectateur doit retenir, en une phrase, et ce qu'il doit pouvoir faire ensuite.
 - **Le contenu** : les textes, chiffres et logos à montrer.
 
 Vous avez une charte ? Donnez les couleurs exactes et les fichiers de police : elles seront imposées. Sans charte, Claude choisit.

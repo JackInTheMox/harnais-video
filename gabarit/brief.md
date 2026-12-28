@@ -7,6 +7,7 @@ Remplissez avec vos mots. Les blocs 1, 2 et 5 sont obligatoires. Ce que vous lai
 
 ## 2. L'idée (obligatoire)
 Ce que le spectateur doit retenir, en une phrase.
+Ce qu'il doit pouvoir faire ensuite : aller sur un site, essayer, vous écrire. Ou rien.
 
 ## 3. La durée et l'énergie
 Durée approximative, de 5 secondes à 6 minutes.
