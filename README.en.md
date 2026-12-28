@@ -2,11 +2,11 @@
 
 [Version française](README.md)
 
-A Claude Code plugin that makes motion videos from 5 to 90 seconds long. Your Claude subscription is the only one you need. (*Harnais* is French for "harness".)
+A Claude Code plugin that makes motion videos from 5 seconds to 6 minutes long. Your Claude subscription is the only one you need. (*Harnais* is French for "harness".)
 
-[![The demo film: rulers lock in the word "film", then fall away; the word starts dancing on the only ruler left, the one that protects it](docs/demo/harnais-video.gif)](docs/demo/harnais-video.mp4)
+[![The demo film: rulers lock in the word "film", then fall away; the word starts dancing on the only ruler left, the one that protects it](docs/demo/harnais-video.en.gif)](docs/demo/harnais-video.en.mp4)
 
-*This film was made with the harness, from a brief. It is in French. [Watch it with sound](docs/demo/harnais-video.mp4).*
+*This film was made with the harness, from a brief. [Watch it with sound](docs/demo/harnais-video.en.mp4).*
 
 Claude is the director: it chooses the story, the drawing, the rhythm, the music and its own tools. The harness does not tell it how to make a good film. It holds on to what protects you: your brief, your brand guidelines, the truth, legibility, audio standards, and your final approval.
 
@@ -76,7 +76,7 @@ The check starts by itself whenever `film.mp4` changes after a command, whatever
 
 | Topic | Blocks | Advises |
 |---|---|---|
-| Format and duration | Dimensions, frame rate, film outside 5 to 90 s | Duration far from the request |
+| Format and duration | Dimensions, frame rate, film outside 5 s to 6 min | Duration far from the request |
 | Image | Unplanned black image, more than 5 s frozen | More than 2 s frozen |
 | Flashes | A large area flashing more than three times per second (WCAG accessibility standard, red flashes not included) | |
 | Brand guidelines, if provided | Off-brand hue over 0.5% of the image or more | Trace of an off-brand color, off-brand font named in the code |

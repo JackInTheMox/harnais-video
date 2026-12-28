@@ -2,7 +2,7 @@
 
 [English version](README.en.md)
 
-Un plugin Claude Code pour produire des vidéos motion de 5 à 90 secondes, avec pour seul abonnement celui de Claude.
+Un plugin Claude Code pour produire des vidéos motion de 5 secondes à 6 minutes, avec pour seul abonnement celui de Claude.
 
 [![Le film de démonstration : des règles graduées enferment le mot « film », puis tombent ; il se met à danser sur la seule règle gardée, celle qui protège](docs/demo/harnais-video.gif)](docs/demo/harnais-video.mp4)
 
@@ -76,7 +76,7 @@ Le contrôle part seul dès que `film.mp4` change après une commande, quel que 
 
 | Sujet | Bloque | Conseille |
 |---|---|---|
-| Format et durée | Dimensions, cadence, film hors de 5 à 90 s | Durée loin de la demande |
+| Format et durée | Dimensions, cadence, film hors de 5 s à 6 min | Durée loin de la demande |
 | Image | Image noire imprévue, plus de 5 s figées | Plus de 2 s figées |
 | Flashs | Une large zone qui clignote plus de trois fois par seconde (norme d'accessibilité WCAG, hors flashs rouges) | |
 | Charte, si elle est donnée | Teinte étrangère sur 0,5 % de l'image ou plus | Trace de couleur étrangère, police hors charte citée dans le code |

@@ -1,5 +1,10 @@
 # Journal des changements
 
+## 0.12.0
+
+- **Films jusqu'à 6 minutes**, au lieu de 90 secondes. L'ancien plafond datait du premier jour du dépôt, sans raison notée ni défaut constaté. Demandé par la personne pour un top 5 à une minute par projet. Au-delà de 90 secondes, le relecteur reçoit une image par seconde au lieu de deux, et plus de temps pour lire : il voit donc moins finement la durée des textes. Au-delà de 100 secondes, la vue téléphone est découpée en plusieurs fichiers.
+- **Le film de démonstration a ses textes en anglais** dans `README.en.md`.
+
 ## 0.11.0
 
 - Le conseil sur la musique est plus précis : doser image, son et silence selon le moment, pour que chaque temps fort soit précédé d'un temps plus retenu. Il remplace « oser le silence et les écarts de volume ». Constaté sur un film où la musique appuyait une tension que l'image portait déjà : une fois retirée, la personne a préféré.

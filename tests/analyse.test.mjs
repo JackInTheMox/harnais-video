@@ -14,7 +14,8 @@ test('format et durée : dimensions, cadence et bornes bloquent, un écart à la
   assert.equal(comparerFormat({ duree: 20, video: null }, FILM)[0].niveau, 'bloquant');
   assert.equal(comparerFormat(flux({}, 24.6), FILM).length, 0);
   assert.equal(comparerFormat(flux({}, 40), FILM)[0].niveau, 'avertissement');
-  assert.equal(comparerFormat(flux({}, 120), FILM)[0].niveau, 'bloquant');
+  assert.deepEqual(comparerFormat(flux({}, 320), { ...FILM, duree_s: 320 }), []);
+  assert.equal(comparerFormat(flux({}, 400), FILM)[0].niveau, 'bloquant');
 });
 
 test('portion non couverte la plus longue', () => {

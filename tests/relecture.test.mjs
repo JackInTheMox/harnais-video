@@ -54,3 +54,10 @@ test('deux relectures bloquantes de suite arrêtent l\'agent ; une réponse null
   assert.equal(doitArreter([r(1), r(0), r(1)]), false);
   assert.equal(doitArreter([r(1), { type: 'porte' }, r(1)]), false);
 });
+
+test('un film long : une image par seconde et la vue téléphone en plusieurs fichiers', () => {
+  const c = redigerConsigne({ duree: 320, images: [{ fichier: 'planche-01.jpg', debut: 0, fin: 7 }], telephone: ['telephone-01.jpg', 'telephone-02.jpg'], sources: [] });
+  assert.match(c, /Une image toutes les 1,0 s/);
+  assert.match(c, /`telephone-01\.jpg`, `telephone-02\.jpg`/);
+  assert.match(redigerConsigne({ duree: 60, images: [], sources: [] }), /Une image toutes les 0,5 s/);
+});

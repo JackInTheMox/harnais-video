@@ -1,7 +1,7 @@
 {
   "name": "harnais-video",
-  "version": "0.11.0",
-  "description": "Produire des vidéos motion de 5 à 90 secondes avec Claude Code : Claude les réalise librement, des contrôles vérifient la charte, la vérité, la lisibilité et le son.",
+  "version": "0.12.0",
+  "description": "Produire des vidéos motion de 5 secondes à 6 minutes avec Claude Code : Claude les réalise librement, des contrôles vérifient la charte, la vérité, la lisibilité et le son.",
   "author": { "name": "Antoine Nguyen" },
   "keywords": ["video", "motion", "hyperframes", "gsap"]
 }

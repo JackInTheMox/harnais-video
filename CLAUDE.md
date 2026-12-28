@@ -1,6 +1,6 @@
 # Harnais vidéo : instructions pour travailler dans ce dépôt
 
-Ce dépôt est un plugin Claude Code, public. Il produit des vidéos motion de 5 à 90 secondes : Claude les réalise librement, des contrôles vérifient ce qui protège la personne.
+Ce dépôt est un plugin Claude Code, public. Il produit des vidéos motion de 5 secondes à 6 minutes : Claude les réalise librement, des contrôles vérifient ce qui protège la personne.
 
 Ces instructions servent à **modifier le harnais**. Pour **faire un film**, suivre le skill `production`.
 

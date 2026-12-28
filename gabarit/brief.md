@@ -9,7 +9,7 @@ Remplissez avec vos mots. Les blocs 1, 2 et 5 sont obligatoires. Ce que vous lai
 Ce que le spectateur doit retenir, en une phrase.
 
 ## 3. La durée et l'énergie
-Durée approximative, de 5 à 90 secondes.
+Durée approximative, de 5 secondes à 6 minutes.
 L'ambiance, avec vos mots.
 
 ## 4. Le style
