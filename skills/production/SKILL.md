@@ -19,7 +19,7 @@ Entre 1 et 4, ne vous arrêtez pas pour demander un avis. Reprise de session : l
 
 ## 1. Le brief
 
-Les blocs 1 (la demande), 2 (l'idée) et 5 (le contenu) sont obligatoires. S'il en manque un, ou s'il est vague, poser une question précise. Ne pas inventer la réponse.
+Les blocs 1 (la demande), 2 (l'idée) et 5 (le contenu) sont obligatoires. S'il en manque un, ou s'il est vague, poser une question précise. Ne pas inventer la réponse. Si la personne dit ne pas savoir quelle histoire raconter, lui signaler le skill `ebauches`, sans l'imposer.
 
 C'est le seul moment pour demander. Vérifier donc :
 

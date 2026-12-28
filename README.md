@@ -43,6 +43,7 @@ Pour mettre à jour : `/plugin marketplace update harnais-video`, puis `/harnais
 |---|---|
 | `/harnais-video:installer` | Installe ou répare le socle, fabrique le film de bienvenue |
 | `/harnais-video:nouveau-film <nom>` | Crée le dossier d'un film (formats 16:9, 9:16, 1:1) |
+| `/harnais-video:ebauches <sujet>` | Facultatif : trois ébauches muettes d'environ 8 secondes, pour trouver l'histoire avant le film |
 | `/harnais-video:porte <brief\|film> <ok\|refus> [motif]` | Enregistre votre décision |
 | `/harnais-video:option <lister\|ajouter\|retirer> [nom]` | Gère les options |
 

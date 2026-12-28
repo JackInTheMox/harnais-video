@@ -43,6 +43,7 @@ To update: `/plugin marketplace update harnais-video`, then `/harnais-video:inst
 |---|---|
 | `/harnais-video:installer` | Installs or repairs the base, makes the welcome film |
 | `/harnais-video:nouveau-film <name>` | Creates a film folder (16:9, 9:16 or 1:1) |
+| `/harnais-video:ebauches <subject>` | Optional: three silent sketches of about 8 seconds, to find the story before the film |
 | `/harnais-video:porte <brief\|film> <ok\|refus> [reason]` | Records your decision (`refus` means "rejected") |
 | `/harnais-video:option <lister\|ajouter\|retirer> [name]` | Lists, adds or removes options |
 

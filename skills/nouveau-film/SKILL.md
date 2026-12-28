@@ -25,4 +25,4 @@ Le dossier est créé dans le dossier courant.
 | `journal.md` | État, décisions, comment refaire le film |
 | `reports/`, `logs/` | Écrits par le harnais |
 
-Dire où est le dossier. Demander à la personne de remplir le brief, ou de décrire son film pour le remplir avec elle. La suite est dans le skill `production`.
+Dire où est le dossier. Demander à la personne de remplir le brief, ou de décrire son film pour le remplir avec elle. La suite est dans le skill `production`. Si elle demande des ébauches avant de choisir son histoire : skill `ebauches`.
