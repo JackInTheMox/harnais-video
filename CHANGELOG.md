@@ -7,6 +7,8 @@
 - Chaque chapitre prend l'identité du projet qu'il présente, les mécanismes gardent celle de la personne. Demandé par la personne : la charte commune effaçait celle de deux projets sur cinq.
 - `affiner.mjs causes` prépare et lance les trois juges qui cherchent la cause, jusque-là à monter à la main. `affiner.mjs trancher` laisse deux juges choisir dans une unité. Pour le film entier, la personne décide toujours.
 - **Les juges voient toutes les images d'un film long.** Le lot de planches est recompressé avant d'être remis, sans changer ses dimensions (`alleger`, dans `lib/juge.mjs`). Constaté sur un film de six minutes : 30 Mo de planches, le relecteur n'avait gardé que les dernières et laissait passer des mentions illisibles. À 12 Mo, il a ouvert les 79 images et trouvé deux textes trop petits.
+- **La boucle sait quand sortir.** Demandé par la personne, sans nombre de tours arbitraire. `trancher` mesure le gain d'un tour (effets gagnés moins effets perdus) et le compare au désaccord des deux juges : en dessous, il ne se distingue pas du hasard. Deux tours de suite écartés ou sans gain net arrêtent l'unité. Sur les 11 tours mesurés, 5 étaient sans gain net, jamais deux de suite. Une règle « au moins la moitié du gain précédent » aurait arrêté deux fois juste avant un tour très utile.
+- La relecture à froid ne bloque plus sur la taille d'un texte secondaire, seulement sur un texte indispensable (nom, chiffre, source, avertissement). Constaté : trois relectures d’un même film ont chacune bloqué sur un autre texte trop petit.
 - `affiner` demande de mettre le brief à jour avant de juger, quand une correction change la demande. Constaté deux fois le même jour : les juges ont écarté une version parce que l'ancien brief l'interdisait.
 
 ## 0.13.0

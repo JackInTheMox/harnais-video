@@ -13,6 +13,8 @@ Ces instructions servent à **modifier le harnais**. Pour **faire un film**, sui
 - Celui qui écrit ne juge pas son travail. Les relecteurs et les juges tournent dans une session isolée (`lib/juge.mjs`), à qui on ne dit rien : un sous-agent ordinaire reçoit les derniers messages de la personne.
 - La vérité passe avant l'effet : un film ne fait pas comprendre ce que la source ne dit pas.
 - Ne pas figer un seuil mesuré sur un seul film.
+- Toute boucle a une sortie. Ce qui rend le film faux ou inutilisable se corrige toujours ; le reste s'arrête quand le gain ne dépasse plus le désaccord des juges, et la personne tranche.
+- Vérifier ce que les juges ont réellement vu avant de croire leur avis.
 
 ## Où se trouve quoi
 

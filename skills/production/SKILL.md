@@ -102,7 +102,7 @@ Si elle aime le film mais le veut meilleur, ne pas tout reprendre : skill `affin
 
 Poser la question à la personne, sans tenter un essai de plus, quand :
 
-- une commande sort avec le code 3 (deux relectures bloquantes de suite, ou deux refus de suite) ;
+- une commande sort avec le code 3 (deux relectures bloquantes de suite, ou deux tours de suite écartés ou sans gain net) ;
 - le même écart bloquant revient après deux corrections.
 
 Ne rien publier ni envoyer sans son accord.

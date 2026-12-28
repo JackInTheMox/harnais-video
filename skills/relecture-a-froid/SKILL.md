@@ -37,4 +37,4 @@ Pour le rythme, il reçoit aussi `mouvement-01.jpg` et suivantes : une case par 
 
 Le relecteur peut se tromper. Ouvrir l'image qu'il cite. S'il a tort, ne pas l'écarter seul : montrer l'image et l'écart à la personne au visionnage. Si elle passe outre, enregistrer son motif avec `--malgre-ecarts` (skill `porte`).
 
-Code de sortie 3 : deux relectures bloquantes de suite. S'arrêter et poser la question à la personne.
+Code de sortie 3 : deux relectures bloquantes de suite. S'arrêter et poser la question à la personne, même si la correction paraît simple. Lui montrer le film, ce qui bloque et ce qui reste.

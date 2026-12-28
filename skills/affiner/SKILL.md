@@ -48,7 +48,7 @@ Retenir la cause que plusieurs trouvent et qui explique le plus du film. La cons
 node "${CLAUDE_PLUGIN_ROOT}/lib/affiner.mjs" garder "la cause visée" --effet "la question"
 ```
 
-Traiter cette cause, et rien d'autre. Le moyen est libre, mais demander avant de toucher à l'idée, à l'histoire, au style ou à la musique que la personne aime. Si le tour change ce que le brief demande, mettre le brief à jour d'abord : les juges s'y fient. Refaire le film, le contrôle et la relecture à froid, puis :
+Traiter cette cause, et rien d'autre. Le moyen est libre, mais demander avant de toucher à l'idée, à l'histoire, au style ou à la musique que la personne aime. Si le tour change ce que le brief demande, mettre le brief à jour d'abord : les juges s'y fient. À l'inverse, si le tour applique une demande du brief, les juges le préfèrent pour cette raison : leur choix dit que rien ne s'est perdu, pas que le film est meilleur. Refaire le film, le contrôle et la relecture à froid, puis :
 
 ```
 node "${CLAUDE_PLUGIN_ROOT}/lib/affiner.mjs" comparer
@@ -76,9 +76,14 @@ Après `garder`, la retouche et le contrôle, puis `comparer`, deux juges isolé
 node "${CLAUDE_PLUGIN_ROOT}/lib/affiner.mjs" trancher
 ```
 
-La nouvelle version est gardée si l'un la préfère et qu'aucun ne préfère l'ancienne. Sinon l'ancienne revient, et un second essai est possible sur la même cause, avec un autre moyen. Deux tours écartés de suite arrêtent l'unité (code 3). La relecture à froid se fait une fois les tours finis.
+La nouvelle version est gardée si l'un la préfère et qu'aucun ne préfère l'ancienne. Sinon l'ancienne revient, et un second essai est possible sur la même cause, avec un autre moyen. La commande dit aussi ce que le tour a rapporté et le temps qu'il a pris. Un gain qui ne dépasse pas le désaccord des deux juges ne se distingue pas du hasard. Deux tours de suite écartés ou sans gain net arrêtent l'unité (code 3). La relecture à froid se fait une fois les tours finis.
 
 ## 3. S'arrêter
+
+Un relecteur neuf trouve presque toujours quelque chose, et rarement la même chose. Ne pas attendre « zéro défaut ».
+
+- **Ce qui rend le film faux ou inutilisable se corrige toujours** : un fait ou une source fausse, une image qui contredit la phrase, un texte indispensable illisible, une norme ou une contrainte non tenue.
+- **Le reste continue tant qu'il rapporte.** À la sortie, donner à la personne le film, les défauts qui restent, le gain et la durée des derniers tours. Elle dit si un tour de plus vaut ce qu'il coûte.
 
 | Réponse | Suite |
 |---|---|

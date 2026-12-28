@@ -56,5 +56,5 @@ On vous montre le film, pourquoi son style va avec l'histoire, ce que le relecte
 | Symptôme | Que faire |
 |---|---|
 | Un rendu échoue pour une raison technique | Relancer `/harnais-video:installer` : il diagnostique et répare |
-| Claude tourne en rond sur un défaut | Il doit s'arrêter après deux relectures bloquantes ; dites-lui ce qui compte le plus pour vous |
+| Claude tourne en rond sur un défaut | Il doit s'arrêter après deux relectures bloquantes, ou deux retouches de suite sans gain net ; dites-lui ce qui compte le plus pour vous |
 | Vous reprenez un film un autre jour | Ouvrez Claude Code dans le dossier du film : il relit son journal et reprend où il en était |

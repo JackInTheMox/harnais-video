@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { chercherCauses, comparer, consigneCauses, garder, trancher, verdict } from '../lib/affiner.mjs';
+import { chercherCauses, comparer, consigneCauses, consigneDuel, EFFETS, garder, mesurerGain, trancher, verdict } from '../lib/affiner.mjs';
 import { empreinteControle, trouverFilm } from '../lib/film.mjs';
 import { journaliser } from '../lib/journal.mjs';
 import { creerFilm } from '../lib/nouveau-film.mjs';
@@ -75,6 +75,27 @@ test("un tour écarté laisse un second essai, deux de suite arrêtent l'unité"
   assert.equal(readFileSync(path.join(u, 'atelier', 'page.html'), 'utf8'), 'red');
   tour(u, 1);
   assert.equal((await trancher(u, { ensemble: juges('A', 'A') })).arret, true);
+});
+
+test('un gain ne compte que s\'il dépasse le désaccord des juges', () => {
+  const l = (plus, moins) => [...Array(plus).fill('apres'), ...Array(moins).fill('avant'), ...Array(9 - plus - moins).fill('egal')];
+  assert.deepEqual(mesurerGain([l(5, 0), l(4, 0)]), { gain: 4.5, desaccord: 1, faible: false });
+  assert.deepEqual(mesurerGain([l(3, 0), l(2, 2)]), { gain: 1.5, desaccord: 3, faible: true });
+  assert.equal(mesurerGain([l(0, 0), l(0, 0)]).faible, true);
+  for (const nom of Object.keys(EFFETS)) assert.ok(consigneDuel('?').includes(`"${nom}"`));
+});
+
+test("deux gains faibles de suite arrêtent l'unité, même si la nouvelle version est gardée ; un vrai gain la relance", async () => {
+  const u = creerUnite(filmLong(), 'Chapitre'), noms = Object.keys(EFFETS);
+  // Le tirage 1 met l'ancienne en A : le premier juge répond B, le second A.
+  const gain = (n) => () => ['B', 'A'].map((x) => ({ json: { choix: x, effet: x, perceptions: Object.fromEntries(noms.map((nom, i) => [nom, i < n ? x : 'egal'])) } }));
+  const suite = [];
+  for (const n of [0, 4, 0, 0]) {
+    tour(u, 1);
+    const r = await trancher(u, { ensemble: gain(n) });
+    suite.push([r.retenu, r.gain, r.arret]);
+  }
+  assert.deepEqual(suite, [['apres', 0, false], ['apres', 4, false], ['apres', 0, false], ['apres', 0, true]]);
 });
 
 test('le film entier reste au choix de la personne', async () => {
