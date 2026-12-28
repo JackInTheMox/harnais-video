@@ -1,5 +1,9 @@
 # Journal des changements
 
+## 0.15.0
+
+- **Nouveau skill facultatif, `ebauches`**, demandé par la personne : trois ébauches muettes d'environ 8 secondes pour la faire réagir, puis une histoire tirée de ses mots, à valider avant le brief. Constaté sur un seul film : l'histoire est née des réactions à trois ébauches, et la personne a jugé le film « très bien ». Une ébauche n'est ni contrôlée ni relue à froid. Le skill ne part que sur demande.
+
 ## 0.14.0
 
 - **Un film à plusieurs parties se découpe en unités**, pour l'améliorer au bon niveau. Demandé par la personne. Constaté sur un film de cinq projets : trois tours sur le film entier ont laissé de côté des défauts propres à un seul chapitre, pourtant signalés par plusieurs juges. Isolés, les passages entre chapitres ont gagné sur trois axes, validés par les juges en quatre essais. Un seul film.
