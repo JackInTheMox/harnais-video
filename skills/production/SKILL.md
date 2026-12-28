@@ -23,8 +23,11 @@ Les blocs 1 (la demande), 2 (l'idée) et 5 (le contenu) sont obligatoires. S'il 
 
 C'est le seul moment pour demander. Vérifier donc :
 
-- **La vérité.** Ce que le film peut dire est dans le brief ou dans `sources/`. Un chiffre ou une promesse sans source : le demander, ou s'en passer.
+- **La vérité.** Ce que le film peut dire est dans le brief ou dans `sources/`. Un chiffre ou une promesse sans source : le demander, ou s'en passer. Une précaution (« d'après ses auteurs », « non testé ») se dit une fois, en petit, sauf si la personne ou la loi demande plus : ne pas laisser croire une chose ne veut pas dire l'écrire en grand.
+- **La suite.** Ce que le spectateur doit pouvoir faire après le film, et par quel moyen : une adresse, un QR code, un contact. Un QR code ne sert à rien à qui regarde sur son téléphone : garder aussi l'adresse lisible.
+- **Les visuels existants.** Si le sujet a déjà un dessin, un personnage ou une image à lui, regarder sa licence. Si elle le permet, partir de l'original, le créditer et l'animer. Redessiner seulement si cela apporte quelque chose.
 - **La charte**, s'il y en a une : couleurs exactes et fichiers de police. Pour lire celle d'un site : `node "${CLAUDE_PLUGIN_ROOT}/lib/charte.mjs" . <adresse>`, puis faire confirmer.
+- **Les parties.** Si le film en a plusieurs, chacune avec son sujet, le découper en chapitres et en mécanismes : lire [decoupage.md](decoupage.md), et montrer ce découpage avec le brief.
 - **Une voix ou des sous-titres** : ce sont des options (skill `option`).
 - **Pas disponible** : clonage de voix, 3D réaliste. Le dire.
 
@@ -64,9 +67,11 @@ Deux intentions, à garder en tête dès le départ. Le moyen est libre :
 
 Viser le meilleur film dont vous êtes capable.
 
-**Une fois le film fait, le regarder** : en tirer des images, mesurer le son. Quatre questions, à se poser à ce moment-là seulement :
+**Une fois le film fait, le regarder** : en tirer des images, mesurer le son. Des questions, à se poser à ce moment-là seulement :
 
 - Quelqu'un qui n'a rien lu pourrait-il raconter l'idée du brief ?
+- Chaque texte mérite-t-il sa place ? Ce que le spectateur perdrait sans lui décide de sa taille. S'il ne perd rien, l'enlever. Un signe que le film a déjà expliqué (une étoile, une couleur) remplace la phrase.
+- La fin donne-t-elle au spectateur le moyen de faire ce que le brief attend de lui ? Il mettra en pause : la barre du lecteur cache alors le bas de l'image, environ le dernier quart dans une petite fenêtre. N'y mettre ni code, ni adresse, ni ligne utile.
 - Si le film raconte un changement, le perçoit-on textes cachés, puis yeux fermés ? Noter ses instants dans `film.json` (`changement`), puis relancer le contrôle.
 - Quand un texte apparaît, le regard va vers lui. A-t-on le temps de le lire avant qu'autre chose de nouveau apparaisse ou bouge ailleurs ? Le vérifier sur des images serrées, texte par texte. Le rapport dit où le regard se disperse et où il se pose : cela va-t-il avec les moments tendus et calmes de l'histoire ?
 - Image, son et silence sont-ils dosés selon le moment, pour que chaque temps fort soit précédé d'un temps plus retenu ?
@@ -83,7 +88,7 @@ node "${CLAUDE_PLUGIN_ROOT}/checks/controler.mjs"
 - **Conseil ou mesure** : à vous de juger. Aucun chiffre du rapport n'est une note à améliorer.
 - **La vue téléphone**, `reports/telephone.jpg` (plusieurs fichiers numérotés au-delà de 100 s) : l'ouvrir. Aucun programme ne la juge. Un texte lu avec effort est à agrandir, un bout de phrase resté au bord est à effacer.
 
-Puis la relecture à froid (skill `relecture-a-froid`), en dernier : toute retouche du film l'annule.
+Puis la relecture à froid (skill `relecture-a-froid`), qui regarde aussi le rythme, en dernier : toute retouche du film l'annule.
 
 ## 4. Le visionnage
 
@@ -101,7 +106,7 @@ Si elle aime le film mais le veut meilleur, ne pas tout reprendre : skill `affin
 
 Poser la question à la personne, sans tenter un essai de plus, quand :
 
-- une commande sort avec le code 3 (deux relectures bloquantes de suite, ou deux refus de suite) ;
+- une commande sort avec le code 3 (deux relectures bloquantes de suite, ou deux tours de suite écartés ou sans gain net) ;
 - le même écart bloquant revient après deux corrections.
 
 Ne rien publier ni envoyer sans son accord.

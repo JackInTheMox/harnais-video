@@ -7,6 +7,7 @@ Remplissez avec vos mots. Les blocs 1, 2 et 5 sont obligatoires. Ce que vous lai
 
 ## 2. L'idée (obligatoire)
 Ce que le spectateur doit retenir, en une phrase.
+Ce qu'il doit pouvoir faire ensuite : aller sur un site, essayer, vous écrire. Ou rien.
 
 ## 3. La durée et l'énergie
 Durée approximative, de 5 secondes à 6 minutes.
@@ -18,6 +19,7 @@ Sinon, rien : l'agent propose.
 
 ## 5. Le contenu à montrer (obligatoire)
 Textes, chiffres, noms et crédits qui doivent apparaître.
+Si le film a plusieurs parties : la liste, dans l'ordre, et ce que chacune doit laisser au spectateur.
 Déposez dans `sources/` les documents et images dont le film peut se servir. Il ne dira rien qui n'y soit pas.
 
 ## 6. Le son

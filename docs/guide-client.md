@@ -19,7 +19,7 @@ Formats : `16:9` pour une présentation ou un site, `9:16` pour les réseaux soc
 Ouvrez `brief.md` dans le dossier créé et répondez avec vos mots. Trois blocs sont obligatoires :
 
 - **La demande** : à quoi sert le film, pour qui, où il sera diffusé.
-- **L'idée** : ce que le spectateur doit retenir, en une phrase.
+- **L'idée** : ce que le spectateur doit retenir, en une phrase, et ce qu'il doit pouvoir faire ensuite.
 - **Le contenu** : les textes, chiffres et logos à montrer.
 
 Vous avez une charte ? Donnez les couleurs exactes et les fichiers de police : elles seront imposées. Sans charte, Claude choisit.
@@ -38,7 +38,7 @@ Claude invente l'histoire, dessine, écrit la musique et choisit ses outils. Il 
 
 ## 5. Regarder le film
 
-On vous montre le film, pourquoi son style va avec l'histoire, ce que le relecteur a compris, et les remarques qui restent, par exemple un moment où il y a trop à lire à la fois. Regardez-le avec le son : la musique et le mouvement ne sont jugés par personne d'autre que vous.
+On vous montre le film, pourquoi son style va avec l'histoire, ce que le relecteur a compris, et les remarques qui restent, par exemple un moment où il y a trop à lire à la fois, ou un passage où plus rien de neuf n'arrive. Regardez-le avec le son : la musique et la fluidité ne sont jugées par personne d'autre que vous.
 
 - Il vous convient : dites-le. Le dossier `livraison/` contient le MP4, une affiche, une planche contact et le dernier contrôle.
 - Il vous plaît, mais vous le voulez meilleur : dites-le aussi. Claude cherche ce qui limite le plus le film entier, corrige cette seule cause, puis vous montre deux films, A et B, sans dire lequel est le nouveau. Vous gardez celui que vous préférez. Si vous ne voyez pas de différence, il s'arrête. « C'est suffisant » l'arrête aussi.
@@ -46,7 +46,7 @@ On vous montre le film, pourquoi son style va avec l'histoire, ce que le relecte
 
 ## Limites de cette version
 
-- Films de 5 secondes à 6 minutes.
+- Films de 5 secondes à 6 minutes. Si le vôtre a plusieurs parties, listez-les dans le brief : Claude vous montre le découpage, puis travaille et améliore chaque partie avant l'ensemble.
 - Une voix française est possible avec l'option `voix-synthese` (`/harnais-video:option ajouter voix-synthese`), des sous-titres avec l'option `sous-titres`.
 - Pas de clonage de voix, pas de 3D réaliste.
 - Un film fait avec la version 0.7 ou plus ancienne ne se retouche plus avec celle-ci.
@@ -56,5 +56,5 @@ On vous montre le film, pourquoi son style va avec l'histoire, ce que le relecte
 | Symptôme | Que faire |
 |---|---|
 | Un rendu échoue pour une raison technique | Relancer `/harnais-video:installer` : il diagnostique et répare |
-| Claude tourne en rond sur un défaut | Il doit s'arrêter après deux relectures bloquantes ; dites-lui ce qui compte le plus pour vous |
+| Claude tourne en rond sur un défaut | Il doit s'arrêter après deux relectures bloquantes, ou deux retouches de suite sans gain net ; dites-lui ce qui compte le plus pour vous |
 | Vous reprenez un film un autre jour | Ouvrez Claude Code dans le dossier du film : il relit son journal et reprend où il en était |

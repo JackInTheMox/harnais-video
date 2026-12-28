@@ -8,15 +8,25 @@ allowed-tools: Bash(node *), Agent
 
 Pour un film fini, contrôlé et relu, dont la personne aime déjà la direction. Si elle refuse le film, ce n'est pas ici : reprendre ce que vise son motif (skill `production`).
 
+## Choisir le niveau
+
+Un film à plusieurs parties s'améliore à plusieurs niveaux : le film entier, chaque chapitre, et les mécanismes qui les relient. Une boucle sur le film entier ne voit que les défauts communs. S'il n'est pas découpé, commencer par là : [decoupage.md](../production/decoupage.md). Les étapes ci-dessous valent à chaque niveau, depuis le dossier du film ou de l'unité.
+
 ## 1. Chercher la cause
 
 Si la personne a dit ce qu'elle veut changer, c'est la cause à traiter : passer à l'étape 2.
 
 Sinon, vérifier d'abord que le relecteur a compris l'idée du brief. S'il ne l'a pas comprise, revoir l'histoire avec la personne : la finition n'y changera rien.
 
-Puis donner le film et la demande à trois juges isolés, sans leur dire les défauts déjà connus : un dossier avec les planches et `consigne.md`, puis `node "${CLAUDE_PLUGIN_ROOT}/lib/juge.mjs" <dossier>`. Un sous-agent ordinaire ne convient pas, il reçoit les derniers messages de la personne. Chacun propose trois hypothèses sur **ce qui limite le plus le film entier** : une cause, « le spectateur perd… parce que… », jamais un moyen ; les instants qui la soutiennent ou la contredisent ; la question du tableau qui devrait basculer.
+Puis demander à trois juges isolés, à qui on ne dit pas les défauts déjà connus :
 
-Retenir la cause que plusieurs trouvent et qui explique le plus du film. La construction du récit passe avant un défaut de plan. S'ils répondent que plus rien d'important ne limite le film, s'arrêter là.
+```
+node "${CLAUDE_PLUGIN_ROOT}/lib/affiner.mjs" causes
+```
+
+Chacun propose trois hypothèses sur **ce qui limite le plus le film entier** : une cause, « le spectateur perd… parce que… », jamais un moyen ; les instants qui la soutiennent ou la contredisent ; l'effet du tableau qui devrait basculer. Un sous-agent ordinaire ne convient pas, il reçoit les derniers messages de la personne.
+
+Retenir la cause que plusieurs trouvent et qui explique le plus du film. La construction du récit passe avant un défaut de plan. Si elle ne touche qu'une partie, la traiter dans cette unité. S'ils répondent que plus rien d'important ne limite le film, s'arrêter là.
 
 ## 2. Un tour, une cause
 
@@ -38,7 +48,7 @@ Retenir la cause que plusieurs trouvent et qui explique le plus du film. La cons
 node "${CLAUDE_PLUGIN_ROOT}/lib/affiner.mjs" garder "la cause visée" --effet "la question"
 ```
 
-Traiter cette cause, et rien d'autre. Le moyen est libre, mais demander avant de toucher à l'idée, à l'histoire, au style ou à la musique que la personne aime. Refaire le film, le contrôle et la relecture à froid, puis :
+Traiter cette cause, et rien d'autre. Le moyen est libre, mais demander avant de toucher à l'idée, à l'histoire, au style ou à la musique que la personne aime. Si le tour change ce que le brief demande, mettre le brief à jour d'abord : les juges s'y fient. À l'inverse, si le tour applique une demande du brief, les juges le préfèrent pour cette raison : leur choix dit que rien ne s'est perdu, pas que le film est meilleur. Refaire le film, le contrôle et la relecture à froid, puis :
 
 ```
 node "${CLAUDE_PLUGIN_ROOT}/lib/affiner.mjs" comparer
@@ -58,7 +68,22 @@ Puis montrer `comparaison/A.mp4` et `comparaison/B.mp4` à la personne, sans dir
 node "${CLAUDE_PLUGIN_ROOT}/lib/affiner.mjs" choisir <A|B|egal> "ses mots"
 ```
 
+### Dans une unité
+
+Après `garder`, la retouche et le contrôle, puis `comparer`, deux juges isolés tranchent à la place de la personne, chacun dans un ordre différent :
+
+```
+node "${CLAUDE_PLUGIN_ROOT}/lib/affiner.mjs" trancher
+```
+
+La nouvelle version est gardée si l'un la préfère et qu'aucun ne préfère l'ancienne. Sinon l'ancienne revient, et un second essai est possible sur la même cause, avec un autre moyen. La commande dit aussi ce que le tour a rapporté et le temps qu'il a pris. Un gain qui ne dépasse pas le désaccord des deux juges ne se distingue pas du hasard. Deux tours de suite écartés ou sans gain net arrêtent l'unité (code 3). La relecture à froid se fait une fois les tours finis.
+
 ## 3. S'arrêter
+
+Un relecteur neuf trouve presque toujours quelque chose, et rarement la même chose. Ne pas attendre « zéro défaut ».
+
+- **Ce qui rend le film faux ou inutilisable se corrige toujours** : un fait ou une source fausse, une image qui contredit la phrase, un texte indispensable illisible, une norme ou une contrainte non tenue.
+- **Le reste continue tant qu'il rapporte.** À la sortie, donner à la personne le film, les défauts qui restent, le gain et la durée des derniers tours. Elle dit si un tour de plus vaut ce qu'il coûte.
 
 | Réponse | Suite |
 |---|---|

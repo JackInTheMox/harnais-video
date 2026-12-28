@@ -12,12 +12,21 @@ test('sans écart, le rapport garde ce que le relecteur a compris', () => {
 });
 
 test('la vérité, le contenu, les refus et la lisibilité bloquent ; l\'attention, le style et le goût jamais', () => {
-  const types = ['verite', 'contenu', 'refus', 'lisibilite', 'attention', 'style', 'gout', 'inconnu'];
+  const types = ['verite', 'contenu', 'refus', 'lisibilite', 'attention', 'importance', 'style', 'gout', 'inconnu'];
   const { ecarts } = lireReponse(reponse(types.map((type) => ({ type, gravite: 'bloquant', instant_s: 4.5, constat: 'Vu.', attendu: 'Autre.' }))), IMAGES);
-  assert.deepEqual(ecarts.map((e) => e.niveau), ['bloquant', 'bloquant', 'bloquant', 'bloquant', 'avertissement', 'avertissement', 'avertissement', 'avertissement']);
+  assert.deepEqual(ecarts.map((e) => e.niveau), ['bloquant', 'bloquant', 'bloquant', 'bloquant', 'avertissement', 'avertissement', 'avertissement', 'avertissement', 'avertissement']);
   assert.equal(ecarts[4].controle, 'Attention');
   assert.equal(ecarts[0].message, 'À 4,5 s : Vu. Attendu : Autre.');
   assert.ok(ecarts.slice(4).every((e) => e.correction === 'humain'));
+});
+
+test("un texte répété ou inutile devient un conseil, un texte utile n'est pas signalé", () => {
+  const { ecarts } = lireReponse(reponse([], { textes: [
+    { texte: 'Non essayé.', instants_s: [66, 133], perte: 'Rien.', avis: 'une_fois' },
+    { texte: 'Le nom du projet.', instants_s: [2, 40], avis: 'garder' }, { avis: 'retirer' }, null,
+    { texte: 'Selon eux.', instants_s: [1, 2, 3], avis: 'garder' },
+  ] }), IMAGES);
+  assert.deepEqual(ecarts.map((e) => [e.controle, e.niveau, e.message]), [['Importance', 'avertissement', '« Non essayé. » (66,0 s, 133,0 s) : le dire une seule fois suffit. Rien.'], ['Importance', 'avertissement', '« Selon eux. » (1,0 s, 2,0 s, 3,0 s) : dit 3 fois, jugé utile par le relecteur ; à vous de voir.']]);
 });
 
 test('une réponse incomplète ou une planche non ouverte ne compte pas', () => {
@@ -34,6 +43,7 @@ test('la consigne fait regarder avant de lire, sans rien dire du film ni du code
   assert.match(c, /`ensuite\/sources\/fiche\.json`/);
   assert.match(c, /#14B8A6/);
   assert.match(c, /`attention`.*conseil/);
+  assert.match(c, /`importance`.*conseil/);
   assert.match(c, /`style`.*conseil/);
   assert.match(c, /dans la langue de `ensuite\/brief\.md`/);
   assert.doesNotMatch(c, /atelier|film\.json/);
