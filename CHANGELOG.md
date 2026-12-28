@@ -2,7 +2,8 @@
 
 ## 0.15.0
 
-- **Nouveau skill facultatif, `ebauches`**, demandé par la personne : trois ébauches muettes d'environ 8 secondes pour la faire réagir, puis une histoire tirée de ses mots, à valider avant le brief. Constaté sur un seul film : l'histoire est née des réactions à trois ébauches, et la personne a jugé le film « très bien ». Une ébauche n'est ni contrôlée ni relue à froid. Le skill ne part que sur demande.
+- **Nouveau skill facultatif, `ebauches`**, demandé par la personne : trois ébauches muettes d'environ 8 secondes pour la faire réagir, puis une histoire tirée de ses mots, à valider avant le brief. Constaté sur un seul film : l'histoire est née des réactions à trois ébauches, et la personne a jugé le film « très bien ». Une ébauche n'est ni contrôlée ni relue à froid comme un film. Le skill ne part que sur demande.
+- **Le sujet d'une ébauche se reconnaît** (`lib/ebauches.mjs`), accepté par la personne : un juge isolé par ébauche répond à une seule question, « de quoi parle cette vidéo ? ». Constaté au premier essai : la personne n'avait reconnu le sujet que dans une ébauche sur trois. Trois juges ont ensuite donné le même résultat, en 16 secondes. Un seul essai. Jamais sur le goût, et une seule correction.
 
 ## 0.14.0
 

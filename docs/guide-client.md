@@ -8,7 +8,7 @@ Le harnais est installé (`/harnais-video:installer` a fabriqué le film de bien
 
 ## Vous ne savez pas encore quelle histoire raconter ?
 
-Dites « fais-moi des ébauches », avec votre sujet et quelques faits. Claude fait trois ébauches muettes d'environ 8 secondes, dans trois directions différentes. Dites ce qui marche et ce qui gêne, avec vos mots. Il vous propose ensuite une histoire, que vous validez avant de faire le film. Les ébauches ne sont ni contrôlées ni relues : elles servent à réagir, pas à être diffusées. Cette étape est facultative.
+Dites « fais-moi des ébauches », avec votre sujet et quelques faits. Claude fait trois ébauches muettes d'environ 8 secondes, dans trois directions différentes. Dites ce qui marche et ce qui gêne, avec vos mots. Il vous propose ensuite une histoire, que vous validez avant de faire le film. Avant de vous les montrer, il vérifie seulement qu'on reconnaît le sujet, auprès d'agents qui ne le connaissent pas (cela compte dans votre abonnement). Les ébauches ne sont ni contrôlées ni relues comme un film : elles servent à réagir, pas à être diffusées. Cette étape est facultative.
 
 ## 1. Créer le film
 

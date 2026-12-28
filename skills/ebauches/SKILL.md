@@ -7,7 +7,7 @@ allowed-tools: Bash(node *)
 
 # Trois ébauches pour trouver l'histoire
 
-Une ébauche sert à faire réagir, pas à plaire. Ce n'est pas un film : ni porte, ni contrôle, ni relecture à froid, ni juges, ni boucle. Aller vite.
+Une ébauche sert à faire réagir, pas à plaire. Ce n'est pas un film : ni porte, ni contrôle du film, ni relecture à froid, ni boucle. Une seule vérification : le sujet se reconnaît-il ? Elle ne porte jamais sur le goût. Aller vite.
 
 ## 1. Le sujet
 
@@ -27,13 +27,20 @@ node "${CLAUDE_PLUGIN_ROOT}/lib/hf.mjs" render e1 -o ebauche-1.mp4 --no-browser-
 
 Résultat : `ebauche-1.mp4`, `ebauche-2.mp4`, `ebauche-3.mp4`, muettes, environ 8 secondes chacune.
 
-Puis un seul regard sur chacune, avant de montrer :
+Puis une seule commande, avant de montrer. Elle fait `planche-1.jpg` et les suivantes, et demande à trois juges isolés, un par ébauche : « De quoi parle cette vidéo ? »
 
 ```
-ffmpeg -y -i ebauche-1.mp4 -vf "fps=2,scale=480:-2,tile=4x4" -frames:v 1 planche-1.png
+node "${CLAUDE_PLUGIN_ROOT}/lib/ebauches.mjs" ebauches-<sujet>
 ```
 
-Corriger ce qui est faux, illisible ou cassé. Laisser le reste : la personne le dira.
+Ouvrir les planches et lire les réponses. Corriger une fois, sans redemander aux juges :
+
+- ce qui est faux, illisible ou cassé ;
+- le sujet, s'il n'est pas reconnu : le montrer plus tôt ou plus clairement. Si une ébauche le cache exprès, la garder et le dire en la montrant.
+
+Laisser le reste : la personne le dira. Après une correction, `--sans-juge` refait seulement les planches.
+
+Si la commande dit que le contrôle est impossible, continuer sans lui et le dire à la personne. Ne pas le confier à un sous-agent : il connaît déjà le sujet par ses messages.
 
 ## 3. Les réactions
 
